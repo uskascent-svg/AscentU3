@@ -96,6 +96,17 @@ function Portfolio() {
   }
   return (
     <div className="portfolio" id="top" ref={glitchRootRef}>
+      <div className="portfolio-logo-atmosphere" aria-hidden="true">
+        <span className="portfolio-watermark portfolio-watermark-u3">U3</span>
+        <img className="watermark-logo watermark-python" src="https://cdn.simpleicons.org/python/3776AB" alt="" />
+        <img className="watermark-logo watermark-react" src="https://cdn.simpleicons.org/react/61DAFB" alt="" />
+        <img className="watermark-logo watermark-linux" src="https://cdn.simpleicons.org/linux/FCC624" alt="" />
+        <img className="watermark-logo watermark-docker" src="https://cdn.simpleicons.org/docker/2496ED" alt="" />
+        <img className="watermark-logo watermark-github" src="https://cdn.simpleicons.org/github/FFFFFF" alt="" />
+        <img className="watermark-logo watermark-shield" src="https://cdn.simpleicons.org/wazuh/00AEEF" alt="" />
+        <span className="watermark-orbit watermark-orbit-one" />
+        <span className="watermark-orbit watermark-orbit-two" />
+      </div>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-primary-foreground focus:p-3">Skip to content</a>
       <header className="site-header">
         <div className="shell header-inner">
