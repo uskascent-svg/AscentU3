@@ -957,12 +957,12 @@
 .portfolio > header,.portfolio > main,.portfolio > footer { position:relative; z-index:1; }
 .portfolio-watermark {
   position:absolute; display:grid; place-items:center; font-family:var(--font-display);
-  font-weight:800; letter-spacing:-.11em; color:rgba(165,255,0,.055);
+  font-weight:800; letter-spacing:-.11em; color:rgba(165,255,0,.095);
   text-shadow:0 0 50px rgba(0,191,255,.08); user-select:none;
 }
 .portfolio-watermark-u3 {
   right:8%; top:11%; width:clamp(170px,27vw,390px); aspect-ratio:1;
-  border:1px solid rgba(165,255,0,.075); border-radius:50%;
+  border:1px solid rgba(165,255,0,.13); border-radius:50%;
   font-size:clamp(88px,15vw,205px); animation:watermark-drift 38s ease-in-out infinite;
 }
 .watermark-logo {
@@ -976,6 +976,9 @@
 .watermark-docker { right:8%; top:77%; animation-delay:-18s; animation-duration:32s; }
 .watermark-github { left:47%; top:39%; animation-delay:-6s; animation-duration:45s; }
 .watermark-shield { right:34%; top:13%; animation-delay:-11s; animation-duration:37s; }
+.watermark-java { left:36%; top:76%; animation-delay:-5s; animation-duration:31s; }
+.watermark-node { right:42%; top:57%; animation-delay:-16s; animation-duration:27s; }
+.watermark-aws { left:70%; top:84%; animation-delay:-9s; animation-duration:35s; }
 .watermark-orbit {
   position:absolute; width:clamp(330px,56vw,790px); aspect-ratio:1; border:1px solid rgba(0,191,255,.045);
   border-radius:50%; right:-18%; top:30%; transform:rotateX(66deg) rotateZ(-24deg);
@@ -990,6 +993,11 @@
   50% { transform:translate3d(0,-22px,0) rotate(7deg); }
 }
 @keyframes watermark-spin { to { rotate:360deg; } }
+@keyframes watermark-rotate-float {
+  0% { transform:translate3d(0,0,0) rotateY(0deg) rotateZ(-12deg); }
+  50% { transform:translate3d(0,-24px,0) rotateY(180deg) rotateZ(8deg); }
+  100% { transform:translate3d(0,0,0) rotateY(360deg) rotateZ(-12deg); }
+}
 @media(max-width:760px) {
   .portfolio-watermark-u3 { right:-7%; top:8%; opacity:.7; }
   .watermark-logo { width:48px; height:48px; opacity:.045; }
@@ -999,6 +1007,9 @@
   .watermark-docker { right:3%; top:84%; }
   .watermark-github { left:42%; top:58%; }
   .watermark-shield { right:30%; top:18%; }
+  .watermark-java { left:7%; top:59%; }
+  .watermark-node { right:6%; top:69%; }
+  .watermark-aws { left:68%; top:88%; }
 }
 @media(prefers-reduced-motion:reduce) {
   .portfolio-watermark-u3,.watermark-logo,.watermark-orbit { animation:none!important; }
