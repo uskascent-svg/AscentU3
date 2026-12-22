@@ -23,19 +23,22 @@ type OrbitConfig = {
 const TAU = Math.PI * 2;
 const toRadians = (degrees: number) => degrees * Math.PI / 180;
 
-function orbitConfig(index: number): OrbitConfig {
+function orbitConfig(index: number, total: number): OrbitConfig {
   const n = index + 1;
   const layer = index % 5;
+  const layerIndices = Array.from({ length: total }, (_, i) => i).filter(i => i % 5 === layer);
+  const slot = layerIndices.indexOf(index);
+  const count = layerIndices.length;
   return {
-    a: 3.35 + layer * 0.22 + ((n * 17) % 4) / 20,
-    b: 4.15 + layer * 0.24 + ((n * 13) % 4) / 20,
+    a: 3.35 + layer * 0.22,
+    b: 4.15 + layer * 0.24,
     tilt: 0.48 + layer * 0.045,
     node: layer * 0.34,
     layer,
-    phase: toRadians((n * 137.507764) % 360),
-    speed: 0.24 + ((n * 11) % 25) / 100,
+    phase: (slot / Math.max(1, count)) * TAU + layer * 0.29,
+    speed: 0.29 + layer * 0.025,
     depth: -0.24 + layer * 0.12,
-    direction: n % 3 === 0 ? -1 : 1,
+    direction: layer % 2 === 0 ? 1 : -1,
     size: 0.38 + (n % 3) * 0.045,
     spin: ((n * 7) % 15 - 7) / 100,
     seed: n * 1.73,
@@ -127,7 +130,7 @@ function Portrait({ src }: { src: string }) {
 }
 
 function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
-  const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index)), [technologies]);
+  const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index, technologies.length)), [technologies]);
   return (
     <group>
       <ambientLight intensity={0.78} />
