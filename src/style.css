@@ -1572,3 +1572,97 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
   .hero-bottom > * { min-width:0; }
   .terminal-placement { margin-top:6px !important; }
 }
+
+
+/* ASCENT U3 final polish — consistent rhythm, responsive balance and accessible states. */
+:root {
+  --content-gutter: clamp(18px, 4.4vw, 56px);
+  --section-pad: clamp(52px, 6.4vw, 78px);
+}
+html { scroll-padding-top:90px; }
+body { overflow-x:hidden; }
+.portfolio { min-height:100vh; }
+.shell { width:min(1240px, calc(100% - 2 * var(--content-gutter))); }
+.section { padding-block:var(--section-pad) !important; }
+.section + .section { scroll-margin-top:82px; }
+.section-heading { align-items:flex-end; }
+.section-heading > div { min-width:0; }
+.section-heading .text-link { flex-shrink:0; }
+.section h2 { max-width:100%; }
+.about-layout,.journey-layout,.contact-layout { align-items:start; }
+.projects-grid,.featured-two,.profile-signals,.leadership-grid { min-width:0; }
+.project,.profile-signal-card,.leadership-card,.stack-group { min-width:0; }
+.project p,.profile-signal-card p,.leadership-card p { max-width:62ch; }
+.project-foot { flex-wrap:wrap; }
+.tags { min-width:0; }
+.tag { overflow-wrap:anywhere; }
+.profile-signals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.profile-signal-card { height:100%; }
+.leadership-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.leadership-card { height:100%; }
+.education-details { min-width:0; }
+.contact-form,.form-field { min-width:0; }
+.form-field input,.form-field textarea { min-width:0; }
+button,a,input,textarea,summary { touch-action:manipulation; }
+a,button { -webkit-tap-highlight-color:transparent; }
+:where(a,button,input,textarea,summary,[tabindex]):focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+@media(min-width:761px) and (max-width:1100px) {
+  :root { --content-gutter:36px; --section-pad:58px; }
+  .site-header { height:76px; }
+  .desktop-nav { gap:clamp(10px,1.4vw,18px); }
+  .nav-link { font-size:11px; }
+  .hero h1 { font-size:clamp(76px,9vw,96px); }
+  .hero-content { max-width:58%; }
+  .orbital-scene { width:62vw !important; right:-5% !important; }
+  .about-layout,.journey-layout,.contact-layout { gap:34px !important; }
+  .profile-signals { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .featured-two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  :root { --content-gutter:18px; --section-pad:44px; }
+  html { scroll-padding-top:76px; }
+  .site-header { height:68px; }
+  .section + .section { scroll-margin-top:68px; }
+  .section-heading { display:flex !important; flex-direction:column; align-items:flex-start !important; }
+  .section-heading > .text-link { margin:0 !important; }
+  .profile-signals,.leadership-grid { grid-template-columns:1fr; gap:12px; }
+  .profile-signal-card,.leadership-card { padding:20px; }
+  .featured-two { grid-template-columns:1fr; }
+  .project-foot { align-items:flex-start; }
+  .project-status { margin-left:0; }
+  .hero-actions { align-items:stretch; }
+  .hero-actions .cyber-button { min-height:44px; }
+  .hero-bottom { display:flex !important; flex-wrap:wrap; justify-content:space-between; }
+  .hero-bottom > * { flex:1 1 auto; }
+  .hero-bottom > *:last-child { display:none; }
+  .terminal-header { padding-inline:12px; }
+  .terminal-output { max-height:210px; }
+  .terminal-input-row { padding-inline:10px; }
+  .form-bottom { gap:12px; }
+  .form-bottom button { min-height:44px; }
+  .footer-inner { align-items:flex-start; }
+  .footer-center { line-height:1.6; }
+}
+@media(max-width:420px) {
+  :root { --content-gutter:16px; --section-pad:38px; }
+  .hero h1 { font-size:clamp(43px,12vw,54px) !important; }
+  .hero-role { font-size:14px !important; }
+  .hero-copy { max-width:100% !important; }
+  .hero-actions { flex-direction:column; align-items:stretch; }
+  .hero-actions .cyber-button { width:100%; justify-content:center; }
+  .orbital-scene { height:250px !important; }
+  .hero-bottom { font-size:7px; letter-spacing:.7px; }
+  .section h2 { font-size:clamp(32px,9vw,38px) !important; }
+  .project { padding:17px !important; }
+  .project h3 { font-size:24px !important; }
+  .contact h2 { font-size:clamp(38px,10.5vw,46px) !important; }
+  .email-address { font-size:13px !important; }
+  .build-roadmap { padding:16px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .status-dot,.cursor { animation:none !important; }
+}
