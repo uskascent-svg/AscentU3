@@ -15,7 +15,7 @@ type Technology = { name: string; icon: string; color: string };
 type OrbitalSceneProps = { technologies: Technology[]; portrait: string };
 
 type OrbitConfig = {
-  a: number; b: number; tilt: number; node: number; phase: number; layer: number;
+  a: number; b: number; tilt: number; node: number; phase: number; layer: number; centerY: number;
   speed: number; depth: number; direction: number; size: number;
   spin: number; seed: number;
 };
@@ -25,27 +25,30 @@ const toRadians = (degrees: number) => degrees * Math.PI / 180;
 
 function orbitConfig(index: number, total: number): OrbitConfig {
   const n = index + 1;
-  // Every technology gets its own orbital ellipse. The golden-angle phase
-  // distributes the badges around the complete scene without three/five
-  // repeated groups or shared starting positions.
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
   const pseudo = (value: number) => {
     const x = Math.sin(value * 127.1 + 311.7) * 43758.5453;
     return x - Math.floor(x);
   };
-  const phase = index * goldenAngle;
+
+  // Equal angular spacing plus one shared angular velocity prevents relative
+  // drift. Each badge still receives a distinct, deterministic orbital plane.
+  const phase = (TAU * index) / Math.max(total, 1);
   const layer = index % 5;
+  const layerY = [2.05, 1.02, 0, -1.08, -2.12][layer];
+  const layerA = [3.28, 3.48, 3.68, 3.88, 4.08][layer];
+  const layerB = [1.18, 1.36, 1.52, 1.68, 1.84][layer];
+
   return {
-    a: 3.45 + pseudo(n * 1.17) * 1.05,
-    b: 4.05 + pseudo(n * 2.31) * 1.15,
-    tilt: 0.28 + pseudo(n * 3.73) * 0.72,
-    node: (pseudo(n * 4.91) - 0.5) * 0.58,
+    a: layerA + (pseudo(n * 1.17) - 0.5) * 0.28,
+    b: layerB + (pseudo(n * 2.31) - 0.5) * 0.24,
+    tilt: 0.42 + pseudo(n * 3.73) * 0.34,
+    node: (pseudo(n * 4.91) - 0.5) * 0.24,
     layer,
+    centerY: layerY + (pseudo(n * 8.13) - 0.5) * 0.16,
     phase,
-    // A shared orbital angular velocity preserves the even distribution.
-    // Individual badge spin, depth and ellipse geometry still vary.
-    speed: 0.22,
-    depth: -0.42 + pseudo(n * 5.37) * 0.84,
+    // One shared angular velocity preserves the complete 360-degree spacing.
+    speed: 0.19,
+    depth: layer < 2 ? -1.25 : 0.95,
     direction: 1,
     size: 0.34 + pseudo(n * 6.13) * 0.12,
     spin: ((n * 7) % 15 - 7) / 100,
@@ -60,7 +63,11 @@ function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()
   const z = orbitY * Math.sin(config.tilt) + config.depth;
   const cos = Math.cos(config.node);
   const sin = Math.sin(config.node);
-  return target.set(x * cos - tiltedY * sin, x * sin + tiltedY * cos + 0.08, z);
+  return target.set(
+    x * cos - tiltedY * sin,
+    config.centerY + x * sin + tiltedY * cos,
+    z,
+  );
 }
 
 function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
