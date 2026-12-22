@@ -1269,3 +1269,33 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
   [data-typing] { animation:none!important; clip-path:none; }
   [data-typing] .typing-word { opacity:1; transform:none; filter:none; animation:none!important; }
 }
+
+/* Medium-speed character-by-character headline typing. */
+[data-typing] .typing-char {
+  display:inline;
+  opacity:0;
+  transition:opacity 35ms linear;
+}
+[data-typing] .typing-char[data-char-visible="true"] {
+  opacity:1;
+}
+[data-typing="active"] {
+  position:relative;
+}
+[data-typing="active"]::after {
+  content:"";
+  display:inline-block;
+  width:.055em;
+  height:.82em;
+  margin-left:.08em;
+  vertical-align:-.04em;
+  background:var(--primary);
+  animation:typing-caret 850ms steps(2,end) infinite;
+}
+@keyframes typing-caret {
+  50% { opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-typing] .typing-char { opacity:1!important; transition:none!important; }
+  [data-typing="active"]::after { display:none; animation:none; }
+}
