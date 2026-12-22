@@ -26,13 +26,13 @@ const toRadians = (degrees: number) => degrees * Math.PI / 180;
 function orbitConfig(index: number): OrbitConfig {
   const n = index + 1;
   return {
-    a: 3.05 + ((n * 17) % 29) / 10,
-    b: 1.18 + ((n * 13) % 30) / 10,
-    tilt: toRadians(22 + ((n * 19) % 58)),
+    a: 4.85 + ((n * 17) % 19) / 10,
+    b: 3.55 + ((n * 13) % 18) / 10,
+    tilt: toRadians(12 + ((n * 19) % 24)),
     node: toRadians((n * 47) % 180),
     phase: toRadians((n * 137.507764) % 360),
     speed: 0.24 + ((n * 11) % 25) / 100,
-    depth: -1.2 + ((n * 23) % 25) / 10,
+    depth: -2.35 - ((n * 23) % 14) / 10,
     direction: n % 3 === 0 ? -1 : 1,
     size: 0.38 + (n % 3) * 0.045,
     spin: ((n * 7) % 15 - 7) / 100,
@@ -117,7 +117,7 @@ function Portrait({ src }: { src: string }) {
     texture.needsUpdate = true;
   }, [texture]);
   return (
-    <mesh position={[0, -0.12, 0.02]} renderOrder={100}>
+    <mesh position={[0, -0.12, 0.85]} renderOrder={100}>
       <planeGeometry args={[4.95, 7.42]} />
       <meshBasicMaterial map={texture} transparent alphaTest={0.035} depthTest depthWrite toneMapped={false} />
     </mesh>
@@ -133,8 +133,8 @@ function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
     <group ref={root}>
       <ambientLight intensity={0.78} />
       <directionalLight position={[-4, 5, 8]} intensity={1.6} color="#d8f5ff" />
-      <pointLight position={[0, 2.6, 3.2]} intensity={3.2} color="#a5ff00" distance={9} />
-      <pointLight position={[4, -1.5, 2.5]} intensity={2.2} color="#00bfff" distance={8} />
+      <pointLight position={[0, 2.6, 1.8]} intensity={2.5} color="#a5ff00" distance={9} />
+      <pointLight position={[4, -1.5, 1.2]} intensity={1.8} color="#00bfff" distance={8} />
       {configs.map((config, index) => (
         <EnergyOrbit key={technologies[index].name} config={config} color={index % 2 ? '#b3ff39' : '#29caff'} index={index} />
       ))}
