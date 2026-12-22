@@ -22,13 +22,12 @@ type OrbitConfig = {
 };
 
 const TAU = Math.PI * 2;
-const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 const LAYERS = [
-  { centerY: 2.72, a: 2.75, b: 0.56, depth: 0.35, inclination: 0.34, node: -0.22, speed: 0.205, direction: 1 },
-  { centerY: 1.48, a: 3.32, b: 0.78, depth: 0.10, inclination: 0.55, node: 0.30, speed: 0.218, direction: -1 },
-  { centerY: 0.28, a: 3.82, b: 1.02, depth: -0.08, inclination: 0.72, node: -0.48, speed: 0.231, direction: 1 },
-  { centerY: -0.92, a: 4.38, b: 1.32, depth: -0.20, inclination: 0.91, node: 0.62, speed: 0.244, direction: -1 },
-  { centerY: -0.55, a: 5.08, b: 2.42, depth: -0.34, inclination: 1.08, node: -0.74, speed: 0.257, direction: 1 },
+  { centerY: 2.62, a: 2.72, b: 0.58, depth: 0.28, node: -0.24, speed: 0.225, direction: 1 },
+  { centerY: 1.32, a: 3.16, b: 0.72, depth: 0.12, node: 0.18, speed: 0.225, direction: 1 },
+  { centerY: 0.02, a: 3.62, b: 0.88, depth: 0, node: -0.12, speed: 0.225, direction: 1 },
+  { centerY: -1.28, a: 4.08, b: 1.06, depth: -0.12, node: 0.22, speed: 0.225, direction: 1 },
+  { centerY: -2.58, a: 4.48, b: 1.24, depth: -0.24, node: -0.18, speed: 0.225, direction: 1 },
 ] as const;
 
 function orbitConfig(index: number, total: number): OrbitConfig {
@@ -36,18 +35,15 @@ function orbitConfig(index: number, total: number): OrbitConfig {
   const layer = index % LAYERS.length;
   const layerSpec = LAYERS[layer];
   const variation = ((index * 17) % 11) / 10 - 0.5;
-  const planeVariation = ((index * 23) % 9) / 9;
-  const phase = (index * GOLDEN_ANGLE + layer * 0.37) % TAU;
+  const layerCount = Math.ceil((total - layer) / LAYERS.length);
+  const slot = Math.floor(index / LAYERS.length);
+  const phase = (TAU * slot) / layerCount + layer * 0.12;
   return {
     a: layerSpec.a + variation * 0.26,
     b: layerSpec.b + variation * 0.12,
     centerY: layerSpec.centerY + variation * 0.14,
     depth: layerSpec.depth + variation * 0.22,
-    rotation: new Euler(
-      layerSpec.inclination + (planeVariation - 0.5) * 0.22,
-      layerSpec.node + (variation * 0.26),
-      (planeVariation - 0.5) * 0.5 + (index % 2 ? 0.08 : -0.08),
-    ),
+    rotation: new Euler(0, layerSpec.node + variation * 0.12, 0),
     phase,
     layer,
     speed: layerSpec.speed,
@@ -59,7 +55,9 @@ function orbitConfig(index: number, total: number): OrbitConfig {
 }
 
 function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
-  target.set(config.a * Math.cos(angle), config.b * Math.sin(angle), 0).applyEuler(config.rotation);
+  // A true horizontal X-Z orbit around the portrait's vertical axis.
+  target.set(config.a * Math.cos(angle), Math.sin(angle * 2 + config.phase) * 0.07, config.b * Math.sin(angle));
+  target.applyEuler(config.rotation);
   target.y += config.centerY;
   target.z += config.depth;
   return target;
@@ -134,7 +132,7 @@ function Portrait({ src }: { src: string }) {
     texture.needsUpdate = true;
   }, [texture]);
   return (
-    <mesh position={[0, 0.38, 0.85]} renderOrder={100}>
+    <mesh position={[0, 0.88, 0.85]} renderOrder={100}>
       <planeGeometry args={[4.95, 7.42]} />
       <meshBasicMaterial map={texture} transparent alphaTest={0.035} depthTest depthWrite toneMapped={false} />
     </mesh>
