@@ -209,63 +209,52 @@
 }
 
 
-/* Free 3D frisbee / disk motion: rings tumble on changing axes and drift
-   around the portrait instead of spinning flat around their own centres. */
-.portrait-energy-ring {
-  transform-style:preserve-3d;
-  backface-visibility:visible;
-  will-change:transform,opacity;
-  animation:frisbee-orbit-a 23s ease-in-out infinite;
+/* Wide-area free-flight motion: rings travel across the orbit field, not just around their centres. */
+.portrait-energy-ring { transform-style:preserve-3d; backface-visibility:visible; will-change:transform,opacity; animation:frisbee-roam-a 28s ease-in-out infinite; }
+.portrait-energy-ring::after { animation:frisbee-trace-glint 8s linear infinite; }
+.energy-ring-two { animation-name:frisbee-roam-b; animation-duration:34s; }
+.energy-ring-three { animation-name:frisbee-roam-c; animation-duration:41s; }
+.energy-ring-four { animation-name:frisbee-roam-d; animation-duration:31s; }
+.energy-ring-five { animation-name:frisbee-roam-b; animation-duration:47s; }
+.energy-ring-six { animation-name:frisbee-roam-c; animation-duration:25s; }
+.energy-ring-seven { animation-name:frisbee-roam-a; animation-duration:39s; }
+.energy-ring-eight { animation-name:frisbee-roam-d; animation-duration:36s; }
+@keyframes frisbee-roam-a {
+0%,100% { transform:translate(-50%,-50%) translate3d(-15%,-12%,0) rotateX(68deg) rotateY(-12deg) rotateZ(-20deg) scale(.94); }
+25% { transform:translate(-50%,-50%) translate3d(17%,-18%,90px) rotateX(28deg) rotateY(74deg) rotateZ(72deg) scale(1.04); }
+50% { transform:translate(-50%,-50%) translate3d(13%,16%,-75px) rotateX(118deg) rotateY(166deg) rotateZ(166deg) scale(.91); }
+75% { transform:translate(-50%,-50%) translate3d(-18%,19%,65px) rotateX(48deg) rotateY(258deg) rotateZ(280deg) scale(1.08); }
 }
-.portrait-energy-ring::after { animation:frisbee-trace-glint 7s linear infinite; }
-.energy-ring-two { animation-name:frisbee-orbit-b; animation-duration:29s; }
-.energy-ring-three { animation-name:frisbee-orbit-c; animation-duration:37s; }
-.energy-ring-four { animation-name:frisbee-orbit-d; animation-duration:26s; }
-.energy-ring-five { animation-name:frisbee-orbit-b; animation-duration:43s; }
-.energy-ring-six { animation-name:frisbee-orbit-c; animation-duration:19s; }
-.energy-ring-seven { animation-name:frisbee-orbit-a; animation-duration:34s; }
-.energy-ring-eight { animation-name:frisbee-orbit-d; animation-duration:31s; }
-
-@keyframes frisbee-orbit-a {
-  0%,100% { transform:translate(-50%,-50%) translate3d(-1%,0,0) rotateX(72deg) rotateY(-8deg) rotateZ(-18deg) scale(1); }
-  25% { transform:translate(-50%,-50%) translate3d(3%,-5%,42px) rotateX(36deg) rotateY(42deg) rotateZ(58deg) scale(.94); }
-  50% { transform:translate(-50%,-50%) translate3d(1%,3%,-26px) rotateX(108deg) rotateY(78deg) rotateZ(142deg) scale(1.04); }
-  75% { transform:translate(-50%,-50%) translate3d(-4%,4%,28px) rotateX(54deg) rotateY(132deg) rotateZ(238deg) scale(.97); }
+@keyframes frisbee-roam-b {
+0% { transform:translate(-50%,-50%) translate3d(16%,13%,35px) rotateX(56deg) rotateY(28deg) rotateZ(18deg) scale(1); }
+25% { transform:translate(-50%,-50%) translate3d(-18%,17%,-85px) rotateX(126deg) rotateY(112deg) rotateZ(108deg) scale(.9); }
+50% { transform:translate(-50%,-50%) translate3d(-14%,-16%,95px) rotateX(38deg) rotateY(204deg) rotateZ(198deg) scale(1.08); }
+75% { transform:translate(-50%,-50%) translate3d(19%,-13%,-45px) rotateX(102deg) rotateY(296deg) rotateZ(288deg) scale(.95); }
+100% { transform:translate(-50%,-50%) translate3d(16%,13%,35px) rotateX(56deg) rotateY(388deg) rotateZ(378deg) scale(1); }
 }
-@keyframes frisbee-orbit-b {
-  0% { transform:translate(-50%,-50%) translate3d(2%,2%,12px) rotateX(58deg) rotateY(24deg) rotateZ(22deg) scale(.98); }
-  25% { transform:translate(-50%,-50%) translate3d(-3%,4%,-34px) rotateX(112deg) rotateY(76deg) rotateZ(104deg) scale(1.05); }
-  50% { transform:translate(-50%,-50%) translate3d(-2%,-4%,38px) rotateX(42deg) rotateY(142deg) rotateZ(196deg) scale(.93); }
-  75% { transform:translate(-50%,-50%) translate3d(4%,-2%,-18px) rotateX(86deg) rotateY(218deg) rotateZ(286deg) scale(1.02); }
-  100% { transform:translate(-50%,-50%) translate3d(2%,2%,12px) rotateX(58deg) rotateY(384deg) rotateZ(382deg) scale(.98); }
+@keyframes frisbee-roam-c {
+0% { transform:translate(-50%,-50%) translate3d(-4%,-19%,-25px) rotateX(82deg) rotateY(-32deg) rotateZ(-42deg) scale(.96); }
+25% { transform:translate(-50%,-50%) translate3d(19%,4%,85px) rotateX(34deg) rotateY(62deg) rotateZ(54deg) scale(1.08); }
+50% { transform:translate(-50%,-50%) translate3d(2%,19%,-90px) rotateX(138deg) rotateY(154deg) rotateZ(150deg) scale(.91); }
+75% { transform:translate(-50%,-50%) translate3d(-19%,-2%,55px) rotateX(62deg) rotateY(246deg) rotateZ(258deg) scale(1.05); }
+100% { transform:translate(-50%,-50%) translate3d(-4%,-19%,-25px) rotateX(82deg) rotateY(328deg) rotateZ(318deg) scale(.96); }
 }
-@keyframes frisbee-orbit-c {
-  0% { transform:translate(-50%,-50%) translate3d(0,-3%,0) rotateX(82deg) rotateY(-28deg) rotateZ(-42deg) scale(1); }
-  33% { transform:translate(-50%,-50%) translate3d(4%,2%,46px) rotateX(28deg) rotateY(88deg) rotateZ(76deg) scale(.92); }
-  66% { transform:translate(-50%,-50%) translate3d(-4%,3%,-32px) rotateX(132deg) rotateY(188deg) rotateZ(218deg) scale(1.06); }
-  100% { transform:translate(-50%,-50%) translate3d(0,-3%,0) rotateX(82deg) rotateY(332deg) rotateZ(318deg) scale(1); }
+@keyframes frisbee-roam-d {
+0% { transform:translate(-50%,-50%) translate3d(0,17%,70px) rotateX(64deg) rotateY(48deg) rotateZ(34deg) scale(1.02); }
+25% { transform:translate(-50%,-50%) translate3d(-17%,-15%,-65px) rotateX(132deg) rotateY(138deg) rotateZ(124deg) scale(.92); }
+50% { transform:translate(-50%,-50%) translate3d(18%,-18%,80px) rotateX(42deg) rotateY(228deg) rotateZ(214deg) scale(1.08); }
+75% { transform:translate(-50%,-50%) translate3d(15%,16%,-90px) rotateX(112deg) rotateY(318deg) rotateZ(304deg) scale(.93); }
+100% { transform:translate(-50%,-50%) translate3d(0,17%,70px) rotateX(64deg) rotateY(408deg) rotateZ(394deg) scale(1.02); }
 }
-@keyframes frisbee-orbit-d {
-  0% { transform:translate(-50%,-50%) translate3d(-3%,1%,24px) rotateX(64deg) rotateY(52deg) rotateZ(34deg) scale(.96); }
-  25% { transform:translate(-50%,-50%) translate3d(2%,-4%,-30px) rotateX(124deg) rotateY(118deg) rotateZ(122deg) scale(1.04); }
-  50% { transform:translate(-50%,-50%) translate3d(4%,2%,42px) rotateX(46deg) rotateY(204deg) rotateZ(214deg) scale(.93); }
-  75% { transform:translate(-50%,-50%) translate3d(-2%,4%,-20px) rotateX(104deg) rotateY(286deg) rotateZ(304deg) scale(1.03); }
-  100% { transform:translate(-50%,-50%) translate3d(-3%,1%,24px) rotateX(64deg) rotateY(412deg) rotateZ(394deg) scale(.96); }
-}
-@keyframes frisbee-trace-glint {
-  0%,100% { opacity:.45; transform:rotate(0deg); }
-  50% { opacity:1; transform:rotate(180deg); }
-}
+@keyframes frisbee-trace-glint { 0%,100% { opacity:.4; transform:rotate(0deg); } 50% { opacity:1; transform:rotate(180deg); } }
 @media(max-width:760px) {
-  .portrait-energy-ring { animation-duration:30s; }
-  .energy-ring-two { animation-duration:36s; }
-  .energy-ring-three { animation-duration:44s; }
-  .energy-ring-four { animation-duration:33s; }
-  .energy-ring-five { animation-duration:50s; }
-  .energy-ring-six { animation-duration:27s; }
-  .energy-ring-seven { animation-duration:41s; }
-  .energy-ring-eight { animation-duration:38s; }
+.portrait-energy-ring { animation-duration:36s; }
+.energy-ring-two { animation-duration:42s; }
+.energy-ring-three { animation-duration:49s; }
+.energy-ring-four { animation-duration:39s; }
+.energy-ring-five { animation-duration:55s; }
+.energy-ring-six { animation-duration:33s; }
+.energy-ring-seven { animation-duration:47s; }
+.energy-ring-eight { animation-duration:44s; }
 }
-@media(prefers-reduced-motion:reduce) {
-  .portrait-energy-ring,.portrait-energy-ring::after { animation:none!important; }
-}
+@media(prefers-reduced-motion:reduce) { .portrait-energy-ring,.portrait-energy-ring::after { animation:none!important; } }
