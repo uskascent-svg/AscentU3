@@ -24,50 +24,44 @@ const TAU = Math.PI * 2;
 const toRadians = (degrees: number) => degrees * Math.PI / 180;
 
 function orbitConfig(index: number, total: number): OrbitConfig {
-  const n = index + 1;
-  const pseudo = (value: number) => {
-    const x = Math.sin(value * 127.1 + 311.7) * 43758.5453;
-    return x - Math.floor(x);
-  };
-
-  // Equal angular spacing plus one shared angular velocity prevents relative
-  // drift. Each badge still receives a distinct, deterministic orbital plane.
-  const phase = (TAU * index) / Math.max(total, 1);
   const layer = index % 5;
-  const layerY = [2.05, 1.02, 0, -1.08, -2.12][layer];
-  const layerA = [3.28, 3.48, 3.68, 3.88, 4.08][layer];
-  const layerB = [1.18, 1.36, 1.52, 1.68, 1.84][layer];
+  const rank = Math.floor(index / 5);
+  const layerCount = Math.ceil((total - layer) / 5);
+  const phase = (TAU * rank) / Math.max(layerCount, 1) + layer * 0.19;
+  const layerY = [2.28, 1.18, 0.04, -1.12, -2.22][layer];
+  // A tornado-like funnel: broad outer sweep at the top, narrowing toward the base.
+  const radius = [3.05, 3.28, 3.52, 3.76, 3.98][layer];
+  const seed = (index + 1) * 1.731;
 
   return {
-    a: layerA + (pseudo(n * 1.17) - 0.5) * 0.28,
-    b: layerB + (pseudo(n * 2.31) - 0.5) * 0.24,
-    tilt: 0.42 + pseudo(n * 3.73) * 0.34,
-    node: (pseudo(n * 4.91) - 0.5) * 0.24,
-    layer,
-    centerY: layerY + (pseudo(n * 8.13) - 0.5) * 0.16,
+    a: radius + Math.sin(seed * 2.1) * 0.10,
+    b: radius * (0.82 + (layer % 2) * 0.035),
+    tilt: 0.08 + (layer % 3) * 0.035,
+    node: layer * 0.11,
     phase,
-    // One shared angular velocity preserves the complete 360-degree spacing.
-    speed: 0.19,
-    depth: layer < 2 ? -1.25 : 0.95,
+    layer,
+    centerY: layerY,
+    // Every badge shares angular velocity: its neighbours never drift into clusters.
+    speed: 0.24,
+    depth: 0,
     direction: 1,
-    size: 0.34 + pseudo(n * 6.13) * 0.12,
-    spin: ((n * 7) % 15 - 7) / 100,
-    seed: n * 1.73,
+    size: 0.36 + (index % 3) * 0.025,
+    spin: ((index * 7) % 11 - 5) / 100,
+    seed,
   };
 }
 
 function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
-  const x = config.a * Math.cos(angle);
-  const orbitY = config.b * Math.sin(angle);
-  const tiltedY = orbitY * Math.cos(config.tilt);
-  const z = orbitY * Math.sin(config.tilt) + config.depth;
+  // Horizontal circulation around the vertical portrait axis, like rotating
+  // wind in a tornado. A small vertical wave gives each orbit a subtle 3D helix.
+  const x0 = config.a * Math.cos(angle);
+  const z0 = config.b * Math.sin(angle);
   const cos = Math.cos(config.node);
   const sin = Math.sin(config.node);
-  return target.set(
-    x * cos - tiltedY * sin,
-    config.centerY + x * sin + tiltedY * cos,
-    z,
-  );
+  const x = x0 * cos - z0 * sin;
+  const z = x0 * sin + z0 * cos + config.depth;
+  const y = config.centerY + Math.sin(angle + config.node) * config.tilt;
+  return target.set(x, y, z);
 }
 
 function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
