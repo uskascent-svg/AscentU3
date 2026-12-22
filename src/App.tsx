@@ -1,10 +1,11 @@
-import { useEffect, useState, type FormEvent, type CSSProperties } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowUp, Github, Linkedin, Mail, Code2, Copy, Check, Menu, X, Shield, Terminal, Cloud, MapPin, GraduationCap, ChevronRight, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ProfileTerminal } from '@/components/profile-terminal';
 import { useGlitchEffects } from '@/hooks/use-glitch-effects';
 import { ProjectShowcase } from '@/components/project-showcase';
 import { email, validateContact, contactDraft, stackGroups } from '@/lib/portfolio-data';
+import { OrbitalScene } from '@/components/hero/OrbitalScene';
 
 const profiles = [
   { name: 'GitHub', href: 'https://github.com/uskascent-svg', Icon: Github },
@@ -27,7 +28,7 @@ const orbitTech = [
   { name: 'Git', icon: 'git', color: 'F05032' }, { name: 'GitHub', icon: 'github', color: 'FFFFFF' },
   { name: 'Wazuh', icon: 'wazuh', color: '00AEEF' }, { name: 'PyTorch', icon: 'pytorch', color: 'EE4C2C' },
   { name: 'YOLO', icon: 'ultralytics', color: 'FECF3D' }, { name: 'Supabase', icon: 'supabase', color: '3FCF8E' },
-  { name: 'Vercel', icon: 'vercel', color: 'FFFFFF' }, { name: 'Google ADK', icon: 'google', color: '4285F4' },
+  { name: 'Vercel', icon: 'vercel', color: 'FFFFFF' }, { name: 'SQLAlchemy', icon: 'sqlalchemy', color: 'D71F00' },
 ];
 
 const orbitStyle = (index: number): CSSProperties => {
@@ -105,23 +106,7 @@ function Portfolio() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
-          <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by independent 3D technology orbits">
-            <div className="orbit-planes" aria-hidden="true">
-              <span className="orbit-rail orbit-rail-a" />
-              <span className="orbit-rail orbit-rail-b" />
-              <span className="orbit-rail orbit-rail-c" />
-              <span className="orbit-rail orbit-rail-d" />
-              {orbitTech.map((tech, index) => (
-                <span className={`tech-float-item tech-float-item-${index % 4}`} key={tech.name} style={{ ...orbitStyle(index), "--icon-color": `#${tech.color}` } as CSSProperties}>
-                  <span className="tech-float-logo" title={tech.name}>
-                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
-                  </span>
-                </span>
-              ))}
-            </div>
-            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-5" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
-            <span className="portrait-scanline" aria-hidden="true" />
-          </div>
+          <OrbitalScene technologies={orbitTech} portrait="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-6" />
           <div className="shell hero-content">
             <div className="hero-eyebrow mono-label">CYBERSECURITY / SYSTEMS / AI</div>
             <h1 id="hero-title"><span >UTKARSH</span><span className="surname">KHAIRNAR</span></h1>
