@@ -8,7 +8,8 @@ export function useGlitchEffects() {
     if (!root) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timers = new Set<number>();
-    const glitchTargets = root.querySelectorAll<HTMLElement>('#hero-title, .section h2, .project h3, .hero-role, .brand-tagline, .footer-brand');
+    const headlineTargets = Array.from(root.querySelectorAll<HTMLElement>('h1, h2, h3, h4, .footer-brand'));
+    const glitchTargets = root.querySelectorAll<HTMLElement>('h1, h2, h3, h4, .hero-role, .brand-tagline, .footer-brand');
     glitchTargets.forEach(element => {
       element.dataset.glitch = 'true';
       element.dataset.text = element.textContent?.trim().replace(/\s+/g, ' ') ?? '';
@@ -20,6 +21,28 @@ export function useGlitchEffects() {
       const timer = window.setTimeout(() => { timers.delete(timer); callback(); }, delay);
       timers.add(timer);
     }
+    const headlineObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const element = entry.target as HTMLElement;
+        if (!entry.isIntersecting || element.dataset.typed === 'true') return;
+        if (motion.matches) {
+          element.dataset.typed = 'true';
+          return;
+        }
+        const textLength = Math.max(12, Math.min(64, element.dataset.text?.length ?? element.textContent?.length ?? 24));
+        const duration = Math.min(2200, Math.max(720, textLength * 32));
+        element.style.setProperty('--typing-steps', String(textLength));
+        element.style.setProperty('--typing-duration', `${duration}ms`);
+        element.dataset.typing = 'true';
+        later(() => {
+          element.removeAttribute('data-typing');
+          element.dataset.typed = 'true';
+          element.style.removeProperty('--typing-steps');
+          element.style.removeProperty('--typing-duration');
+        }, duration + 120);
+      });
+    }, { rootMargin: '80px 0px -8% 0px', threshold: 0.1 });
+    headlineTargets.forEach(element => headlineObserver.observe(element));
     function burst(element: HTMLElement) {
       if (motion.matches || document.hidden || element.hasAttribute('data-burst')) return;
       element.dataset['burst'] = Math.random() > .5 ? 'a' : 'b';
@@ -37,6 +60,12 @@ export function useGlitchEffects() {
       timers.forEach(timer => window.clearTimeout(timer));
       timers.clear();
       root?.querySelectorAll('[data-burst]').forEach(element => element.removeAttribute('data-burst'));
+      root?.querySelectorAll('[data-typing], [data-typed]').forEach(element => {
+        element.removeAttribute('data-typing');
+        element.removeAttribute('data-typed');
+        (element as HTMLElement).style.removeProperty('--typing-steps');
+        (element as HTMLElement).style.removeProperty('--typing-duration');
+      });
       if (tagline) tagline.textContent = original;
     }
     // CSS owns continuous motion; pause sections outside the viewport to save work.
@@ -100,6 +129,7 @@ export function useGlitchEffects() {
       motion.removeEventListener('change', start);
       document.removeEventListener('visibilitychange', tabVisibility);
       visibility.disconnect();
+      headlineObserver.disconnect();
       root.removeAttribute('data-motion-paused');
       root.querySelectorAll('[data-motion]').forEach(element => element.removeAttribute('data-motion'));
     };

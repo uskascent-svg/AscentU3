@@ -111,6 +111,14 @@ function Portfolio() {
         <span className="watermark-orbit watermark-orbit-three" />
         <span className="watermark-orbit watermark-orbit-four" />
         <span className="watermark-orbit watermark-orbit-five" />
+        <span className="watermark-ellipse watermark-ellipse-six" />
+        <span className="watermark-ellipse watermark-ellipse-seven" />
+        <span className="watermark-ellipse watermark-ellipse-eight" />
+        <span className="watermark-ellipse watermark-ellipse-nine" />
+        <span className="watermark-glow-sphere watermark-glow-sphere-one" />
+        <span className="watermark-glow-sphere watermark-glow-sphere-two" />
+        <span className="watermark-glow-sphere watermark-glow-sphere-three" />
+        <span className="watermark-glow-sphere watermark-glow-sphere-four" />
       </div>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-primary-foreground focus:p-3">Skip to content</a>
       <header className="site-header">

@@ -185,7 +185,7 @@ function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
     <group>
       <ambientLight intensity={0.78} />
       <directionalLight position={[-4, 5, 8]} intensity={1.6} color="#d8f5ff" />
-      <pointLight position={[0, 2.6, 1.8]} intensity={2.5} color="#a5ff00" distance={9} />
+      <pointLight position={[1.08, 3.18, 2.35]} intensity={3.1} color="#c9ff61" distance={8.5} />
       <pointLight position={[4, -1.5, 1.2]} intensity={1.8} color="#00bfff" distance={8} />
       {configs.map((config, index) => (
         <EnergyOrbit key={technologies[index].name} config={config} color={index % 2 ? '#b3ff39' : '#29caff'} index={index} />

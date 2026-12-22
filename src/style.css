@@ -1146,3 +1146,115 @@
   .leadership-card { transition:none; }
   .leadership-card:hover,.leadership-card:focus-within { transform:none; }
 }
+
+/* Large atmospheric geometry: layered, slow and intentionally independent. */
+.watermark-ellipse {
+  position:absolute;
+  z-index:0;
+  width:var(--ellipse-width);
+  height:var(--ellipse-height);
+  left:var(--ellipse-left);
+  top:var(--ellipse-top);
+  border:1px solid var(--ellipse-color);
+  border-radius:50%;
+  opacity:var(--ellipse-opacity,.42);
+  transform-style:preserve-3d;
+  pointer-events:none;
+  box-shadow:0 0 28px color-mix(in srgb,var(--ellipse-color) 35%,transparent),inset 0 0 20px color-mix(in srgb,var(--ellipse-color) 15%,transparent);
+  animation:atmosphere-ellipse-drift var(--ellipse-drift) ease-in-out infinite, atmosphere-ellipse-spin var(--ellipse-spin) linear infinite;
+  animation-delay:var(--ellipse-delay),var(--ellipse-delay);
+}
+.watermark-ellipse-six { --ellipse-width:clamp(360px,52vw,820px); --ellipse-height:clamp(180px,22vw,360px); --ellipse-left:-9%; --ellipse-top:18%; --ellipse-color:rgba(0,191,255,.24); --ellipse-drift:31s; --ellipse-spin:82s; --ellipse-delay:-12s; transform:rotateX(62deg) rotateZ(18deg); }
+.watermark-ellipse-seven { --ellipse-width:clamp(430px,63vw,960px); --ellipse-height:clamp(210px,26vw,420px); --ellipse-left:42%; --ellipse-top:37%; --ellipse-color:rgba(165,255,0,.18); --ellipse-drift:39s; --ellipse-spin:104s; --ellipse-delay:-27s; transform:rotateX(68deg) rotateZ(-28deg); }
+.watermark-ellipse-eight { --ellipse-width:clamp(320px,47vw,740px); --ellipse-height:clamp(240px,33vw,500px); --ellipse-left:5%; --ellipse-top:62%; --ellipse-color:rgba(0,191,255,.17); --ellipse-drift:27s; --ellipse-spin:71s; --ellipse-delay:-19s; transform:rotateX(58deg) rotateZ(-42deg); }
+.watermark-ellipse-nine { --ellipse-width:clamp(500px,72vw,1100px); --ellipse-height:clamp(170px,20vw,320px); --ellipse-left:28%; --ellipse-top:78%; --ellipse-color:rgba(165,255,0,.14); --ellipse-drift:45s; --ellipse-spin:119s; --ellipse-delay:-35s; transform:rotateX(72deg) rotateZ(12deg); }
+@keyframes atmosphere-ellipse-drift {
+  0%,100% { translate:0 0; scale:1 1; }
+  32% { translate:3vw -2vh; scale:1.05 .94; }
+  68% { translate:-2vw 3vh; scale:.96 1.06; }
+}
+@keyframes atmosphere-ellipse-spin { to { rotate:360deg; } }
+.watermark-glow-sphere {
+  position:absolute;
+  z-index:0;
+  width:var(--sphere-size);
+  aspect-ratio:1;
+  left:var(--sphere-left);
+  top:var(--sphere-top);
+  border-radius:50%;
+  opacity:var(--sphere-opacity,.24);
+  pointer-events:none;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.3),color-mix(in srgb,var(--sphere-color) 76%,transparent) 12%,color-mix(in srgb,var(--sphere-color) 26%,transparent) 36%,transparent 72%);
+  filter:blur(2px) drop-shadow(0 0 32px color-mix(in srgb,var(--sphere-color) 48%,transparent));
+  animation:atmosphere-sphere-drift var(--sphere-drift) ease-in-out infinite alternate;
+  animation-delay:var(--sphere-delay);
+}
+.watermark-glow-sphere-one { --sphere-size:clamp(150px,19vw,310px); --sphere-left:14%; --sphere-top:8%; --sphere-color:#00bfff; --sphere-drift:24s; --sphere-delay:-8s; }
+.watermark-glow-sphere-two { --sphere-size:clamp(190px,24vw,380px); --sphere-left:70%; --sphere-top:27%; --sphere-color:#a5ff00; --sphere-drift:31s; --sphere-delay:-20s; }
+.watermark-glow-sphere-three { --sphere-size:clamp(130px,16vw,260px); --sphere-left:4%; --sphere-top:72%; --sphere-color:#a5ff00; --sphere-drift:28s; --sphere-delay:-14s; }
+.watermark-glow-sphere-four { --sphere-size:clamp(180px,21vw,330px); --sphere-left:58%; --sphere-top:83%; --sphere-color:#00bfff; --sphere-drift:36s; --sphere-delay:-26s; }
+@keyframes atmosphere-sphere-drift {
+  0% { translate:-2vw -1vh; scale:.92; }
+  45% { translate:3vw 2vh; scale:1.08; }
+  100% { translate:-1vw 4vh; scale:.98; }
+}
+
+/* Head key light for the fallback renderer; the Three.js light is aligned to the same area. */
+.orbital-fallback-scene::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 22% 20% at 59% 27%,rgba(210,255,102,.3),rgba(165,255,0,.12) 34%,transparent 72%),radial-gradient(circle at 61% 25%,rgba(255,255,255,.08),transparent 24%);
+  mix-blend-mode:screen;
+  animation:head-key-light 9s ease-in-out infinite;
+}
+@keyframes head-key-light {
+  0%,100% { opacity:.72; transform:translate3d(0,0,0) scale(.98); }
+  50% { opacity:1; transform:translate3d(1.2%, -1%, 0) scale(1.04); }
+}
+
+/* Character-like reveal followed by the existing chromatic glitch bursts. */
+[data-typing] {
+  animation:headline-type var(--typing-duration,1200ms) steps(var(--typing-steps,24),end) both;
+  will-change:clip-path;
+}
+[data-typing][data-burst] {
+  animation:headline-type var(--typing-duration,1200ms) steps(var(--typing-steps,24),end) both,ascent-glitch-jolt var(--burst-duration,440ms) steps(2,end) both;
+}
+@keyframes headline-type {
+  from { clip-path:inset(0 100% 0 0); }
+  to { clip-path:inset(0 0 0 0); }
+}
+
+/* Keep long technical labels readable at every breakpoint. */
+h1,h2,h3,h4,p,.mono-label { min-width:0; overflow-wrap:anywhere; }
+h1,h2,h3,h4 { text-wrap:balance; }
+.section-heading h2,.project h3,.leadership-card h3,.profile-signal-card h3 { max-width:100%; }
+.project-description,.project p,.leadership-card p,.profile-signal-card p { overflow-wrap:anywhere; }
+.project-top,.project-stack,.project-foot,.roadmap-heading,.section-heading { min-width:0; }
+
+/* Neon scrollbar: matches the cyan / lime system without hijacking inner scrolling. */
+html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,var(--background) 86%,var(--cyan)); }
+*::-webkit-scrollbar { width:12px; height:12px; }
+*::-webkit-scrollbar-track { background:linear-gradient(180deg,var(--background),color-mix(in srgb,var(--cyan) 8%,var(--background)),var(--background)); border-left:1px solid rgba(0,191,255,.12); }
+*::-webkit-scrollbar-thumb { min-height:70px; border:3px solid var(--background); border-radius:999px; background:linear-gradient(180deg,var(--cyan),var(--primary)); box-shadow:0 0 14px rgba(165,255,0,.35),0 0 18px rgba(0,191,255,.25); }
+*::-webkit-scrollbar-thumb:hover { background:linear-gradient(180deg,#d6ffff,var(--primary)); }
+.terminal-output { scrollbar-color:var(--cyan) var(--secondary); }
+
+@media(max-width:760px) {
+  .watermark-ellipse-six { left:-32%; top:21%; }
+  .watermark-ellipse-seven { left:24%; top:40%; }
+  .watermark-ellipse-eight { left:-20%; top:66%; }
+  .watermark-ellipse-nine { left:6%; top:82%; }
+  .watermark-glow-sphere-one { left:-10%; top:13%; }
+  .watermark-glow-sphere-two { left:70%; top:31%; }
+  .watermark-glow-sphere-three { left:-14%; top:74%; }
+  .watermark-glow-sphere-four { left:54%; top:86%; }
+  .orbital-fallback-scene::after { background:radial-gradient(ellipse 30% 18% at 57% 29%,rgba(210,255,102,.28),rgba(165,255,0,.1) 34%,transparent 72%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .watermark-ellipse,.watermark-glow-sphere,.orbital-fallback-scene::after { animation:none!important; }
+  [data-typing] { animation:none!important; clip-path:none; }
+}
