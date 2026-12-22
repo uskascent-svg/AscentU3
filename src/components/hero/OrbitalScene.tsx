@@ -77,26 +77,17 @@ function orbitConfig(index: number, total: number): OrbitConfig {
   };
 }
 
-function keepBadgeOutsideFace(target: Vector3, angle: number) {
-  // Keep a generous elliptical corridor clear around the entire face, not just the eyes.
+function isPositionOverFace(target: Vector3) {
+  // Face protection is a render-order decision, never a position clamp.
   const faceCenterY = 2.12;
   const faceRadiusX = 2.18;
   const faceRadiusY = 1.62;
   const dx = target.x / faceRadiusX;
   const dy = (target.y - faceCenterY) / faceRadiusY;
-  const distance = Math.hypot(dx, dy);
-  if (distance < 1) {
-    const safeScale = 1.18 / Math.max(distance, 0.08);
-    const directionX = Math.sign(target.x || Math.cos(angle) || 1);
-    target.x = Math.abs(target.x * safeScale) < faceRadiusX * 0.92
-      ? directionX * faceRadiusX * 1.08
-      : target.x * safeScale;
-    target.y = faceCenterY + (target.y - faceCenterY) * safeScale;
-  }
-  return target;
+  return Math.hypot(dx, dy) < 1.18;
 }
 
-function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3(), protectFace = false) {
+function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
   // Parametric 3D orbit: x/z make a real circular/elliptical turn around the
   // portrait, while y rises and falls as a slow helical sweep. The cone factor
   // makes every path wider at the top and tighter toward the lower body.
@@ -115,31 +106,19 @@ function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()
   );
   target.applyEuler(config.rotation);
   target.y += config.centerY;
-  return protectFace ? keepBadgeOutsideFace(target, angle) : target;
+  return target;
 }
 
-function keepFallbackBadgeOutsideFace(position: Vector3, bounds: DOMRect, scale: number) {
+function isFallbackBadgeOverFace(position: Vector3, bounds: DOMRect, scale: number) {
   const centerX = bounds.width * ORBIT_CENTER_X;
   const centerY = bounds.height * FACE_CENTER_Y;
   const radiusX = Math.min(bounds.width * 0.2, 148);
   const radiusY = Math.min(bounds.height * 0.19, 142);
-  let screenX = centerX + position.x * scale;
-  let screenY = bounds.height * ORBIT_CENTER_Y - position.y * scale;
+  const screenX = centerX + position.x * scale;
+  const screenY = bounds.height * ORBIT_CENTER_Y - position.y * scale;
   const dx = (screenX - centerX) / radiusX;
   const dy = (screenY - centerY) / radiusY;
-  const distance = Math.hypot(dx, dy);
-  const safeDistance = 1.22;
-  if (distance < safeDistance) {
-    const push = safeDistance / Math.max(distance, 0.08);
-    const directionX = Math.sign(screenX - centerX || position.x || 1);
-    screenX = Math.abs((screenX - centerX) * push) < radiusX
-      ? centerX + directionX * radiusX
-      : centerX + (screenX - centerX) * push;
-    screenY = centerY + (screenY - centerY) * push;
-    position.x = (screenX - centerX) / scale;
-    position.y = (bounds.height * ORBIT_CENTER_Y - screenY) / scale;
-  }
-  return position;
+  return Math.hypot(dx, dy) < 1.22;
 }
 
 function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
@@ -174,12 +153,12 @@ function BrandBadge({ tech, config, index }: {
     if (!group.current) return;
     const time = elapsed.current;
     const angle = config.phase + time * config.speed * config.direction;
-    const p = pointOnOrbit(config, angle, orbitPosition.current, true);
+    const p = pointOnOrbit(config, angle, orbitPosition.current);
     group.current.position.copy(p);
     const depthScale = 0.78 + Math.max(0, Math.min(1, (p.z + 3.4) / 6.8)) * 0.32;
     const interactionScale = hovered || selected ? 1.2 : 1;
     group.current.scale.setScalar(config.size * depthScale * interactionScale);
-    group.current.renderOrder = p.z > 0.86 ? 120 : 80;
+    group.current.renderOrder = p.z > 0.86 && !isPositionOverFace(p) ? 120 : 80;
     group.current.rotation.set(
       Math.sin(time * 0.32 + config.seed) * 0.14,
       Math.sin(time * 0.24 + config.seed) * 0.22,
@@ -273,12 +252,12 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
         const badge = badgeRefs.current[index];
         if (!badge) return;
         const angle = config.phase + elapsed * config.speed * config.direction;
-        const position = pointOnOrbit(config, angle, positions[index], true);
-        keepFallbackBadgeOutsideFace(position, bounds, scale);
+        const position = pointOnOrbit(config, angle, positions[index]);
         const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
         const spinAngle = angle * (1 + config.spin);
         badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) rotate(${spinAngle}rad) scale(${depthScale})`;
-        badge.style.zIndex = position.z > 0.85 ? '4' : '2';
+        const overFace = isFallbackBadgeOverFace(position, bounds, scale);
+        badge.style.zIndex = position.z > 0.85 && !overFace ? '4' : '2';
       });
       frame = requestAnimationFrame(render);
     };
