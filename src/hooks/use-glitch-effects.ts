@@ -8,6 +8,11 @@ export function useGlitchEffects() {
     if (!root) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timers = new Set<number>();
+    const glitchTargets = root.querySelectorAll<HTMLElement>('#hero-title, .section h2, .project h3, .hero-role, .brand-tagline, .footer-brand');
+    glitchTargets.forEach(element => {
+      element.dataset.glitch = 'true';
+      element.dataset.text = element.textContent?.trim().replace(/\\s+/g, ' ') ?? '';
+    });
     const tagline = root.querySelector<HTMLElement>('[data-tagline]');
     const original = tagline?.textContent ?? '';
     const hero = root.querySelector<HTMLElement>('.hero');
