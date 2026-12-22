@@ -1366,3 +1366,9 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
   .portrait-energy-rings { inset:8% -5% 10%; }
   .hero-bottom { margin-top:12px; }
 }
+
+
+/* Header menu stays at the far right on every viewport. */
+.menu-toggle { display:inline-flex !important; margin-left:auto; flex:0 0 auto; align-items:center; justify-content:center; }
+.header-inner { justify-content:space-between; }
+@media(min-width:761px) { .menu-toggle { margin-left:18px; } }
