@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-// All mutations affect decorative layers, never accessible names or layout.
+// Headline animation changes only decorative text wrappers; original text remains readable.
 export function useGlitchEffects() {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -8,7 +8,6 @@ export function useGlitchEffects() {
     const root = rootRef.current;
     if (!root) return;
     const appRoot = root;
-
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timers = new Set<number>();
     const headlineTargets = Array.from(appRoot.querySelectorAll<HTMLElement>('h1, h2, h3, h4, .footer-brand'));
@@ -22,80 +21,76 @@ export function useGlitchEffects() {
       timers.add(timer);
     }
 
-    function prepareHeadlineWords(element: HTMLElement) {
-      if (element.dataset.wordsPrepared === 'true') return;
-
+    function prepareHeadlineCharacters(element: HTMLElement) {
+      if (element.dataset.charactersPrepared === 'true') return;
       element.dataset.glitch = 'true';
-      element.dataset.text = element.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+      element.dataset.text = element.textContent?.trim().replace(/\\s+/g, ' ') ?? '';
 
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       const textNodes: Text[] = [];
       let node = walker.nextNode();
       while (node) {
-        if (node.textContent?.trim()) textNodes.push(node as Text);
+        if (node.textContent) textNodes.push(node as Text);
         node = walker.nextNode();
       }
 
       textNodes.forEach(textNode => {
         const fragment = document.createDocumentFragment();
-        const parts = (textNode.textContent ?? '').split(/(\s+)/);
-        parts.forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) {
-            fragment.appendChild(document.createTextNode(part));
-            return;
+        for (const character of Array.from(textNode.textContent ?? '')) {
+          if (/\\s/.test(character)) {
+            fragment.appendChild(document.createTextNode(character));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'typing-char';
+            span.textContent = character;
+            span.setAttribute('aria-hidden', 'true');
+            fragment.appendChild(span);
           }
-          const word = document.createElement('span');
-          word.className = 'typing-word';
-          word.textContent = part;
-          fragment.appendChild(word);
-        });
+        }
         textNode.replaceWith(fragment);
       });
 
-      Array.from(element.querySelectorAll<HTMLElement>('.typing-word')).forEach((word, index) => {
-        word.dataset.wordIndex = String(index);
-        word.dataset.wordVisible = 'false';
-      });
-      element.dataset.wordsPrepared = 'true';
+      element.dataset.charactersPrepared = 'true';
     }
 
-    headlineTargets.forEach(prepareHeadlineWords);
+    headlineTargets.forEach(prepareHeadlineCharacters);
 
-    function setHeadlineWords(element: HTMLElement, visible: boolean) {
-      element.querySelectorAll<HTMLElement>('.typing-word').forEach(word => {
-        word.dataset.wordVisible = String(visible);
+    function setCharactersVisible(element: HTMLElement, visible: boolean) {
+      element.querySelectorAll<HTMLElement>('.typing-char').forEach(character => {
+        character.dataset.charVisible = String(visible);
       });
     }
 
     function revealHeadline(element: HTMLElement) {
-      if (element.dataset.typed === 'true') return;
-      if (element.dataset.typing === 'active') return;
+      if (element.dataset.typed === 'true' || element.dataset.typing === 'active') return;
       if (motion.matches) {
-        setHeadlineWords(element, true);
+        setCharactersVisible(element, true);
         element.removeAttribute('data-typing');
         element.dataset.typed = 'true';
         return;
       }
 
-      const words = Array.from(element.querySelectorAll<HTMLElement>('.typing-word'));
-      if (!words.length) {
+      const characters = Array.from(element.querySelectorAll<HTMLElement>('.typing-char'));
+      if (!characters.length) {
         element.dataset.typed = 'true';
         return;
       }
 
       element.dataset.typing = 'active';
-      let elapsed = 80;
-      words.forEach((word, index) => {
-        const wordText = word.textContent ?? '';
-        const unevenPause = 58 + ((index * 41 + words.length * 17) % 5) * 24;
-        const lengthPause = Math.min(76, wordText.length * 4);
-        const punctuationPause = /[,.;:!?]$/.test(wordText) ? 150 : 0;
-        elapsed += unevenPause + lengthPause + punctuationPause;
+      let elapsed = 120;
+      characters.forEach((character, index) => {
+        const previous = characters[index - 1]?.textContent ?? '';
+        const current = character.textContent ?? '';
+        // Medium pace with small natural variations and longer pauses after punctuation.
+        const variation = (index * 17 + characters.length * 11) % 23;
+        elapsed += 42 + variation;
+        if (/[,.!?;:]/.test(previous)) elapsed += 170 + (index % 4) * 35;
+        else if (previous === '—' || previous === '-') elapsed += 90;
+        if (index > 0 && index % 38 === 0) elapsed += 180;
         const revealAt = elapsed;
         later(() => {
-          word.dataset.wordVisible = 'true';
-          if (word === words[words.length - 1]) {
+          character.dataset.charVisible = 'true';
+          if (character === characters[characters.length - 1]) {
             element.removeAttribute('data-typing');
             element.dataset.typed = 'true';
           }
@@ -108,15 +103,13 @@ export function useGlitchEffects() {
         element.removeAttribute('data-typed');
         if (show) element.removeAttribute('data-typing');
         else element.dataset.typing = 'pending';
-        element.querySelectorAll<HTMLElement>('.typing-word').forEach(word => {
-          word.dataset.wordVisible = String(show);
-        });
+        setCharactersVisible(element, show);
       });
     }
 
     glitchTargets.forEach(element => {
       if (!element.dataset.glitch) element.dataset.glitch = 'true';
-      if (!element.dataset.text) element.dataset.text = element.textContent?.trim().replace(/\s+/g, ' ') ?? '';
+      if (!element.dataset.text) element.dataset.text = element.textContent?.trim().replace(/\\s+/g, ' ') ?? '';
     });
 
     const tagline = appRoot.querySelector<HTMLElement>('[data-tagline]');
@@ -153,7 +146,6 @@ export function useGlitchEffects() {
       if (tagline) tagline.textContent = original;
     }
 
-    // CSS owns continuous motion; pause sections outside the viewport to save work.
     const visibility = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.removeAttribute('data-motion');
@@ -182,19 +174,18 @@ export function useGlitchEffects() {
 
         const symbols = '01/<>_#';
         let frame = 0;
-        function reveal() {
+        function revealTagline() {
           if (!tagline || motion.matches) return;
           frame += 1;
           const settled = Math.ceil(original.length * frame / 10);
           tagline.textContent = [...original]
             .map((char, index) => index < settled || char === ' ' ? char : symbols[Math.floor(Math.random() * symbols.length)])
             .join('');
-          if (frame < 10) later(reveal, 65);
+          if (frame < 10) later(revealTagline, 65);
           else tagline.textContent = original;
         }
-        reveal();
+        revealTagline();
 
-        // Irregular ambient bursts make the glitch visible without constant flicker.
         function ambientGlitch() {
           if (motion.matches || document.hidden) return;
           const activeRoot = rootRef.current;
@@ -228,11 +219,11 @@ export function useGlitchEffects() {
       headlineObserver.disconnect();
       appRoot.removeAttribute('data-motion-paused');
       appRoot.querySelectorAll('[data-motion]').forEach(element => element.removeAttribute('data-motion'));
-      appRoot.querySelectorAll<HTMLElement>('.typing-word').forEach(word => {
-        word.replaceWith(document.createTextNode(word.textContent ?? ''));
+      appRoot.querySelectorAll<HTMLElement>('.typing-char').forEach(character => {
+        character.replaceWith(document.createTextNode(character.textContent ?? ''));
       });
       headlineTargets.forEach(element => {
-        element.removeAttribute('data-words-prepared');
+        element.removeAttribute('data-characters-prepared');
         element.removeAttribute('data-typing');
         element.removeAttribute('data-typed');
       });
