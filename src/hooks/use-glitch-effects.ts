@@ -43,7 +43,6 @@ export function useGlitchEffects() {
             const span = document.createElement('span');
             span.className = 'typing-char';
             span.textContent = character;
-            span.setAttribute('aria-hidden', 'true');
             fragment.appendChild(span);
           }
         }
