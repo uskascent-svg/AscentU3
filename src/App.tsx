@@ -14,20 +14,20 @@ const profiles = [
 ];
 const sections = ['About', 'Projects', 'Stack', 'Journey', 'Education', 'Contact'];
 const orbitTech = [
-  { name: 'Python', icon: 'python', color: 'B7FF00' }, { name: 'C++', icon: 'cplusplus', color: 'B7FF00' },
-  { name: 'Java', icon: 'openjdk', color: 'B7FF00' }, { name: 'JavaScript', icon: 'javascript', color: 'B7FF00' },
-  { name: 'TypeScript', icon: 'typescript', color: 'B7FF00' }, { name: 'React', icon: 'react', color: 'B7FF00' },
-  { name: 'Next.js', icon: 'nextdotjs', color: 'B7FF00' }, { name: 'Node.js', icon: 'nodedotjs', color: 'B7FF00' },
-  { name: 'FastAPI', icon: 'fastapi', color: 'B7FF00' }, { name: 'Flask', icon: 'flask', color: 'B7FF00' },
-  { name: 'PostgreSQL', icon: 'postgresql', color: 'B7FF00' }, { name: 'MySQL', icon: 'mysql', color: 'B7FF00' },
-  { name: 'MongoDB', icon: 'mongodb', color: 'B7FF00' }, { name: 'Redis', icon: 'redis', color: 'B7FF00' },
-  { name: 'AWS', icon: 'amazonaws', color: 'B7FF00' }, { name: 'Azure', icon: 'microsoftazure', color: 'B7FF00' },
-  { name: 'Docker', icon: 'docker', color: 'B7FF00' }, { name: 'Linux', icon: 'linux', color: 'B7FF00' },
-  { name: 'Bash', icon: 'gnubash', color: 'B7FF00' }, { name: 'Terraform', icon: 'terraform', color: 'B7FF00' },
-  { name: 'Git', icon: 'git', color: 'B7FF00' }, { name: 'GitHub', icon: 'github', color: 'B7FF00' },
-  { name: 'Wazuh', icon: 'wazuh', color: 'B7FF00' }, { name: 'PyTorch', icon: 'pytorch', color: 'B7FF00' },
-  { name: 'YOLO', icon: 'ultralytics', color: 'B7FF00' }, { name: 'Supabase', icon: 'supabase', color: 'B7FF00' },
-  { name: 'Vercel', icon: 'vercel', color: 'B7FF00' }, { name: 'Google ADK', icon: 'google', color: 'B7FF00' },
+  { name: 'Python', icon: 'python', color: '3776AB' }, { name: 'C++', icon: 'cplusplus', color: '00599C' },
+  { name: 'Java', icon: 'openjdk', color: 'ED8B00' }, { name: 'JavaScript', icon: 'javascript', color: 'F7DF1E' },
+  { name: 'TypeScript', icon: 'typescript', color: '3178C6' }, { name: 'React', icon: 'react', color: '61DAFB' },
+  { name: 'Next.js', icon: 'nextdotjs', color: 'FFFFFF' }, { name: 'Node.js', icon: 'nodedotjs', color: '5FA04E' },
+  { name: 'FastAPI', icon: 'fastapi', color: '009688' }, { name: 'Flask', icon: 'flask', color: 'FFFFFF' },
+  { name: 'PostgreSQL', icon: 'postgresql', color: '4169E1' }, { name: 'MySQL', icon: 'mysql', color: '4479A1' },
+  { name: 'MongoDB', icon: 'mongodb', color: '47A248' }, { name: 'Redis', icon: 'redis', color: 'FF4438' },
+  { name: 'AWS', icon: 'amazonaws', color: 'FF9900' }, { name: 'Azure', icon: 'microsoftazure', color: '0078D4' },
+  { name: 'Docker', icon: 'docker', color: '2496ED' }, { name: 'Linux', icon: 'linux', color: 'FCC624' },
+  { name: 'Bash', icon: 'gnubash', color: '4EAA25' }, { name: 'Terraform', icon: 'terraform', color: '844FBA' },
+  { name: 'Git', icon: 'git', color: 'F05032' }, { name: 'GitHub', icon: 'github', color: 'FFFFFF' },
+  { name: 'Wazuh', icon: 'wazuh', color: '00AEEF' }, { name: 'PyTorch', icon: 'pytorch', color: 'EE4C2C' },
+  { name: 'YOLO', icon: 'ultralytics', color: 'FECF3D' }, { name: 'Supabase', icon: 'supabase', color: '3FCF8E' },
+  { name: 'Vercel', icon: 'vercel', color: 'FFFFFF' }, { name: 'Google ADK', icon: 'google', color: '4285F4' },
 ];
 
 const orbitStyle = (index: number): CSSProperties => {
@@ -112,7 +112,7 @@ function Portfolio() {
               {orbitTech.map((tech, index) => (
                 <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
                   <span className="tech-orbit-chip" title={tech.name}>
-                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
+                    <span className="tech-orbit-icon-3d" style={{ "--icon-color": `#${tech.color}` } as CSSProperties}><img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" /></span>
                   </span>
                 </span>
               ))}

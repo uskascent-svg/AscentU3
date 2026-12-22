@@ -660,3 +660,52 @@
  .orbit-back .tech-orbit-item { opacity:.35; }
  .orbit-front .tech-orbit-item { opacity:1; }
 }
+
+
+/* Actual dimensional logo treatment: extruded vector marks, not merely a glowing flat tile. */
+.portrait-orbit-layer .tech-orbit-chip {
+  overflow: visible;
+  perspective: 420px;
+  transform-style: preserve-3d;
+  border: 1px solid color-mix(in srgb, var(--icon-color, #b7ff00) 62%, white);
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.32), transparent 48%),
+    linear-gradient(145deg, color-mix(in srgb,var(--icon-color,#b7ff00) 26%,#18212d), #05090f 72%);
+  box-shadow:
+    inset 2px 2px 5px rgba(255,255,255,.38),
+    inset -3px -5px 8px rgba(0,0,0,.92),
+    0 3px 0 #080d13,
+    0 6px 0 #030609,
+    0 9px 14px rgba(0,0,0,.72),
+    0 0 17px color-mix(in srgb,var(--icon-color,#b7ff00) 36%,transparent);
+}
+.portrait-orbit-layer .tech-orbit-chip::after {
+  content:""; position:absolute; z-index:-1; inset:4px 1px -7px 4px;
+  border-radius:12px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--icon-color,#b7ff00) 70%,#101722),#020408 68%);
+  transform:translateZ(-5px);
+  box-shadow:0 5px 10px rgba(0,0,0,.7);
+}
+.portrait-orbit-layer .tech-orbit-icon-3d {
+  width:66%; height:66%; display:grid; place-items:center;
+  transform:translateZ(13px) rotateY(-13deg) rotateX(9deg);
+  transform-style:preserve-3d;
+  filter:
+    drop-shadow(1px 1px 0 color-mix(in srgb,var(--icon-color,#b7ff00) 65%,#101827))
+    drop-shadow(2px 2px 0 color-mix(in srgb,var(--icon-color,#b7ff00) 42%,#080e18))
+    drop-shadow(3px 3px 0 #050912)
+    drop-shadow(4px 5px 3px rgba(0,0,0,.9))
+    drop-shadow(0 0 7px color-mix(in srgb,var(--icon-color,#b7ff00) 70%,transparent));
+  transition:transform .25s ease,filter .25s ease;
+}
+.portrait-orbit-layer .tech-orbit-icon-3d img {
+  width:100%; height:100%; object-fit:contain;
+  filter:none; transform:translateZ(0);
+}
+.portrait-orbit-layer .tech-orbit-chip:hover .tech-orbit-icon-3d {
+  transform:translateZ(19px) rotateY(-22deg) rotateX(13deg) scale(1.12);
+}
+.orbit-back .tech-orbit-icon-3d { filter:brightness(.58) saturate(.8); }
+@media(max-width:760px) {
+ .portrait-orbit-layer .tech-orbit-icon-3d { transform:translateZ(10px) rotateY(-12deg) rotateX(8deg); }
+}
