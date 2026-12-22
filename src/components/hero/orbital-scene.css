@@ -49,13 +49,10 @@
 
 /* Reliable animated fallback: badges keep orbiting even when WebGL is unavailable. */
 .fallback-tech {
-  animation: fallback-tech-orbit var(--fallback-speed, 24s) linear infinite;
-  animation-delay: calc(var(--fallback-angle) * -0.055s);
+  animation: fallback-tech-orbit 28s linear infinite;
+  animation-delay: calc(var(--fallback-angle) * -0.07778s);
   will-change: transform;
 }
-.fallback-tech:nth-of-type(3n) { --fallback-speed: 19s; }
-.fallback-tech:nth-of-type(3n + 1) { --fallback-speed: 27s; }
-.fallback-tech:nth-of-type(3n + 2) { --fallback-speed: 33s; }
 @property --orbit-angle { syntax:'<angle>'; inherits:false; initial-value:0deg; }
 @keyframes fallback-tech-orbit { from { --orbit-angle:0deg; } to { --orbit-angle:360deg; } }
 .fallback-orbit { animation:fallback-rail-turn 36s linear infinite; }
