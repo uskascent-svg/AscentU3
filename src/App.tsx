@@ -38,6 +38,7 @@ const orbitStyle = (index: number): CSSProperties => {
   const duration = 24 + ((index * 11) % 23);
   return {
     '--orbit-radius': `min(${radius}px, 47vw)`,
+    '--orbit-phase': `${(index * 137.5) % 360}deg`,
     '--orbit-tilt': `${tilt}deg`,
     '--orbit-azimuth': `${azimuth}deg`,
     '--orbit-depth': `${((index * 29) % 91) - 45}px`,
@@ -111,7 +112,7 @@ function Portfolio() {
               <span className="orbit-rail orbit-rail-c" />
               <span className="orbit-rail orbit-rail-d" />
               {orbitTech.map((tech, index) => (
-                <span className={`tech-float-item tech-float-item-${index % 4}`} key={tech.name} style={orbitStyle(index)}>
+                <span className={`tech-float-item tech-float-item-${index % 4}`} key={tech.name} style={{ ...orbitStyle(index), "--icon-color": `#${tech.color}` } as CSSProperties}>
                   <span className="tech-float-logo" title={tech.name}>
                     <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
                   </span>

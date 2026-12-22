@@ -873,3 +873,20 @@
 @media(prefers-reduced-motion:reduce) {
  .tech-float-item,.tech-float-logo { animation:none!important; }
 }
+
+/* Correct ellipse math and per-logo brand tint. */
+.orbit-planes { transform:rotateX(61deg) rotateZ(-10deg) scaleY(.56); transform-origin:50% 50%; }
+.tech-float-item {
+  animation-name:ascent-reference-orbit;
+  transform-style:preserve-3d;
+}
+@keyframes ascent-reference-orbit {
+  from { transform:rotateZ(var(--orbit-phase)) translateX(var(--rx)) rotateZ(calc(0deg - var(--orbit-phase))); }
+  to { transform:rotateZ(calc(var(--orbit-phase) + 360deg)) translateX(var(--rx)) rotateZ(calc(0deg - var(--orbit-phase) - 360deg)); }
+}
+.tech-float-logo {
+  transform:translate(-50%,-50%) scaleY(1.8) translateZ(24px);
+}
+.tech-float-item-1 .tech-float-logo { transform:translate(-50%,-50%) scaleY(2.13) translateZ(24px); }
+.tech-float-item-2 .tech-float-logo { transform:translate(-50%,-50%) scaleY(1.72) translateZ(24px); }
+.tech-float-item-3 .tech-float-logo { transform:translate(-50%,-50%) scaleY(2) translateZ(24px); }
