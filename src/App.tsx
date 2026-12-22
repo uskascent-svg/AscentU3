@@ -29,6 +29,15 @@ const orbitTech = [
   { name: 'YOLO', icon: 'ultralytics' }, { name: 'Supabase', icon: 'supabase' },
   { name: 'Vercel', icon: 'vercel' }, { name: 'Google ADK', icon: 'google' },
 ];
+
+const orbitStyle = (index: number): CSSProperties => ({
+  '--orbit-x': `${92 + (index * 31) % 108}px`,
+  '--orbit-y': `${76 + (index * 23) % 86}px`,
+  '--orbit-depth': `${72 + (index * 37) % 118}px`,
+  '--orbit-duration': `${13 + (index * 7) % 17}s`,
+  '--orbit-delay': `${-((index * 3.71) % 27)}s`,
+  '--orbit-size': `${32 + (index % 3) * 4}px`,
+} as CSSProperties);
 const learning = [
   { name: 'Cloud & infrastructure', description: 'AWS and Azure fundamentals, IAM, cloud security, and infrastructure-as-code with Terraform.' },
   { name: 'Linux & networking', description: 'Strengthening system fundamentals through Linux, Bash, networking, and hands-on labs.' },
@@ -88,22 +97,26 @@ function Portfolio() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
           <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by the technologies in his toolkit">
-            <div className="portrait-orbit-system" aria-label="Technology icons orbiting in three dimensions">
-              {[0, 1, 2].map((plane) => (
-                <div className={`portrait-orbit-plane orbit-plane-${plane + 1}`} key={plane} aria-hidden="true">
-                  <span className="orbit-ring" />
-                  {orbitTech.filter((_, index) => index % 3 === plane).map((tech, index, items) => (
-                    <span className="tech-orbit-item" key={tech.name} style={{ '--angle': `${index * 360 / items.length}deg` } as CSSProperties}>
-                      <span className="tech-orbit-chip" title={tech.name}>
-                        <img src={`https://cdn.simpleicons.org/${tech.icon}`} alt="" loading="lazy" decoding="async" />
-                        <span className="tech-orbit-label">{tech.name}</span>
-                      </span>
-                    </span>
-                  ))}
-                </div>
+            <div className="portrait-orbit-layer orbit-back" aria-hidden="true">
+              {orbitTech.map((tech, index) => (
+                <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
+                  <span className="tech-orbit-chip" title={tech.name}>
+                    <img src={`https://cdn.simpleicons.org/${tech.icon}`} alt="" loading="lazy" decoding="async" />
+                  </span>
+                </span>
               ))}
             </div>
-            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cyber-portrait.webp?v=20261222-2" width={480} height={720} loading="eager" fetchPriority="high" decoding="async" alt="Illustrated portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
+            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-3" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
+            <div className="portrait-orbit-layer orbit-front" aria-hidden="true">
+              {orbitTech.map((tech, index) => (
+                <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
+                  <span className="tech-orbit-chip" title={tech.name}>
+                    <img src={`https://cdn.simpleicons.org/${tech.icon}`} alt="" loading="lazy" decoding="async" />
+                    <span className="tech-orbit-label">{tech.name}</span>
+                  </span>
+                </span>
+              ))}
+            </div>
             <span className="portrait-scanline" aria-hidden="true" />
           </div>
           <div className="shell hero-content">

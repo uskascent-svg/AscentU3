@@ -526,3 +526,53 @@
 @media(prefers-reduced-motion:reduce) {
  .portrait-orbit-plane { animation:none !important; }
 }
+
+
+/* Independent 3D paths: rear icons sit beneath the transparent portrait, front icons above it. */
+.hero-portrait-stage { perspective: 1100px; perspective-origin: 50% 48%; transform-style: preserve-3d; overflow: visible; }
+.hero-portrait { z-index: 3; }
+.portrait-orbit-layer { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; }
+.portrait-orbit-layer.orbit-back { z-index: 2; }
+.portrait-orbit-layer.orbit-front { z-index: 4; }
+.portrait-orbit-layer .tech-orbit-item {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-style: preserve-3d;
+  animation: ascent-independent-orbit var(--orbit-duration) linear infinite;
+  animation-delay: var(--orbit-delay);
+}
+.orbit-back .tech-orbit-item { animation-name: ascent-independent-orbit, ascent-back-visibility; }
+.orbit-front .tech-orbit-item { animation-name: ascent-independent-orbit, ascent-front-visibility; }
+.portrait-orbit-layer .tech-orbit-chip {
+  position: absolute; left: 0; top: 0; width: var(--orbit-size); height: var(--orbit-size);
+  margin: 0; display: grid; place-items: center; transform: translate(-50%, -50%);
+  border: 1px solid color-mix(in oklab,var(--primary) 58%,var(--border));
+  border-radius: 50%; background: color-mix(in oklab,var(--background) 88%,transparent);
+  box-shadow: 0 0 20px color-mix(in oklab,var(--primary) 22%,transparent), inset 0 0 12px color-mix(in oklab,var(--primary) 10%,transparent);
+  backdrop-filter: blur(8px);
+}
+.portrait-orbit-layer .tech-orbit-chip img { width: 19px; height: 19px; object-fit: contain; }
+.portrait-orbit-layer .tech-orbit-label { z-index: 2; }
+.orbit-back .tech-orbit-chip { filter: saturate(.8); }
+@keyframes ascent-independent-orbit {
+  0%, 100% { transform: translate3d(0, calc(var(--orbit-y) * -1), var(--orbit-depth)); }
+  25% { transform: translate3d(var(--orbit-x), 0, 0); }
+  50% { transform: translate3d(0, var(--orbit-y), calc(var(--orbit-depth) * -1)); }
+  75% { transform: translate3d(calc(var(--orbit-x) * -1), 0, 0); }
+}
+@keyframes ascent-front-visibility {
+  0%, 32%, 68%, 100% { opacity: 1; }
+  44%, 56% { opacity: 0; }
+}
+@keyframes ascent-back-visibility {
+  0%, 32%, 68%, 100% { opacity: 0; }
+  44%, 56% { opacity: 1; }
+}
+@media (max-width: 760px) {
+  .portrait-orbit-layer .tech-orbit-chip { width: calc(var(--orbit-size) * .82); height: calc(var(--orbit-size) * .82); }
+  .portrait-orbit-layer .tech-orbit-chip img { width: 16px; height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-orbit-layer .tech-orbit-item { animation: none !important; }
+  .orbit-back .tech-orbit-item { opacity: .7; }
+  .orbit-front .tech-orbit-item { display: none; }
+}
