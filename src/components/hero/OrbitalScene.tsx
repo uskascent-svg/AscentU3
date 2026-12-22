@@ -29,12 +29,12 @@ function orbitConfig(index: number): OrbitConfig {
   return {
     a: 3.35 + layer * 0.22 + ((n * 17) % 4) / 20,
     b: 4.15 + layer * 0.24 + ((n * 13) % 4) / 20,
-    tilt: 0.035,
-    node: 0,
+    tilt: 0.48 + layer * 0.045,
+    node: layer * 0.34,
     layer,
     phase: toRadians((n * 137.507764) % 360),
     speed: 0.24 + ((n * 11) % 25) / 100,
-    depth: 2.15 + layer * 0.12,
+    depth: -0.24 + layer * 0.12,
     direction: n % 3 === 0 ? -1 : 1,
     size: 0.38 + (n % 3) * 0.045,
     spin: ((n * 7) % 15 - 7) / 100,
@@ -44,9 +44,9 @@ function orbitConfig(index: number): OrbitConfig {
 
 function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
   const x = config.a * Math.cos(angle);
-  const y = config.b * Math.sin(angle);
-  const tiltedY = y * Math.cos(config.tilt);
-  const z = y * Math.sin(config.tilt) + config.depth;
+  const orbitY = config.b * Math.sin(angle);
+  const tiltedY = orbitY * Math.cos(config.tilt);
+  const z = orbitY * Math.sin(config.tilt) + config.depth;
   const cos = Math.cos(config.node);
   const sin = Math.sin(config.node);
   return target.set(x * cos - tiltedY * sin, x * sin + tiltedY * cos + 0.08, z);
@@ -161,7 +161,7 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
       <div className="fallback-orbit fallback-orbit-c" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
-        <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-layer': index % 5, '--fallback-color': '#' + tech.color } as CSSProperties}>
+        <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-layer': index % 5, '--fallback-color': '#' + tech.color, '--fallback-rx': (39 + (index % 5) * 2) + '%', '--fallback-ry': (43 + (index % 5) * 2) + '%' } as CSSProperties}>
           <img src={'https://cdn.simpleicons.org/' + tech.icon + '/' + tech.color} alt="" loading="lazy" />
         </span>
       ))}
