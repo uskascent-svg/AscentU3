@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, ShieldCheck, Radar, Fingerprint, FileCheck2 } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Radar, Fingerprint, FileCheck2, Recycle, Orbit } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { projects, type PortfolioProject } from '@/lib/portfolio-data';
@@ -15,10 +15,10 @@ export function ProjectShowcase() {
   const [activeId, setActiveId] = useState('ascent-safety');
   const activeProject = projects.find(project => project.id === activeId) ?? projects[0];
   return <div className="project-showcase">
-    <p className="showcase-intro">Selected security-focused builds spanning monitoring, event analysis, evidence integrity and applied-cryptography research. Explore each project’s current status and technical direction.</p>
+    <p className="showcase-intro">Selected builds spanning security operations, evidence integrity, sustainability, scientific simulation and applied-cryptography research. Explore each project’s current status and technical direction.</p>
     <div className="projects-grid featured-two">{projects.map((project, index) => {
-      const Icon = project.id === 'ascent-safety' ? ShieldCheck : project.id === 'soc-io' ? Radar : project.id === 'ascent-integrity' ? FileCheck2 : Fingerprint;
-      const mode = project.id === 'ascent-safety' ? 'DEFEND' : project.id === 'soc-io' ? 'ANALYSE' : project.id === 'ascent-integrity' ? 'VERIFY' : 'PROTECT';
+      const Icon = project.id === 'ascent-safety' ? ShieldCheck : project.id === 'soc-io' ? Radar : project.id === 'ascent-integrity' ? FileCheck2 : project.id === 'e-cycle' ? Recycle : project.id === 'black-hole' ? Orbit : Fingerprint;
+      const mode = project.id === 'ascent-safety' ? 'DEFEND' : project.id === 'soc-io' ? 'ANALYSE' : project.id === 'ascent-integrity' ? 'VERIFY' : project.id === 'e-cycle' ? 'CIRCULATE' : project.id === 'black-hole' ? 'LENS' : 'PROTECT';
       return <article id={`project-${project.id}`} className={`project project-${project.id} ${activeId === project.id ? 'project-selected' : ''}`} key={project.id} aria-labelledby={`title-${project.id}`}>
         <div className="project-visual" aria-hidden="true"><Icon size={46} strokeWidth={1} /><span className="mono-label">0{index + 1} / {mode}</span></div>
         <div className="project-top"><span className="mono-label">{project.domain}</span><span className="project-status">{project.status}</span></div>
