@@ -68,3 +68,24 @@
 .fallback-tech-mark { position:absolute; inset:0; display:grid; place-items:center; color:var(--fallback-color); font:700 10px/1 var(--font-mono); letter-spacing:-.04em; }
 .fallback-tech img { position:relative; z-index:1; width:27px; height:27px; object-fit:contain; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
 @media(max-width:760px) { .fallback-tech { width:34px; height:34px; border-radius:10px; } .fallback-tech-mark { font-size:9px; } .fallback-tech img { width:21px; height:21px; } }
+
+/* A single tapered, softly illuminated vortex behind the moving badges. */
+.orbital-fallback-scene::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:5%;
+  width:88%;
+  height:90%;
+  transform:translateX(-50%);
+  clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);
+  background:
+    repeating-linear-gradient(132deg,transparent 0 22px,rgba(0,190,255,.12) 23px 25px,transparent 26px 48px),
+    linear-gradient(180deg,rgba(0,190,255,.025),rgba(0,190,255,.13) 70%,rgba(165,255,0,.07));
+  filter:blur(7px);
+  opacity:.72;
+  pointer-events:none;
+}
+.fallback-portrait { z-index:3; }
+.fallback-tech { z-index:4; }
