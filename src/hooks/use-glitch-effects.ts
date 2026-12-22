@@ -74,7 +74,9 @@ export function useGlitchEffects() {
         // Irregular ambient bursts make the glitch visible without constant flicker.
         function ambientGlitch() {
           if (motion.matches || document.hidden) return;
-          const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-glitch]'))
+          const activeRoot = rootRef.current;
+          if (!activeRoot) return;
+          const targets = Array.from(activeRoot.querySelectorAll<HTMLElement>('[data-glitch]'))
             .filter(element => !element.closest('[data-motion="paused"]'));
           if (targets.length) {
             const target = targets[Math.floor(Math.random() * targets.length)];
