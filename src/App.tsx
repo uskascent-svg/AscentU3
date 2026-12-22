@@ -126,7 +126,6 @@ function Portfolio() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
           <div className="hero-visual-atmosphere" aria-hidden="true">
-            <div className="u3-orbit-mark"><span>U3</span></div>
             <div className="hero-hud-ring hud-ring-one" /><div className="hero-hud-ring hud-ring-two" />
             <span className="hero-coordinate-tag">ASCENT // 003</span>
             <span className="hero-coordinate-tag hero-coordinate-tag-bottom">SECURITY · SYSTEMS · AI</span>
