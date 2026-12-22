@@ -1,0 +1,20 @@
+{
+  "source_project": "c17a6d2f-8db6-4b42-8274-94e3c745732c",
+  "base_commit": "61663548c63e8f5292435c0611634d1eab6d5ffb",
+  "profile": {
+    "github": "https://github.com/uskascent-svg",
+    "linkedin": "https://www.linkedin.com/in/utkarsh-khairnar-7a467237b/",
+    "email": "uskascent@gmail.com"
+  },
+  "project_sources": [
+    "https://github.com/uskascent-svg/Ascent-Safety-",
+    "https://github.com/uskascent-svg/soc-io",
+    "No public StegoSafety repository verified"
+  ],
+  "preserved_files": [
+    "src/styles.css",
+    "src/hooks/use-glitch-effects.ts",
+    "src/components/portfolio-effects.tsx"
+  ],
+  "validation": "Not run against the full original repository in this environment."
+}
