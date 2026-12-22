@@ -90,7 +90,7 @@ function Portfolio() {
                 </span>
               ))}
             </div>
-            <img className="hero-portrait" src="/AscentU3/assets/portrait.png" width={480} height={720} loading="eager" fetchPriority="high" decoding="async" alt="Illustrated portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
+            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cyber-portrait.webp" width={480} height={720} loading="eager" fetchPriority="high" decoding="async" alt="Illustrated portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
             <span className="portrait-scanline" aria-hidden="true" />
           </div>
           <div className="shell hero-content">
