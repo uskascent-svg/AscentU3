@@ -26,8 +26,8 @@ const toRadians = (degrees: number) => degrees * Math.PI / 180;
 function orbitConfig(index: number): OrbitConfig {
   const n = index + 1;
   return {
-    a: 5.55 + ((n * 17) % 10) / 10,
-    b: 4.65 + ((n * 13) % 8) / 10,
+    a: 3.85 + ((n * 17) % 9) / 10,
+    b: 4.05 + ((n * 13) % 7) / 10,
     tilt: 0,
     node: 0,
     phase: toRadians((n * 137.507764) % 360),
