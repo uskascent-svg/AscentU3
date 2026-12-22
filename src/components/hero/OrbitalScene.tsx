@@ -23,18 +23,17 @@ type OrbitConfig = {
 
 const TAU = Math.PI * 2;
 const LAYERS = [
-  { centerY: 2.5, a: 2.75, b: 0.48, depth: 0.28, node: -0.18, speed: 0.25, direction: 1 },
-  { centerY: 1.25, a: 3.15, b: 0.58, depth: 0.14, node: 0.12, speed: 0.25, direction: 1 },
-  { centerY: 0, a: 3.55, b: 0.68, depth: 0, node: -0.1, speed: 0.25, direction: 1 },
-  { centerY: -1.25, a: 3.95, b: 0.78, depth: -0.14, node: 0.16, speed: 0.25, direction: 1 },
-  { centerY: -2.5, a: 4.35, b: 0.88, depth: -0.28, node: -0.14, speed: 0.25, direction: 1 },
+  // Five overlapping height bands create one tapered vortex, not five isolated rings.
+  { centerY: 2.35, a: 2.45, b: 0.62, depth: 0.26, node: -0.18, speed: 0.72, direction: 1 },
+  { centerY: 1.2, a: 2.9, b: 0.72, depth: 0.14, node: 0.12, speed: 0.76, direction: 1 },
+  { centerY: 0.05, a: 3.35, b: 0.82, depth: 0, node: -0.1, speed: 0.70, direction: 1 },
+  { centerY: -1.1, a: 3.8, b: 0.92, depth: -0.14, node: 0.16, speed: 0.78, direction: 1 },
+  { centerY: -2.25, a: 4.25, b: 1.02, depth: -0.28, node: -0.14, speed: 0.74, direction: 1 },
 ] as const;
 
 function orbitConfig(index: number, total: number): OrbitConfig {
   const layer = index % LAYERS.length;
   const layerSpec = LAYERS[layer];
-  const layerCount = Math.ceil((total - layer) / LAYERS.length);
-  const slot = Math.floor(index / LAYERS.length);
   const variation = ((index * 17) % 11) / 10 - 0.5;
   return {
     a: layerSpec.a + variation * 0.12,
@@ -42,9 +41,10 @@ function orbitConfig(index: number, total: number): OrbitConfig {
     centerY: layerSpec.centerY,
     depth: layerSpec.depth + variation * 0.08,
     rotation: new Euler(0, layerSpec.node, 0),
-    phase: (TAU * slot) / layerCount + layer * 0.09,
+    // Golden-angle spacing distributes every badge around the full vortex.
+    phase: index * 2.399963229728653,
     layer,
-    speed: layerSpec.speed,
+    speed: layerSpec.speed * (0.94 + ((index * 7) % 8) * 0.018),
     direction: layerSpec.direction,
     size: 0.39 + ((index % 3) * 0.025),
     spin: ((index * 7) % 15 - 7) / 100,
@@ -71,11 +71,16 @@ function keepBadgeOutsideFace(target: Vector3, angle: number) {
 }
 
 function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
-  // Keep every badge on a horizontal ring around the portrait's vertical axis.
-  target.set(config.a * Math.cos(angle), 0, config.b * Math.sin(angle));
+  // Project the rotating vortex into the portrait plane: x and y both orbit,
+  // while z supplies near/far depth. The wider lower bands form the funnel.
+  const wobble = 1 + 0.035 * Math.sin(angle * 2 + config.seed);
+  target.set(
+    config.a * Math.cos(angle) * wobble,
+    config.b * Math.sin(angle),
+    config.depth + 0.42 * Math.cos(angle),
+  );
   target.applyEuler(config.rotation);
   target.y += config.centerY;
-  target.z += config.depth;
   return target;
 }
 
