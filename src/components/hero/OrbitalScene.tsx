@@ -70,7 +70,7 @@ function keepBadgeOutsideFace(target: Vector3, angle: number) {
   return target;
 }
 
-function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
+function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3(), protectFace = false) {
   // Project the rotating vortex into the portrait plane: x and y both orbit,
   // while z supplies near/far depth. The wider lower bands form the funnel.
   const wobble = 1 + 0.035 * Math.sin(angle * 2 + config.seed);
@@ -81,7 +81,7 @@ function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()
   );
   target.applyEuler(config.rotation);
   target.y += config.centerY;
-  return target;
+  return protectFace ? keepBadgeOutsideFace(target, angle) : target;
 }
 
 function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
@@ -116,7 +116,7 @@ function BrandBadge({ tech, config, index }: {
     if (!group.current) return;
     const time = elapsed.current;
     const angle = config.phase + time * config.speed * config.direction;
-    const p = pointOnOrbit(config, angle, orbitPosition.current);
+    const p = pointOnOrbit(config, angle, orbitPosition.current, true);
     group.current.position.copy(p);
     const depthScale = 0.78 + Math.max(0, Math.min(1, (p.z + 3.4) / 6.8)) * 0.32;
     const interactionScale = hovered || selected ? 1.2 : 1;
@@ -203,7 +203,7 @@ function FallbackBadge({ tech, config }: { tech: Technology; config: OrbitConfig
       const scale = Math.min(bounds.width / 11.8, bounds.height / 9.8);
       const elapsed = (now - started) / 1000;
       const angle = config.phase + elapsed * config.speed * config.direction;
-      const position = pointOnOrbit(config, angle, orbitPosition.current);
+      const position = pointOnOrbit(config, angle, orbitPosition.current, true);
       const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
       badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) scale(${depthScale})`;
       badge.style.zIndex = position.z > 0.86 ? '12' : '4';
