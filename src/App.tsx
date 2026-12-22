@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type CSSProperties } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowUp, Github, Linkedin, Mail, Code2, Copy, Check, Menu, X, Shield, Terminal, Cloud, MapPin, GraduationCap, ChevronRight, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ProfileTerminal } from '@/components/profile-terminal';
