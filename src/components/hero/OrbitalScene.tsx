@@ -26,10 +26,10 @@ const toRadians = (degrees: number) => degrees * Math.PI / 180;
 function orbitConfig(index: number): OrbitConfig {
   const n = index + 1;
   return {
-    a: 6.35 + ((n * 17) % 16) / 10,
-    b: 4.85 + ((n * 13) % 16) / 10,
-    tilt: toRadians(12 + ((n * 19) % 24)),
-    node: toRadians((n * 47) % 180),
+    a: 5.55 + ((n * 17) % 10) / 10,
+    b: 4.65 + ((n * 13) % 8) / 10,
+    tilt: 0,
+    node: 0,
     phase: toRadians((n * 137.507764) % 360),
     speed: 0.24 + ((n * 11) % 25) / 100,
     depth: -5.8 - ((n * 23) % 14) / 10,
@@ -125,12 +125,9 @@ function Portrait({ src }: { src: string }) {
 }
 
 function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
-  const root = useRef<Group>(null);
-  const { pointer } = useThree();
-  useFrame((_, delta) => { if (root.current) { root.current.rotation.y += (pointer.x * 0.09 - root.current.rotation.y) * Math.min(1, delta * 1.8); root.current.rotation.x += (-pointer.y * 0.055 - root.current.rotation.x) * Math.min(1, delta * 1.8); } });
   const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index)), [technologies]);
   return (
-    <group ref={root}>
+    <group>
       <ambientLight intensity={0.78} />
       <directionalLight position={[-4, 5, 8]} intensity={1.6} color="#d8f5ff" />
       <pointLight position={[0, 2.6, 1.8]} intensity={2.5} color="#a5ff00" distance={9} />
@@ -173,7 +170,7 @@ export function OrbitalScene({ technologies, portrait }: OrbitalSceneProps) {
   return (
     <div className="orbital-scene" aria-label="Interactive 3D technology ecosystem surrounding Utkarsh's portrait">
       <OrbitalErrorBoundary fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
-        <Canvas camera={{ position: [0, 0, 15], fov: 36, near: 0.1, far: 50 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance", stencil: false, depth: true }} fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
+        <Canvas camera={{ position: [0, 0, 15], fov: 48, near: 0.1, far: 50 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance", stencil: false, depth: true }} fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
           <Suspense fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
             <SceneContents technologies={technologies} portrait={portrait} />
           </Suspense>
