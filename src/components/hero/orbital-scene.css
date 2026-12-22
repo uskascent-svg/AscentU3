@@ -39,7 +39,7 @@
 .fallback-orbit-c { width:76%; height:76%; border-color:rgba(0,190,255,.2); transform:translate(-50%,-50%) rotate(68deg); }
 .fallback-orbit-d { width:112%; height:62%; border-color:rgba(165,255,0,.24); transform:translate(-50%,-50%) rotate(-38deg); animation-duration:54s; animation-direction:reverse; }
 .fallback-orbit-e { width:96%; height:88%; border-color:rgba(0,190,255,.18); transform:translate(-50%,-50%) rotate(14deg); animation-duration:68s; }
-.fallback-tech { position:absolute; z-index:4; left:50%; top:50%; width:38px; height:38px; display:grid; place-items:center; border-radius:10px; border:1px solid color-mix(in srgb,var(--fallback-color) 60%,transparent); background:rgba(3,10,16,.88); box-shadow:0 0 16px color-mix(in srgb,var(--fallback-color) 28%,transparent); offset-path:ellipse(var(--fallback-rx,43%) var(--fallback-ry,47%) at 50% 50%); offset-distance:0%; offset-rotate:0deg; }
+.fallback-tech { position:absolute; z-index:4; left:50%; top:50%; width:38px; height:38px; display:grid; place-items:center; border-radius:10px; border:1px solid color-mix(in srgb,var(--fallback-color) 60%,transparent); background:rgba(3,10,16,.88); box-shadow:0 0 16px color-mix(in srgb,var(--fallback-color) 28%,transparent); transform:translate(calc(cos(var(--orbit-angle,0deg)) * var(--fallback-rx)),calc(sin(var(--orbit-angle,0deg)) * var(--fallback-ry))) translate(-50%,-50%); }
 .fallback-tech img { width:25px; height:25px; object-fit:contain; }
 @media(max-width:760px) { .fallback-tech { width:30px; height:30px; } .fallback-tech img { width:19px; height:19px; } .fallback-portrait { height:78%; max-width:78%; } }
 /* Interactive 3D canvas accepts mouse, pen and touch input. */
@@ -56,7 +56,8 @@
 .fallback-tech:nth-of-type(3n) { --fallback-speed: 19s; }
 .fallback-tech:nth-of-type(3n + 1) { --fallback-speed: 27s; }
 .fallback-tech:nth-of-type(3n + 2) { --fallback-speed: 33s; }
-@keyframes fallback-tech-orbit { from { offset-distance:0%; } to { offset-distance:100%; } }
+@property --orbit-angle { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+@keyframes fallback-tech-orbit { from { --orbit-angle:0deg; } to { --orbit-angle:360deg; } }
 .fallback-orbit { animation:fallback-rail-turn 36s linear infinite; }
 .fallback-orbit-b { animation-duration:48s; animation-direction:reverse; }
 .fallback-orbit-c { animation-duration:62s; }
@@ -66,10 +67,10 @@
 }
 
 /* Five elliptical fallback tracks wrap the portrait at different heights. */
-.fallback-tech { z-index:4; offset-anchor:center; }
-@media(max-width:760px) { .fallback-portrait { max-width:64%; height:72%; } }
-@supports not (offset-path:ellipse(40% 40% at 50% 50%)) {
-  .fallback-tech { --fallback-radius:clamp(150px,40vw,210px); transform:rotate(var(--fallback-angle)) translateX(var(--fallback-radius)) rotate(calc(0deg - var(--fallback-angle))); }
+.fallback-tech { z-index:4; --fallback-rx:calc(clamp(220px,27vw,390px) + var(--fallback-layer,0) * 18px); --fallback-ry:calc(clamp(220px,32vh,360px) + var(--fallback-layer,0) * 20px); }
+@media(max-width:760px) {
+  .fallback-tech { --fallback-rx:calc(clamp(145px,39vw,190px) + var(--fallback-layer,0) * 12px); --fallback-ry:calc(clamp(165px,23vh,255px) + var(--fallback-layer,0) * 15px); }
+  .fallback-portrait { max-width:64%; height:72%; }
 }
 
 
