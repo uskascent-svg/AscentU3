@@ -1342,3 +1342,27 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
   .hero-bottom { position:relative; z-index:3; margin-top:20px; padding-top:12px; font-size:7px; }
   .terminal-placement { margin-top:12px; }
 }
+
+
+/* Give the introduction its own space; show the portrait below the copy on mobile. */
+@media(max-width:760px) {
+  .hero { overflow:visible; }
+  .hero-content { z-index:2; }
+  .orbital-scene {
+    position:relative !important;
+    display:block;
+    inset:auto !important;
+    right:auto !important;
+    left:auto !important;
+    top:auto !important;
+    z-index:1;
+    width:min(100%,520px) !important;
+    height:clamp(280px,78vw,390px) !important;
+    min-height:0 !important;
+    max-height:390px;
+    margin:10px auto 0 !important;
+    opacity:1;
+  }
+  .portrait-energy-rings { inset:8% -5% 10%; }
+  .hero-bottom { margin-top:12px; }
+}
