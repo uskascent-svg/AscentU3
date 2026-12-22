@@ -947,3 +947,59 @@
 @keyframes u3-mark-spin { to { transform:rotate(360deg); } }
 @keyframes u3-counter-spin { to { transform:rotate(-360deg); } }
 @media(max-width:760px) { .u3-orbit-mark { right:4%; top:3%; width:94px; opacity:.7; } .hero-hud-ring { width:88vw; height:88vw; right:-20%; top:12%; } .hud-ring-two { width:108vw; height:108vw; } .hero-coordinate-tag { display:none; } }
+
+/* Floating brand atmosphere behind every portfolio section and its copy. */
+.portfolio { position:relative; isolation:isolate; }
+.portfolio-logo-atmosphere {
+  position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  opacity:1; contain:paint;
+}
+.portfolio > header,.portfolio > main,.portfolio > footer { position:relative; z-index:1; }
+.portfolio-watermark {
+  position:absolute; display:grid; place-items:center; font-family:var(--font-display);
+  font-weight:800; letter-spacing:-.11em; color:rgba(165,255,0,.055);
+  text-shadow:0 0 50px rgba(0,191,255,.08); user-select:none;
+}
+.portfolio-watermark-u3 {
+  right:8%; top:11%; width:clamp(170px,27vw,390px); aspect-ratio:1;
+  border:1px solid rgba(165,255,0,.075); border-radius:50%;
+  font-size:clamp(88px,15vw,205px); animation:watermark-drift 38s ease-in-out infinite;
+}
+.watermark-logo {
+  position:absolute; width:clamp(54px,8vw,112px); height:clamp(54px,8vw,112px);
+  object-fit:contain; opacity:.055; filter:drop-shadow(0 0 20px currentColor);
+  animation:watermark-drift 28s ease-in-out infinite;
+}
+.watermark-python { left:7%; top:23%; }
+.watermark-react { right:16%; top:46%; animation-delay:-8s; animation-duration:34s; }
+.watermark-linux { left:13%; top:67%; animation-delay:-13s; animation-duration:41s; }
+.watermark-docker { right:8%; top:77%; animation-delay:-18s; animation-duration:32s; }
+.watermark-github { left:47%; top:39%; animation-delay:-6s; animation-duration:45s; }
+.watermark-shield { right:34%; top:13%; animation-delay:-11s; animation-duration:37s; }
+.watermark-orbit {
+  position:absolute; width:clamp(330px,56vw,790px); aspect-ratio:1; border:1px solid rgba(0,191,255,.045);
+  border-radius:50%; right:-18%; top:30%; transform:rotateX(66deg) rotateZ(-24deg);
+  animation:watermark-spin 100s linear infinite;
+}
+.watermark-orbit-two {
+  width:clamp(260px,43vw,610px); right:auto; left:-17%; top:62%;
+  border-color:rgba(165,255,0,.04); animation-duration:130s; animation-direction:reverse;
+}
+@keyframes watermark-drift {
+  0%,100% { transform:translate3d(0,0,0) rotate(-7deg); }
+  50% { transform:translate3d(0,-22px,0) rotate(7deg); }
+}
+@keyframes watermark-spin { to { rotate:360deg; } }
+@media(max-width:760px) {
+  .portfolio-watermark-u3 { right:-7%; top:8%; opacity:.7; }
+  .watermark-logo { width:48px; height:48px; opacity:.045; }
+  .watermark-python { left:2%; top:30%; }
+  .watermark-react { right:3%; top:52%; }
+  .watermark-linux { left:3%; top:76%; }
+  .watermark-docker { right:3%; top:84%; }
+  .watermark-github { left:42%; top:58%; }
+  .watermark-shield { right:30%; top:18%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .portfolio-watermark-u3,.watermark-logo,.watermark-orbit { animation:none!important; }
+}
