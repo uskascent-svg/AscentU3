@@ -31,18 +31,19 @@ const orbitTech = [
 ];
 
 const orbitStyle = (index: number): CSSProperties => {
-  const radii = [46, 41, 36, 31];
-  const tilts = [64, 58, 69, 61];
-  const durations = [27, 34, 23, 39];
-  const ring = index % 4;
-  const duration = durations[ring] + (index % 5) * 1.7;
+  // Each badge gets its own tilted vertical ellipse, azimuth, radius, depth and clock.
+  const radius = 235 + ((index * 37) % 105);
+  const tilt = 34 + ((index * 17) % 39);
+  const azimuth = (index * 47) % 180;
+  const duration = 24 + ((index * 11) % 23);
   return {
-    '--orbit-radius': `min(${radii[ring]}vw, ${[310,275,240,205][ring]}px)`,
-    '--orbit-tilt': `${tilts[ring] + (index % 3 - 1) * 3}deg`,
-    '--orbit-depth': `${(index % 5 - 2) * 13}px`,
+    '--orbit-radius': `min(${radius}px, 47vw)`,
+    '--orbit-tilt': `${tilt}deg`,
+    '--orbit-azimuth': `${azimuth}deg`,
+    '--orbit-depth': `${((index * 29) % 91) - 45}px`,
     '--orbit-duration': `${duration}s`,
-    '--orbit-delay': `-${(index * 5.37) % duration}s`,
-    '--orbit-size': `${38 + (index % 3) * 5}px`,
+    '--orbit-delay': `-${(index * 7.13) % duration}s`,
+    '--orbit-size': `${39 + (index % 3) * 5}px`,
   } as CSSProperties;
 };
 const learning = [
@@ -104,10 +105,6 @@ function Portfolio() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
           <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by independent 3D technology orbits">
-            <div className="orbit-rails" aria-hidden="true">
-              <span className="orbit-rail rail-one" /><span className="orbit-rail rail-two" />
-              <span className="orbit-rail rail-three" /><span className="orbit-rail rail-four" />
-            </div>
             <div className="portrait-orbit-layer orbit-back" aria-hidden="true">
               {orbitTech.map((tech, index) => (
                 <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
@@ -117,12 +114,12 @@ function Portfolio() {
                 </span>
               ))}
             </div>
-            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-4" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
+            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-5" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
             <div className="portrait-orbit-layer orbit-front" aria-hidden="true">
               {orbitTech.map((tech, index) => (
                 <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
                   <span className="tech-orbit-chip" title={tech.name}>
-                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
+                    <span className="tech-orbit-icon-3d" style={{ "--icon-color": `#${tech.color}` } as CSSProperties}><img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" /></span>
                     <span className="tech-orbit-label">{tech.name}</span>
                   </span>
                 </span>
