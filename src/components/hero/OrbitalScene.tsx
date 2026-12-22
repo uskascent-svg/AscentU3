@@ -238,11 +238,6 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
         <span className="portrait-energy-ring energy-ring-one" />
         <span className="portrait-energy-ring energy-ring-two" />
         <span className="portrait-energy-ring energy-ring-three" />
-        <span className="portrait-energy-ring energy-ring-four" />
-        <span className="portrait-energy-ring energy-ring-five" />
-        <span className="portrait-energy-ring energy-ring-six" />
-        <span className="portrait-energy-ring energy-ring-seven" />
-        <span className="portrait-energy-ring energy-ring-eight" />
       </div>
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
