@@ -225,11 +225,6 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
   const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index, technologies.length)), [technologies]);
   return (
     <div className="orbital-fallback-scene" aria-label="Technology orbit illustration">
-      <div className="fallback-orbit fallback-orbit-a" />
-      <div className="fallback-orbit fallback-orbit-b" />
-      <div className="fallback-orbit fallback-orbit-c" />
-      <div className="fallback-orbit fallback-orbit-d" />
-      <div className="fallback-orbit fallback-orbit-e" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => <FallbackBadge key={tech.name} tech={tech} config={configs[index]} />)}
     </div>
