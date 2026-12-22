@@ -87,30 +87,6 @@
   opacity:.72;
   pointer-events:none;
 }
-.background-glow-circle {
-  position:absolute;
-  z-index:1;
-  left:var(--orb-left);
-  top:var(--orb-top);
-  width:var(--orb-size);
-  height:var(--orb-size);
-  border:1px solid color-mix(in srgb,var(--orb-color) 42%,transparent);
-  border-radius:50%;
-  background:radial-gradient(circle, color-mix(in srgb,var(--orb-color) 18%,transparent), transparent 70%);
-  box-shadow:0 0 18px color-mix(in srgb,var(--orb-color) 32%,transparent), inset 0 0 12px color-mix(in srgb,var(--orb-color) 18%,transparent);
-  opacity:.28;
-  pointer-events:none;
-  will-change:transform,opacity;
-  animation:background-orb-orbit var(--orb-duration) cubic-bezier(.45,0,.55,1) infinite;
-  animation-delay:var(--orb-delay);
-}
-@keyframes background-orb-orbit {
-  0%,100% { transform:translate3d(var(--orb-x0),var(--orb-y0),0) scale(.78); opacity:.14; }
-  25% { transform:translate3d(var(--orb-x1),var(--orb-y1),0) scale(1.08); opacity:.48; }
-  50% { transform:translate3d(var(--orb-x2),var(--orb-y2),0) scale(.86); opacity:.22; }
-  75% { transform:translate3d(var(--orb-x3),var(--orb-y3),0) scale(1.02); opacity:.42; }
-}
-@media(prefers-reduced-motion:reduce) { .background-glow-circle { animation:none; opacity:.24; } }
 .vortex-ring {
   position:absolute;
   z-index:2;
@@ -125,7 +101,6 @@
 .vortex-ring-one { top:28%; width:78%; height:25%; transform:translateX(-50%) rotateX(64deg) rotateZ(-24deg); }
 .vortex-ring-two { top:45%; width:98%; height:34%; border-color:rgba(165,255,0,.24); box-shadow:0 0 18px rgba(165,255,0,.13),inset 0 0 14px rgba(165,255,0,.07); transform:translateX(-50%) rotateX(67deg) rotateZ(18deg); animation-duration:31s; animation-direction:reverse; }
 .vortex-ring-three { top:62%; width:86%; height:42%; transform:translateX(-50%) rotateX(61deg) rotateZ(-32deg); animation-duration:38s; }
-.vortex-ring-four { top:78%; width:116%; height:50%; border-color:rgba(165,255,0,.18); box-shadow:0 0 20px rgba(165,255,0,.10),inset 0 0 16px rgba(165,255,0,.06); transform:translateX(-50%) rotateX(58deg) rotateZ(12deg); animation-duration:46s; animation-direction:reverse; }
 @keyframes vortex-ring-drift {
   from { filter:brightness(.9); }
   50% { filter:brightness(1.35); }
@@ -135,7 +110,6 @@
   .vortex-ring-one { width:104%; }
   .vortex-ring-two { width:124%; }
   .vortex-ring-three { width:112%; }
-  .vortex-ring-four { width:140%; }
 }
 @media(prefers-reduced-motion:reduce) { .vortex-ring { animation:none; } }
 .fallback-portrait { z-index:3; }
