@@ -955,6 +955,11 @@
   font-weight:800; letter-spacing:-.11em; color:rgba(165,255,0,.095);
   text-shadow:0 0 50px rgba(0,191,255,.08); user-select:none;
 }
+.portfolio-watermark-u3 {
+  right:8%; top:11%; width:clamp(170px,27vw,390px); aspect-ratio:1;
+  border:1px solid rgba(165,255,0,.13); border-radius:50%;
+  font-size:clamp(88px,15vw,205px); animation:watermark-rotate-float 34s ease-in-out infinite;
+}
 .watermark-logo {
   position:absolute; width:clamp(54px,8vw,112px); height:clamp(54px,8vw,112px);
   object-fit:contain; opacity:.105; filter:drop-shadow(0 0 26px currentColor);
