@@ -1372,3 +1372,10 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
 .menu-toggle { display:inline-flex !important; margin-left:auto; flex:0 0 auto; align-items:center; justify-content:center; }
 .header-inner { justify-content:space-between; }
 @media(min-width:761px) { .menu-toggle { margin-left:18px; } }
+
+
+/* Definitively disable the portrait focus/key light in every renderer. */
+.orbital-fallback-scene,
+.orbital-fallback { background:none !important; }
+.orbital-fallback-scene::after,
+.orbital-fallback-scene::before { content:none !important; display:none !important; background:none !important; animation:none !important; }
