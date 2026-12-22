@@ -17,7 +17,7 @@ type OrbitalSceneProps = { technologies: Technology[]; portrait: string };
 
 type OrbitConfig = {
   a: number; b: number; centerY: number; depth: number; depthAmplitude: number;
-  verticalWave: number; radialWobble: number;
+  verticalWave: number; radialWobble: number; verticalFrequency: number;
   rotation: Euler; phase: number; layer: number; speed: number; direction: number; size: number;
   spin: number; seed: number;
 };
@@ -64,6 +64,7 @@ function orbitConfig(index: number, total: number): OrbitConfig {
     depthAmplitude: layerSpec.depthAmplitude + ((index % 3) - 1) * 0.08,
     verticalWave: layerSpec.verticalWave + ((index % 3) - 1) * 0.035,
     radialWobble: 0.035 + (index % 4) * 0.012,
+    verticalFrequency: 0.56 + (index % 5) * 0.035,
     rotation: new Euler(0, layerSpec.node + variation * 0.12, (index % 2 ? 1 : -1) * (0.04 + (index % 3) * 0.025)),
     // Golden-angle spacing distributes every badge around the full vortex.
     phase: index * 2.399963229728653,
@@ -96,14 +97,21 @@ function keepBadgeOutsideFace(target: Vector3, angle: number) {
 }
 
 function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3(), protectFace = false) {
-  // Project the rotating vortex into the portrait plane: x and y both orbit,
-  // while z supplies near/far depth. The broad upper bands taper into the funnel.
-  const helix = Math.sin(angle * 0.78 + config.seed * 0.12);
+  // Parametric 3D orbit: x/z make a real circular/elliptical turn around the
+  // portrait, while y rises and falls as a slow helical sweep. The cone factor
+  // makes every path wider at the top and tighter toward the lower body.
+  const verticalAngle = angle * config.verticalFrequency + config.seed;
+  const verticalOffset = config.b * Math.sin(verticalAngle) + config.verticalWave * Math.sin(angle * 1.18 + config.seed * 0.12);
+  const worldY = config.centerY + verticalOffset;
+  const heightT = Math.max(0, Math.min(1, (worldY + 2.8) / 5.7));
+  const coneFactor = 0.56 + heightT * 0.44;
   const wobble = 1 + config.radialWobble * Math.sin(angle * 1.35 + config.seed);
+  const radialX = config.a * coneFactor * wobble;
+  const radialZ = config.depthAmplitude * coneFactor;
   target.set(
-    config.a * Math.cos(angle) * wobble,
-    config.b * Math.sin(angle) + config.verticalWave * helix,
-    config.depth + config.depthAmplitude * Math.cos(angle),
+    radialX * Math.cos(angle),
+    verticalOffset,
+    config.depth + radialZ * Math.sin(angle),
   );
   target.applyEuler(config.rotation);
   target.y += config.centerY;
