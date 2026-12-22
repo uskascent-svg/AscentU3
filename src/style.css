@@ -302,15 +302,15 @@
 
 /* Two-project technical showcase: static identities, interaction-only motion. */
 .showcase-intro { color:var(--muted-foreground); font-size:14px; line-height:1.8; margin:0 0 28px; }
-.featured-two { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+.featured-two { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
 .featured-two .project { min-width:0; padding:24px; --project-accent:var(--primary); }
-.project-siem { --project-accent:var(--cyan); }
-.project-stego { --project-accent:var(--foreground); }
-.featured-two .project-siem { --project-accent:var(--cyan); }
-.featured-two .project-stego { --project-accent:var(--foreground); }
+.project-soc-io { --project-accent:var(--cyan); }
+.project-stegosafety { --project-accent:var(--foreground); }
+.featured-two .project-soc-io { --project-accent:var(--cyan); }
+.featured-two .project-stegosafety { --project-accent:var(--foreground); }
 .project-visual { height:110px; border:1px solid var(--border); border-radius:3px; margin-bottom:22px; display:flex; align-items:center; justify-content:space-between; padding:20px; color:var(--project-accent); background:linear-gradient(135deg,color-mix(in oklab,var(--project-accent) 8%,var(--background)),var(--background)); }
-.project-siem .project-visual { background-image:repeating-linear-gradient(0deg,transparent 0 18px,var(--grid-line) 18px 19px); }
-.project-stego .project-visual { background-image:radial-gradient(var(--grid-line) 1px,transparent 1px); background-size:12px 12px; }
+.project-soc-io .project-visual { background-image:repeating-linear-gradient(0deg,transparent 0 18px,var(--grid-line) 18px 19px); }
+.project-stegosafety .project-visual { background-image:radial-gradient(var(--grid-line) 1px,transparent 1px); background-size:12px 12px; }
 .featured-two .project-top { grid-template-columns:1fr; gap:9px; }
 .featured-two .project-status { color:var(--project-accent); font-size:10px; line-height:1.7; }
 .featured-two h3 { font-size:29px; }
@@ -351,7 +351,8 @@
 .state-implemented { color:var(--primary); }
 .state-in-progress { color:var(--cyan); }
 @media(hover:hover) and (pointer:fine) { .featured-two .project:hover { transform:translateY(-4px); border-color:var(--project-accent); box-shadow:0 8px 28px color-mix(in oklab,var(--project-accent) 6%,transparent); } }
-@media(max-width:1000px) { .featured-two { grid-template-columns:1fr; } .project-visual { height:90px; } }
+@media(max-width:1100px) { .featured-two { grid-template-columns:repeat(2,minmax(0,1fr)); } .project-visual { height:90px; } }
+@media(max-width:760px) { .featured-two { grid-template-columns:1fr; } }
 @media(max-width:760px) { .build-roadmap { padding:20px; } .roadmap-heading { display:block; } .project-selector { display:grid; grid-template-columns:1fr; } .project-dialog { padding:24px 20px; } .milestone-list summary { padding:12px; font-size:12px; } }
 @media(prefers-reduced-motion:reduce) { .featured-two .project:hover,.project:focus-within { transform:none; } }
 @media(hover:none) { .featured-two .project:hover { transform:none; } }
