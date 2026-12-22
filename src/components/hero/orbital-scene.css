@@ -207,3 +207,65 @@
   .energy-ring-seven { width:clamp(410px,126vw,700px); height:clamp(110px,30vw,180px); }
   .energy-ring-eight { width:clamp(320px,96vw,540px); height:clamp(82px,22vw,130px); }
 }
+
+
+/* Free 3D frisbee / disk motion: rings tumble on changing axes and drift
+   around the portrait instead of spinning flat around their own centres. */
+.portrait-energy-ring {
+  transform-style:preserve-3d;
+  backface-visibility:visible;
+  will-change:transform,opacity;
+  animation:frisbee-orbit-a 23s ease-in-out infinite;
+}
+.portrait-energy-ring::after { animation:frisbee-trace-glint 7s linear infinite; }
+.energy-ring-two { animation-name:frisbee-orbit-b; animation-duration:29s; }
+.energy-ring-three { animation-name:frisbee-orbit-c; animation-duration:37s; }
+.energy-ring-four { animation-name:frisbee-orbit-d; animation-duration:26s; }
+.energy-ring-five { animation-name:frisbee-orbit-b; animation-duration:43s; }
+.energy-ring-six { animation-name:frisbee-orbit-c; animation-duration:19s; }
+.energy-ring-seven { animation-name:frisbee-orbit-a; animation-duration:34s; }
+.energy-ring-eight { animation-name:frisbee-orbit-d; animation-duration:31s; }
+
+@keyframes frisbee-orbit-a {
+  0%,100% { transform:translate(-50%,-50%) translate3d(-1%,0,0) rotateX(72deg) rotateY(-8deg) rotateZ(-18deg) scale(1); }
+  25% { transform:translate(-50%,-50%) translate3d(3%,-5%,42px) rotateX(36deg) rotateY(42deg) rotateZ(58deg) scale(.94); }
+  50% { transform:translate(-50%,-50%) translate3d(1%,3%,-26px) rotateX(108deg) rotateY(78deg) rotateZ(142deg) scale(1.04); }
+  75% { transform:translate(-50%,-50%) translate3d(-4%,4%,28px) rotateX(54deg) rotateY(132deg) rotateZ(238deg) scale(.97); }
+}
+@keyframes frisbee-orbit-b {
+  0% { transform:translate(-50%,-50%) translate3d(2%,2%,12px) rotateX(58deg) rotateY(24deg) rotateZ(22deg) scale(.98); }
+  25% { transform:translate(-50%,-50%) translate3d(-3%,4%,-34px) rotateX(112deg) rotateY(76deg) rotateZ(104deg) scale(1.05); }
+  50% { transform:translate(-50%,-50%) translate3d(-2%,-4%,38px) rotateX(42deg) rotateY(142deg) rotateZ(196deg) scale(.93); }
+  75% { transform:translate(-50%,-50%) translate3d(4%,-2%,-18px) rotateX(86deg) rotateY(218deg) rotateZ(286deg) scale(1.02); }
+  100% { transform:translate(-50%,-50%) translate3d(2%,2%,12px) rotateX(58deg) rotateY(384deg) rotateZ(382deg) scale(.98); }
+}
+@keyframes frisbee-orbit-c {
+  0% { transform:translate(-50%,-50%) translate3d(0,-3%,0) rotateX(82deg) rotateY(-28deg) rotateZ(-42deg) scale(1); }
+  33% { transform:translate(-50%,-50%) translate3d(4%,2%,46px) rotateX(28deg) rotateY(88deg) rotateZ(76deg) scale(.92); }
+  66% { transform:translate(-50%,-50%) translate3d(-4%,3%,-32px) rotateX(132deg) rotateY(188deg) rotateZ(218deg) scale(1.06); }
+  100% { transform:translate(-50%,-50%) translate3d(0,-3%,0) rotateX(82deg) rotateY(332deg) rotateZ(318deg) scale(1); }
+}
+@keyframes frisbee-orbit-d {
+  0% { transform:translate(-50%,-50%) translate3d(-3%,1%,24px) rotateX(64deg) rotateY(52deg) rotateZ(34deg) scale(.96); }
+  25% { transform:translate(-50%,-50%) translate3d(2%,-4%,-30px) rotateX(124deg) rotateY(118deg) rotateZ(122deg) scale(1.04); }
+  50% { transform:translate(-50%,-50%) translate3d(4%,2%,42px) rotateX(46deg) rotateY(204deg) rotateZ(214deg) scale(.93); }
+  75% { transform:translate(-50%,-50%) translate3d(-2%,4%,-20px) rotateX(104deg) rotateY(286deg) rotateZ(304deg) scale(1.03); }
+  100% { transform:translate(-50%,-50%) translate3d(-3%,1%,24px) rotateX(64deg) rotateY(412deg) rotateZ(394deg) scale(.96); }
+}
+@keyframes frisbee-trace-glint {
+  0%,100% { opacity:.45; transform:rotate(0deg); }
+  50% { opacity:1; transform:rotate(180deg); }
+}
+@media(max-width:760px) {
+  .portrait-energy-ring { animation-duration:30s; }
+  .energy-ring-two { animation-duration:36s; }
+  .energy-ring-three { animation-duration:44s; }
+  .energy-ring-four { animation-duration:33s; }
+  .energy-ring-five { animation-duration:50s; }
+  .energy-ring-six { animation-duration:27s; }
+  .energy-ring-seven { animation-duration:41s; }
+  .energy-ring-eight { animation-duration:38s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .portrait-energy-ring,.portrait-energy-ring::after { animation:none!important; }
+}
