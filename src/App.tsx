@@ -97,7 +97,6 @@ function Portfolio() {
   return (
     <div className="portfolio" id="top" ref={glitchRootRef}>
       <div className="portfolio-logo-atmosphere" aria-hidden="true">
-        <span className="portfolio-watermark portfolio-watermark-u3">U3</span>
         <img className="watermark-logo watermark-python" src="https://cdn.simpleicons.org/python/3776AB" alt="" />
         <img className="watermark-logo watermark-java" src="https://cdn.simpleicons.org/openjdk/ED8B00" alt="" />
         <img className="watermark-logo watermark-node" src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="" />
