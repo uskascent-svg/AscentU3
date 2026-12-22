@@ -32,7 +32,7 @@
 }
 
 /* Non-WebGL fallback: keep the hero visible if a device cannot create a GPU context. */
-.orbital-fallback-scene { position:absolute; inset:0; overflow:hidden; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 45%,rgba(0,190,255,.08),transparent 68%); }
+.orbital-fallback-scene { position:absolute; inset:0; overflow:hidden; display:grid; place-items:center; font-size:0; background:radial-gradient(ellipse at 56% 45%,rgba(0,190,255,.08),transparent 68%); }
 .fallback-portrait { position:absolute; z-index:3; bottom:20%; left:54%; transform:translateX(-50%); height:82%; max-width:72%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 0 22px rgba(165,255,0,.16)); }
 .fallback-tech { position:absolute; z-index:2; left:54%; top:48%; width:38px; height:38px; display:grid; place-items:center; border-radius:10px; border:1px solid color-mix(in srgb,var(--fallback-color) 60%,transparent); background:rgba(3,10,16,.88); box-shadow:0 0 16px color-mix(in srgb,var(--fallback-color) 28%,transparent); will-change:transform; }
 .fallback-tech img { width:25px; height:25px; object-fit:contain; }
