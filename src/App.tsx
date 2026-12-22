@@ -31,18 +31,22 @@ const orbitTech = [
 ];
 
 const orbitStyle = (index: number): CSSProperties => {
-  const radii = [46, 41, 36, 31];
-  const tilts = [64, 58, 69, 61];
-  const durations = [27, 34, 23, 39];
-  const ring = index % 4;
-  const duration = durations[ring] + (index % 5) * 1.7;
+  const radii = [46, 41, 36, 31, 27, 23];
+  const durations = [31, 37, 26, 43, 34, 48];
+  const ring = index % radii.length;
+  const duration = durations[ring] + (index % 7) * 1.35;
+  const phase = (index * 47.3) % 360;
+  const azimuth = ((index * 31) % 58) - 29;
+  const tilt = 48 + ((index * 17) % 29);
   return {
-    '--orbit-radius': `min(${radii[ring]}vw, ${[310,275,240,205][ring]}px)`,
-    '--orbit-tilt': `${tilts[ring] + (index % 3 - 1) * 3}deg`,
-    '--orbit-depth': `${(index % 5 - 2) * 13}px`,
+    '--orbit-radius': `min(${radii[ring]}vw, ${[320,285,250,215,185,155][ring]}px)`,
+    '--orbit-tilt': `${tilt}deg`,
+    '--orbit-azimuth': `${azimuth}deg`,
+    '--orbit-phase': `${phase}deg`,
+    '--orbit-depth': `${(index % 7 - 3) * 15}px`,
     '--orbit-duration': `${duration}s`,
     '--orbit-delay': `-${(index * 5.37) % duration}s`,
-    '--orbit-size': `${38 + (index % 3) * 5}px`,
+    '--orbit-size': `${34 + (index % 4) * 5}px`,
   } as CSSProperties;
 };
 const learning = [
