@@ -16,31 +16,48 @@ type Technology = { name: string; icon: string; color: string };
 type OrbitalSceneProps = { technologies: Technology[]; portrait: string };
 
 type OrbitConfig = {
-  a: number; b: number; centerY: number; depth: number;
+  a: number; b: number; centerY: number; depth: number; depthAmplitude: number;
+  verticalWave: number; radialWobble: number;
   rotation: Euler; phase: number; layer: number; speed: number; direction: number; size: number;
   spin: number; seed: number;
 };
 
 const TAU = Math.PI * 2;
+const ORBIT_CENTER_X = 0.54;
+const ORBIT_CENTER_Y = 0.48;
+const FACE_CENTER_Y = 0.34;
 const LAYERS = [
-  // Five overlapping height bands create one tapered vortex, not five isolated rings.
-  { centerY: 2.35, a: 2.45, b: 0.62, depth: 0.26, node: -0.18, speed: 0.72, direction: 1 },
-  { centerY: 1.2, a: 2.9, b: 0.72, depth: 0.14, node: 0.12, speed: 0.76, direction: 1 },
-  { centerY: 0.05, a: 3.35, b: 0.82, depth: 0, node: -0.1, speed: 0.70, direction: 1 },
-  { centerY: -1.1, a: 3.8, b: 0.92, depth: -0.14, node: 0.16, speed: 0.78, direction: 1 },
-  { centerY: -2.25, a: 4.25, b: 1.02, depth: -0.28, node: -0.14, speed: 0.74, direction: 1 },
+  // Broad upper bands taper toward the lower body, creating one coherent tornado.
+  { centerY: 2.35, a: 4.25, b: 0.74, depth: 0.24, depthAmplitude: 0.94, node: -0.18, speed: 0.72, direction: 1, verticalWave: 0.14 },
+  { centerY: 1.2, a: 3.78, b: 0.68, depth: 0.12, depthAmplitude: 0.88, node: 0.12, speed: 0.76, direction: 1, verticalWave: 0.18 },
+  { centerY: 0.05, a: 3.28, b: 0.62, depth: 0, depthAmplitude: 0.82, node: -0.1, speed: 0.70, direction: 1, verticalWave: 0.22 },
+  { centerY: -1.1, a: 2.82, b: 0.56, depth: -0.14, depthAmplitude: 0.76, node: 0.16, speed: 0.78, direction: 1, verticalWave: 0.26 },
+  { centerY: -2.25, a: 2.40, b: 0.50, depth: -0.28, depthAmplitude: 0.70, node: -0.14, speed: 0.74, direction: 1, verticalWave: 0.30 },
 ] as const;
+const BACKGROUND_ORBS = Array.from({ length: 18 }, (_, index) => ({
+  left: 6 + ((index * 37) % 88),
+  top: 6 + ((index * 53) % 86),
+  size: 18 + ((index * 29) % 54),
+  dx: ((index * 17) % 84) - 42,
+  dy: ((index * 31) % 70) - 35,
+  delay: -((index * 1.7) % 14),
+  duration: 12 + ((index * 7) % 13),
+  color: index % 3 === 0 ? '#a5ff00' : '#00bfff',
+}));
 
 function orbitConfig(index: number, total: number): OrbitConfig {
   const layer = index % LAYERS.length;
   const layerSpec = LAYERS[layer];
   const variation = ((index * 17) % 11) / 10 - 0.5;
   return {
-    a: layerSpec.a + variation * 0.12,
-    b: layerSpec.b + variation * 0.06,
+    a: layerSpec.a + variation * 0.22,
+    b: layerSpec.b + variation * 0.08,
     centerY: layerSpec.centerY,
     depth: layerSpec.depth + variation * 0.08,
-    rotation: new Euler(0, layerSpec.node, 0),
+    depthAmplitude: layerSpec.depthAmplitude + ((index % 3) - 1) * 0.08,
+    verticalWave: layerSpec.verticalWave + ((index % 3) - 1) * 0.035,
+    radialWobble: 0.035 + (index % 4) * 0.012,
+    rotation: new Euler(0, layerSpec.node + variation * 0.12, (index % 2 ? 1 : -1) * (0.04 + (index % 3) * 0.025)),
     // Golden-angle spacing distributes every badge around the full vortex.
     phase: index * 2.399963229728653,
     layer,
@@ -73,12 +90,13 @@ function keepBadgeOutsideFace(target: Vector3, angle: number) {
 
 function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3(), protectFace = false) {
   // Project the rotating vortex into the portrait plane: x and y both orbit,
-  // while z supplies near/far depth. The wider lower bands form the funnel.
-  const wobble = 1 + 0.035 * Math.sin(angle * 2 + config.seed);
+  // while z supplies near/far depth. The broad upper bands taper into the funnel.
+  const helix = Math.sin(angle * 0.78 + config.seed * 0.12);
+  const wobble = 1 + config.radialWobble * Math.sin(angle * 1.35 + config.seed);
   target.set(
     config.a * Math.cos(angle) * wobble,
-    config.b * Math.sin(angle),
-    config.depth + 0.42 * Math.cos(angle),
+    config.b * Math.sin(angle) + config.verticalWave * helix,
+    config.depth + config.depthAmplitude * Math.cos(angle),
   );
   target.applyEuler(config.rotation);
   target.y += config.centerY;
@@ -86,12 +104,12 @@ function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()
 }
 
 function keepFallbackBadgeOutsideFace(position: Vector3, bounds: DOMRect, scale: number) {
-  const centerX = bounds.width * 0.5;
-  const centerY = bounds.height * 0.39;
+  const centerX = bounds.width * ORBIT_CENTER_X;
+  const centerY = bounds.height * FACE_CENTER_Y;
   const radiusX = Math.min(bounds.width * 0.2, 148);
   const radiusY = Math.min(bounds.height * 0.19, 142);
   let screenX = centerX + position.x * scale;
-  let screenY = bounds.height * 0.5 - position.y * scale;
+  let screenY = bounds.height * ORBIT_CENTER_Y - position.y * scale;
   const dx = (screenX - centerX) / radiusX;
   const dy = (screenY - centerY) / radiusY;
   const distance = Math.hypot(dx, dy);
@@ -104,7 +122,7 @@ function keepFallbackBadgeOutsideFace(position: Vector3, bounds: DOMRect, scale:
       : centerX + (screenX - centerX) * push;
     screenY = centerY + (screenY - centerY) * push;
     position.x = (screenX - centerX) / scale;
-    position.y = (bounds.height * 0.5 - screenY) / scale;
+    position.y = (bounds.height * ORBIT_CENTER_Y - screenY) / scale;
   }
   return position;
 }
@@ -212,33 +230,7 @@ class OrbitalErrorBoundary extends Component<{ fallback: ReactNode; children: Re
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function FallbackBadge({ tech, config }: { tech: Technology; config: OrbitConfig }) {
-  const badgeRef = useRef<HTMLSpanElement>(null);
-  const orbitPosition = useRef(new Vector3());
-
-  useEffect(() => {
-    let frame = 0;
-    const started = performance.now();
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const render = (now: number) => {
-      const badge = badgeRef.current;
-      const scene = badge?.parentElement;
-      if (!badge || !scene) return;
-      const bounds = scene.getBoundingClientRect();
-      const scale = Math.min(bounds.width / 11.8, bounds.height / 9.8);
-      const elapsed = (now - started) / 1000;
-      const angle = config.phase + elapsed * config.speed * config.direction;
-      const position = pointOnOrbit(config, angle, orbitPosition.current, true);
-      keepFallbackBadgeOutsideFace(position, bounds, scale);
-      const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
-      badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) scale(${depthScale})`;
-      badge.style.zIndex = position.z > 0.86 ? '12' : '4';
-      frame = requestAnimationFrame(render);
-    };
-    frame = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(frame);
-  }, [config]);
-
+function FallbackBadge({ tech, badgeRef }: { tech: Technology; badgeRef: (element: HTMLSpanElement | null) => void }) {
   return (
     <span ref={badgeRef} className="fallback-tech" style={{ '--fallback-color': `#${tech.color}` } as CSSProperties} title={tech.name} aria-label={tech.name}>
       <span className="fallback-tech-mark" aria-hidden="true">{tech.name.slice(0, 2).toUpperCase()}</span>
@@ -249,14 +241,57 @@ function FallbackBadge({ tech, config }: { tech: Technology; config: OrbitConfig
 
 function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
   const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index, technologies.length)), [technologies]);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const badgeRefs = useRef<Array<HTMLSpanElement | null>>([]);
+
+  useEffect(() => {
+    let frame = 0;
+    const started = performance.now();
+    const positions = configs.map(() => new Vector3());
+    const render = (now: number) => {
+      const scene = sceneRef.current;
+      if (!scene) return;
+      const bounds = scene.getBoundingClientRect();
+      const scale = Math.min(bounds.width / 11.8, bounds.height / 9.8);
+      const elapsed = (now - started) / 1000;
+      configs.forEach((config, index) => {
+        const badge = badgeRefs.current[index];
+        if (!badge) return;
+        const angle = config.phase + elapsed * config.speed * config.direction;
+        const position = pointOnOrbit(config, angle, positions[index], true);
+        keepFallbackBadgeOutsideFace(position, bounds, scale);
+        const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
+        badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) scale(${depthScale})`;
+        badge.style.zIndex = position.z > 0.85 ? '4' : '2';
+      });
+      frame = requestAnimationFrame(render);
+    };
+    frame = requestAnimationFrame(render);
+    return () => cancelAnimationFrame(frame);
+  }, [configs]);
+
   return (
-    <div className="orbital-fallback-scene" aria-label="Technology orbit illustration">
+    <div ref={sceneRef} className="orbital-fallback-scene" aria-label="Technology orbit illustration">
+      {BACKGROUND_ORBS.map((orb, index) => (
+        <span
+          key={`background-orb-${index}`}
+          className="background-glow-circle"
+          aria-hidden="true"
+          style={{
+            '--orb-left': `${orb.left}%`, '--orb-top': `${orb.top}%`, '--orb-size': `${orb.size}px`,
+            '--orb-dx': `${orb.dx}px`, '--orb-dy': `${orb.dy}px`, '--orb-delay': `${orb.delay}s`,
+            '--orb-duration': `${orb.duration}s`, '--orb-color': orb.color,
+          } as CSSProperties}
+        />
+      ))}
       <div className="vortex-ring vortex-ring-one" aria-hidden="true" />
       <div className="vortex-ring vortex-ring-two" aria-hidden="true" />
       <div className="vortex-ring vortex-ring-three" aria-hidden="true" />
       <div className="vortex-ring vortex-ring-four" aria-hidden="true" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
-      {technologies.map((tech, index) => <FallbackBadge key={tech.name} tech={tech} config={configs[index]} />)}
+      {technologies.map((tech, index) => (
+        <FallbackBadge key={tech.name} tech={tech} badgeRef={(element) => { badgeRefs.current[index] = element; }} />
+      ))}
     </div>
   );
 }
