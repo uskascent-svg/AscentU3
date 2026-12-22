@@ -10,8 +10,8 @@ export function useGlitchEffects() {
     const appRoot = root;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timers = new Set<number>();
-    const headlineTargets = Array.from(appRoot.querySelectorAll<HTMLElement>('h1, h2, h3, h4, .footer-brand'));
-    const glitchTargets = appRoot.querySelectorAll<HTMLElement>('h1, h2, h3, h4, .hero-role, .brand-tagline, .footer-brand');
+    const headlineTargets = Array.from(appRoot.querySelectorAll<HTMLElement>('h1, h2, h3, h4, h5, h6'));
+    const glitchTargets = appRoot.querySelectorAll<HTMLElement>('h1, h2, h3, h4, h5, h6, .hero-role, .brand-tagline');
 
     function later(callback: () => void, delay: number) {
       const timer = window.setTimeout(() => {
@@ -24,7 +24,7 @@ export function useGlitchEffects() {
     function prepareHeadlineCharacters(element: HTMLElement) {
       if (element.dataset.charactersPrepared === 'true') return;
       element.dataset.glitch = 'true';
-      element.dataset.text = element.textContent?.trim().replace(/\\s+/g, ' ') ?? '';
+      element.dataset.text = element.textContent?.trim().replace(/\s+/g, ' ') ?? '';
 
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       const textNodes: Text[] = [];
@@ -37,7 +37,7 @@ export function useGlitchEffects() {
       textNodes.forEach(textNode => {
         const fragment = document.createDocumentFragment();
         for (const character of Array.from(textNode.textContent ?? '')) {
-          if (/\\s/.test(character)) {
+          if (/\s/.test(character)) {
             fragment.appendChild(document.createTextNode(character));
           } else {
             const span = document.createElement('span');
@@ -79,10 +79,9 @@ export function useGlitchEffects() {
       let elapsed = 120;
       characters.forEach((character, index) => {
         const previous = characters[index - 1]?.textContent ?? '';
-        const current = character.textContent ?? '';
         // Medium pace with small natural variations and longer pauses after punctuation.
-        const variation = (index * 17 + characters.length * 11) % 23;
-        elapsed += 42 + variation;
+        const variation = 48 + Math.random() * 32;
+        elapsed += variation;
         if (/[,.!?;:]/.test(previous)) elapsed += 170 + (index % 4) * 35;
         else if (previous === '—' || previous === '-') elapsed += 90;
         if (index > 0 && index % 38 === 0) elapsed += 180;
