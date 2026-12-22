@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef } from 'react';
+import { Component, Suspense, useMemo, useRef, type ReactNode } from 'react';
 import './orbital-scene.css';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Line, RoundedBox, Sparkles, useTexture } from '@react-three/drei';
@@ -141,19 +141,38 @@ function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
   );
 }
 
+class OrbitalErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: Error) { console.error('[ASCENT U3] 3D scene failed; showing fallback.', error); }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+}
+
+function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
+  return (
+    <div className="orbital-fallback-scene" aria-label="Technology orbit illustration">
+      <div className="fallback-orbit fallback-orbit-a" />
+      <div className="fallback-orbit fallback-orbit-b" />
+      <div className="fallback-orbit fallback-orbit-c" />
+      <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
+      {technologies.map((tech, index) => (
+        <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-radius': (35 + (index % 4) * 7) + '%', '--fallback-color': '#' + tech.color } as React.CSSProperties}>
+          <img src={'https://cdn.simpleicons.org/' + tech.icon + '/' + tech.color} alt="" loading="lazy" />
+        </span>
+      ))}
+    </div>
+  );
+}
 export function OrbitalScene({ technologies, portrait }: OrbitalSceneProps) {
   return (
     <div className="orbital-scene" aria-label="Animated 3D technology ecosystem surrounding Utkarsh's portrait">
-      <Canvas
-        camera={{ position: [0, 0, 15], fov: 36, near: 0.1, far: 50 }}
-        dpr={[1, 1.55]}
-        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance', stencil: false, depth: true }}
-        fallback={<div className="orbital-fallback" aria-hidden="true" />}
-      >
-        <Suspense fallback={null}>
-          <SceneContents technologies={technologies} portrait={portrait} />
-        </Suspense>
-      </Canvas>
+      <OrbitalErrorBoundary fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
+        <Canvas camera={{ position: [0, 0, 15], fov: 36, near: 0.1, far: 50 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: true, powerPreference: "default", stencil: false, depth: true }} fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
+          <Suspense fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
+            <SceneContents technologies={technologies} portrait={portrait} />
+          </Suspense>
+        </Canvas>
+      </OrbitalErrorBoundary>
       <span className="orbital-scene-caption" aria-hidden="true">SYSTEMS / SECURITY / AI</span>
     </div>
   );
