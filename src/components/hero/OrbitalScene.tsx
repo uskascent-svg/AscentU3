@@ -1,9 +1,8 @@
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import './orbital-scene.css';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Line, RoundedBox, Sparkles, useTexture } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { RoundedBox, Sparkles, useTexture } from '@react-three/drei';
 import {
-  AdditiveBlending,
   Color,
   Euler,
   SRGBColorSpace,
@@ -16,44 +15,35 @@ type Technology = { name: string; icon: string; color: string };
 type OrbitalSceneProps = { technologies: Technology[]; portrait: string };
 
 type OrbitConfig = {
-  a: number; b: number; centerY: number; depth: number; depthAmplitude: number;
-  verticalWave: number; radialWobble: number; verticalFrequency: number;
-  rotation: Euler; phase: number; layer: number; speed: number; direction: number; size: number;
-  spin: number; seed: number;
+  radiusBottom: number; radiusTop: number; depthBottom: number; depthTop: number;
+  bottomY: number; topY: number; phase: number; verticalPhase: number;
+  angularSpeed: number; verticalSpeed: number; turbulence: number;
+  rotation: Euler; size: number; spin: number; seed: number;
 };
 
-const TAU = Math.PI * 2;
+const GOLDEN_ANGLE = 2.399963229728653;
+const TORNADO_AXIS_Y = 0.82;
 const ORBIT_CENTER_X = 0.54;
 const ORBIT_CENTER_Y = 0.48;
 const FACE_CENTER_Y = 0.34;
-const LAYERS = [
-  // Broad upper bands taper toward the lower body, creating one coherent tornado.
-  { centerY: 2.35, a: 4.25, b: 0.74, depth: 0.24, depthAmplitude: 0.94, node: -0.18, speed: 0.72, direction: 1, verticalWave: 0.14 },
-  { centerY: 1.2, a: 3.78, b: 0.68, depth: 0.12, depthAmplitude: 0.88, node: 0.12, speed: 0.76, direction: 1, verticalWave: 0.18 },
-  { centerY: 0.05, a: 3.28, b: 0.62, depth: 0, depthAmplitude: 0.82, node: -0.1, speed: 0.70, direction: 1, verticalWave: 0.22 },
-  { centerY: -1.1, a: 2.82, b: 0.56, depth: -0.14, depthAmplitude: 0.76, node: 0.16, speed: 0.78, direction: 1, verticalWave: 0.26 },
-  { centerY: -2.25, a: 2.40, b: 0.50, depth: -0.28, depthAmplitude: 0.70, node: -0.14, speed: 0.74, direction: 1, verticalWave: 0.30 },
-] as const;
 function orbitConfig(index: number, total: number): OrbitConfig {
-  const layer = index % LAYERS.length;
-  const layerSpec = LAYERS[layer];
-  const variation = ((index * 17) % 11) / 10 - 0.5;
+  const spread = index / Math.max(total, 1);
+  const variation = ((index * 17) % 13) / 12 - 0.5;
   return {
-    a: layerSpec.a + variation * 0.22,
-    b: layerSpec.b + variation * 0.08,
-    centerY: layerSpec.centerY,
-    depth: layerSpec.depth + variation * 0.08,
-    depthAmplitude: layerSpec.depthAmplitude + ((index % 3) - 1) * 0.08,
-    verticalWave: layerSpec.verticalWave + ((index % 3) - 1) * 0.035,
-    radialWobble: 0.035 + (index % 4) * 0.012,
-    verticalFrequency: 0.56 + (index % 5) * 0.035,
-    rotation: new Euler(0, layerSpec.node + variation * 0.12, (index % 2 ? 1 : -1) * (0.04 + (index % 3) * 0.025)),
-    // Golden-angle spacing distributes every badge around the full vortex.
-    phase: index * 2.399963229728653,
-    layer,
-    speed: layerSpec.speed * (0.94 + ((index * 7) % 8) * 0.018),
-    direction: layerSpec.direction,
-    size: 0.39 + ((index % 3) * 0.025),
+    // Every badge shares one tapered field, but each has its own smooth path.
+    radiusBottom: 1.32 + ((index * 7) % 5) * 0.08 + variation * 0.12,
+    radiusTop: 4.02 + ((index * 11) % 7) * 0.11 + variation * 0.18,
+    depthBottom: 0.58 + ((index * 5) % 4) * 0.06,
+    depthTop: 1.62 + ((index * 13) % 6) * 0.1,
+    bottomY: -2.78 + ((index * 3) % 5) * 0.045,
+    topY: 4.32 - ((index * 5) % 6) * 0.055,
+    phase: index * GOLDEN_ANGLE,
+    verticalPhase: index * GOLDEN_ANGLE * 0.83 + spread * 0.41,
+    angularSpeed: 0.5 + ((index * 7) % 9) * 0.008,
+    verticalSpeed: 0.27 + ((index * 5) % 8) * 0.009,
+    turbulence: 0.045 + ((index * 3) % 5) * 0.012,
+    rotation: new Euler((index % 3 - 1) * 0.065, variation * 0.1, (index % 2 ? 1 : -1) * 0.045),
+    size: 0.37 + (index % 3) * 0.024,
     spin: ((index * 7) % 15 - 7) / 100,
     seed: (index + 1) * 1.73,
   };
@@ -69,25 +59,38 @@ function isPositionOverFace(target: Vector3) {
   return Math.hypot(dx, dy) < 1.18;
 }
 
-function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
-  // Parametric 3D orbit: x/z make a real circular/elliptical turn around the
-  // portrait, while y rises and falls as a slow helical sweep. The cone factor
-  // makes every path wider at the top and tighter toward the lower body.
-  const verticalAngle = angle * config.verticalFrequency + config.seed;
-  const verticalOffset = config.b * Math.sin(verticalAngle) + config.verticalWave * Math.sin(angle * 1.18 + config.seed * 0.12);
-  const worldY = config.centerY + verticalOffset;
-  const heightT = Math.max(0, Math.min(1, (worldY + 2.8) / 5.7));
-  const coneFactor = 0.56 + heightT * 0.44;
-  const wobble = 1 + config.radialWobble * Math.sin(angle * 1.35 + config.seed);
-  const radialX = config.a * coneFactor * wobble;
-  const radialZ = config.depthAmplitude * coneFactor;
+function tornadoAngle(config: OrbitConfig, time: number) {
+  return config.phase
+    + time * config.angularSpeed
+    + Math.sin(time * 0.31 + config.seed) * 0.12
+    + Math.sin(time * 0.77 + config.seed * 0.63) * 0.045;
+}
+
+function pointOnTornado(config: OrbitConfig, time: number, target = new Vector3()) {
+  // A smooth ping-pong height wave carries every badge from the lower body to
+  // the crown and back without teleporting or changing its trajectory abruptly.
+  const verticalAngle = time * config.verticalSpeed + config.verticalPhase;
+  const heightT = 0.5 + 0.5 * Math.sin(verticalAngle);
+  const taper = 0.22 + 0.78 * (heightT * heightT * (3 - 2 * heightT));
+  const radialNoise = 1 + config.turbulence * (
+    0.58 * Math.sin(time * 0.49 + config.seed)
+    + 0.3 * Math.sin(time * 1.13 + config.seed * 1.7)
+    + 0.12 * Math.sin(time * 2.08 + config.seed * 0.41)
+  );
+  const angle = tornadoAngle(config, time)
+    + Math.sin(time * 0.58 + config.seed * 0.8) * config.turbulence * 1.4;
+  const worldY = config.bottomY + (config.topY - config.bottomY) * heightT
+    + Math.sin(time * 0.66 + config.seed * 1.2) * config.turbulence * 0.45;
+  const radialX = (config.radiusBottom + (config.radiusTop - config.radiusBottom) * taper) * radialNoise;
+  const radialZ = (config.depthBottom + (config.depthTop - config.depthBottom) * taper)
+    * (1 + Math.sin(time * 0.82 + config.seed) * config.turbulence * 0.8);
   target.set(
     radialX * Math.cos(angle),
-    verticalOffset,
-    config.depth + radialZ * Math.sin(angle),
+    worldY - TORNADO_AXIS_Y,
+    radialZ * Math.sin(angle),
   );
   target.applyEuler(config.rotation);
-  target.y += config.centerY;
+  target.y += TORNADO_AXIS_Y;
   return target;
 }
 
@@ -101,21 +104,6 @@ function isFallbackBadgeOverFace(position: Vector3, bounds: DOMRect, scale: numb
   const dx = (screenX - centerX) / radiusX;
   const dy = (screenY - centerY) / radiusY;
   return Math.hypot(dx, dy) < 1.22;
-}
-
-function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
-  const points = useMemo(() => {
-    const result: Vector3[] = [];
-    for (let i = 0; i <= 112; i++) result.push(pointOnOrbit(config, (i / 112) * TAU));
-    return result;
-  }, [config]);
-  const tint = index % 2 ? '#a5ff00' : '#00bfff';
-  return (
-    <group>
-      <Line points={points} color={tint} lineWidth={4.2} transparent opacity={0.025} depthWrite={false} blending={AdditiveBlending} />
-      <Line points={points} color={color} lineWidth={1.05} transparent opacity={0.105} depthWrite={false} blending={AdditiveBlending} />
-    </group>
-  );
 }
 
 function BrandBadge({ tech, config, index }: {
@@ -134,17 +122,17 @@ function BrandBadge({ tech, config, index }: {
     elapsed.current += Math.min(delta, 0.04);
     if (!group.current) return;
     const time = elapsed.current;
-    const angle = config.phase + time * config.speed * config.direction;
-    const p = pointOnOrbit(config, angle, orbitPosition.current);
+    const angle = tornadoAngle(config, time);
+    const p = pointOnTornado(config, time, orbitPosition.current);
     group.current.position.copy(p);
-    const depthScale = 0.78 + Math.max(0, Math.min(1, (p.z + 3.4) / 6.8)) * 0.32;
+    const depthScale = 0.78 + Math.max(0, Math.min(1, (p.z + 2.2) / 4.4)) * 0.32;
     const interactionScale = hovered || selected ? 1.2 : 1;
     group.current.scale.setScalar(config.size * depthScale * interactionScale);
     group.current.renderOrder = p.z > 0.86 && !isPositionOverFace(p) ? 120 : 80;
     group.current.rotation.set(
-      Math.sin(time * 0.32 + config.seed) * 0.14,
-      Math.sin(time * 0.24 + config.seed) * 0.22,
-      Math.sin(time * 0.2 + config.seed) * 0.12 + config.spin * time,
+      Math.sin(time * 0.32 + config.seed) * 0.14 + angle * 0.08,
+      angle * 0.34 + Math.sin(time * 0.24 + config.seed) * 0.22,
+      angle * 0.18 + Math.sin(time * 0.2 + config.seed) * 0.12 + config.spin * time,
     );
   });
 
@@ -187,9 +175,6 @@ function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
       <directionalLight position={[-4, 5, 8]} intensity={1.6} color="#d8f5ff" />
       <pointLight position={[1.08, 3.18, 2.35]} intensity={3.1} color="#c9ff61" distance={8.5} />
       <pointLight position={[4, -1.5, 1.2]} intensity={1.8} color="#00bfff" distance={8} />
-      {configs.map((config, index) => (
-        <EnergyOrbit key={technologies[index].name} config={config} color={index % 2 ? '#b3ff39' : '#29caff'} index={index} />
-      ))}
       {technologies.map((tech, index) => (
         <BrandBadge key={tech.name} tech={tech} config={configs[index]} index={index} />
       ))}
@@ -233,9 +218,9 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
       configs.forEach((config, index) => {
         const badge = badgeRefs.current[index];
         if (!badge) return;
-        const angle = config.phase + elapsed * config.speed * config.direction;
-        const position = pointOnOrbit(config, angle, positions[index]);
-        const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
+        const angle = tornadoAngle(config, elapsed);
+        const position = pointOnTornado(config, elapsed, positions[index]);
+        const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 2.2) / 4.4)) * 0.22;
         const spinAngle = angle * (1 + config.spin);
         badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) rotate(${spinAngle}rad) scale(${depthScale})`;
         const overFace = isFallbackBadgeOverFace(position, bounds, scale);
@@ -249,9 +234,6 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
 
   return (
     <div ref={sceneRef} className="orbital-fallback-scene" aria-label="Technology orbit illustration">
-      <div className="vortex-ring vortex-ring-one" aria-hidden="true" />
-      <div className="vortex-ring vortex-ring-two" aria-hidden="true" />
-      <div className="vortex-ring vortex-ring-three" aria-hidden="true" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
         <FallbackBadge key={tech.name} tech={tech} badgeRef={(element) => { badgeRefs.current[index] = element; }} />
