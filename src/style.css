@@ -1666,3 +1666,21 @@ a,button { -webkit-tap-highlight-color:transparent; }
   html { scroll-behavior:auto; }
   .status-dot,.cursor { animation:none !important; }
 }
+
+
+/* Align the navigation group into the available right-side header space. */
+@media (min-width:761px) {
+  .site-header .header-inner {
+    justify-content:flex-end !important;
+  }
+  .site-header .desktop-nav {
+    justify-content:flex-end !important;
+    margin-left:auto !important;
+    margin-right:64px !important;
+    flex:0 1 auto !important;
+    width:auto !important;
+  }
+  .site-header .desktop-nav .nav-link {
+    white-space:nowrap;
+  }
+}
