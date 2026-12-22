@@ -1484,3 +1484,91 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
     right:20px !important;
   }
 }
+
+
+/* Portfolio-wide spacing cleanup: remove oversized gaps without flattening the layout. */
+:root {
+  --section-space: clamp(54px, 6.2vw, 76px);
+}
+.section {
+  padding-block: var(--section-space) !important;
+}
+.section-heading {
+  margin-bottom: clamp(22px, 2.8vw, 30px) !important;
+}
+.about-layout,
+.journey-layout,
+.contact-layout {
+  gap: clamp(34px, 5vw, 64px) !important;
+}
+.about-details { margin-top:20px !important; }
+.inline-availability { margin-top:16px !important; }
+.project { min-height:250px !important; padding:24px !important; }
+.project-top { margin-bottom:20px !important; }
+.project p { margin-bottom:16px !important; }
+.stack-group { padding-top:22px !important; padding-bottom:24px !important; }
+.learning-list li { padding-block:18px !important; }
+.learning-list li:first-child { padding-top:0 !important; }
+.contact-intro { margin-top:16px !important; }
+.email-row { margin-top:22px !important; }
+.contact-form { gap:15px !important; }
+.form-field textarea { min-height:108px !important; }
+.footer { padding-block:19px !important; }
+
+/* Tighten the hero's vertical rhythm while retaining a clear intro-to-portrait flow. */
+.hero-content { padding-top:clamp(48px, 6vh, 68px) !important; }
+.hero-eyebrow { margin-bottom:20px !important; }
+.hero-role { margin-top:18px !important; }
+.hero-copy { margin-block:14px 18px !important; }
+.social-links { margin-top:18px !important; }
+.hero-bottom { margin-top:30px !important; padding-block:13px !important; }
+.terminal-placement { margin-top:8px !important; }
+
+@media(max-width:760px) {
+  .shell { width:calc(100% - 36px) !important; }
+  .section { padding-block:44px !important; }
+  .section-heading { align-items:flex-start !important; margin-bottom:20px !important; gap:12px !important; }
+  .section h2 { font-size:clamp(34px, 9vw, 44px) !important; }
+  .about-layout,
+  .journey-layout,
+  .contact-layout { grid-template-columns:1fr !important; gap:22px !important; }
+  .about-copy { font-size:14px !important; line-height:1.7 !important; }
+  .about-copy p { margin-bottom:12px !important; }
+  .about-details { flex-wrap:wrap; gap:12px 18px !important; margin-top:14px !important; }
+  .inline-availability { margin-top:12px !important; }
+  .projects-grid { gap:12px !important; }
+  .project { min-height:0 !important; padding:18px !important; }
+  .project-top { margin-bottom:15px !important; }
+  .project h3 { font-size:26px !important; }
+  .project p { margin-bottom:14px !important; }
+  .stack-grid { grid-template-columns:1fr !important; }
+  .stack-group,
+  .stack-group + .stack-group {
+    padding:17px 0 !important;
+    border-left:0 !important;
+  }
+  .stack-group + .stack-group { border-top:1px solid var(--border); }
+  .journey-intro { margin-top:12px !important; }
+  .learning-list li { padding-block:15px !important; gap:10px !important; }
+  .contact h2 { font-size:clamp(42px, 11vw, 54px) !important; }
+  .contact-intro { margin-top:12px !important; }
+  .email-row { margin-top:18px !important; }
+  .email-address { font-size:15px !important; overflow-wrap:anywhere; }
+  .contact-form { gap:13px !important; }
+  .form-row { grid-template-columns:1fr !important; gap:13px !important; }
+  .form-field textarea { min-height:96px !important; }
+  .footer { padding-block:16px !important; }
+  .footer-inner { flex-wrap:wrap; gap:10px 16px !important; }
+  .footer-center { order:3; width:100%; }
+  .hero { min-height:0 !important; padding-bottom:14px !important; }
+  .hero-content { padding-top:18px !important; }
+  .hero-eyebrow { margin-bottom:14px !important; }
+  .hero h1 { font-size:clamp(48px, 12.5vw, 62px) !important; }
+  .hero-role { margin-top:12px !important; }
+  .hero-copy { margin:9px 0 12px !important; }
+  .orbital-scene { margin-top:4px !important; height:clamp(250px, 70vw, 340px) !important; }
+  .social-links { margin-top:12px !important; }
+  .hero-bottom { margin-top:12px !important; padding-block:10px !important; gap:8px; }
+  .hero-bottom > * { min-width:0; }
+  .terminal-placement { margin-top:6px !important; }
+}
