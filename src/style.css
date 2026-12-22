@@ -1684,3 +1684,31 @@ a,button { -webkit-tap-highlight-color:transparent; }
     white-space:nowrap;
   }
 }
+
+
+/* Place the desktop navigation itself in the right-hand header area.
+   Absolute positioning prevents the left-side shell layout from pulling it back. */
+@media (min-width:761px) {
+  .site-header .header-inner {
+    position:relative !important;
+  }
+  .site-header .desktop-nav {
+    position:absolute !important;
+    top:50% !important;
+    right:72px !important;
+    left:auto !important;
+    transform:translateY(-50%) !important;
+    display:flex !important;
+    flex:0 0 auto !important;
+    width:max-content !important;
+    max-width:calc(100% - 160px) !important;
+    justify-content:flex-end !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:visible !important;
+    z-index:6 !important;
+  }
+  .site-header .desktop-nav .nav-link {
+    white-space:nowrap !important;
+  }
+}
