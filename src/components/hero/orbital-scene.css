@@ -348,3 +348,50 @@
 @media(prefers-reduced-motion:reduce) {
   .portrait-energy-ring,.portrait-energy-ring::after { animation:none!important; }
 }
+
+
+/* Strict line-only treatment: no filled faces, discs, or inset illumination. */
+.portrait-energy-ring,
+.energy-ring-two,
+.energy-ring-three {
+  background: none !important;
+  background-color: transparent !important;
+  border-style: solid;
+  border-width: 2px;
+  box-shadow:
+    0 0 5px currentColor,
+    0 0 14px rgba(0,200,255,.9),
+    0 0 34px rgba(0,200,255,.55) !important;
+}
+.portrait-energy-ring { color:#00c8ff; border-color:rgba(0,200,255,.98); }
+.energy-ring-two {
+  color:#baff48;
+  border-color:rgba(190,255,72,.98);
+  box-shadow:0 0 5px currentColor,0 0 16px rgba(190,255,72,.95),0 0 36px rgba(190,255,72,.58) !important;
+}
+.energy-ring-three {
+  color:#00d9ff;
+  border-style:dashed;
+  border-width:3px;
+  border-color:rgba(0,217,255,.98);
+  box-shadow:0 0 6px currentColor,0 0 18px rgba(0,217,255,.95),0 0 40px rgba(0,217,255,.6) !important;
+}
+.portrait-energy-ring::after,
+.energy-ring-two::after,
+.energy-ring-three::after {
+  background:none !important;
+  box-shadow:none !important;
+  border-style:solid;
+  border-width:1px;
+  border-color:rgba(220,255,160,.9);
+  inset:-4px;
+  filter:drop-shadow(0 0 5px currentColor);
+}
+.energy-ring-two::after { border-color:rgba(0,220,255,.9); }
+.energy-ring-three::after {
+  border-style:dotted;
+  border-width:2px;
+  border-color:rgba(165,255,0,.92);
+  inset:7px -4px;
+  transform:rotateX(64deg) rotateZ(18deg);
+}
