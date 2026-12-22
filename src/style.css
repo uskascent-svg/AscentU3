@@ -963,12 +963,12 @@
 .portfolio-watermark-u3 {
   right:8%; top:11%; width:clamp(170px,27vw,390px); aspect-ratio:1;
   border:1px solid rgba(165,255,0,.13); border-radius:50%;
-  font-size:clamp(88px,15vw,205px); animation:watermark-drift 38s ease-in-out infinite;
+  font-size:clamp(88px,15vw,205px); animation:watermark-rotate-float 34s ease-in-out infinite;
 }
 .watermark-logo {
   position:absolute; width:clamp(54px,8vw,112px); height:clamp(54px,8vw,112px);
-  object-fit:contain; opacity:.055; filter:drop-shadow(0 0 20px currentColor);
-  animation:watermark-drift 28s ease-in-out infinite;
+  object-fit:contain; opacity:.105; filter:drop-shadow(0 0 26px currentColor);
+  animation:watermark-rotate-float 28s ease-in-out infinite; transform-style:preserve-3d;
 }
 .watermark-python { left:7%; top:23%; }
 .watermark-react { right:16%; top:46%; animation-delay:-8s; animation-duration:34s; }
@@ -980,13 +980,13 @@
 .watermark-node { right:42%; top:57%; animation-delay:-16s; animation-duration:27s; }
 .watermark-aws { left:70%; top:84%; animation-delay:-9s; animation-duration:35s; }
 .watermark-orbit {
-  position:absolute; width:clamp(330px,56vw,790px); aspect-ratio:1; border:1px solid rgba(0,191,255,.045);
+  position:absolute; width:clamp(330px,56vw,790px); aspect-ratio:1; border:1px solid rgba(0,191,255,.11);
   border-radius:50%; right:-18%; top:30%; transform:rotateX(66deg) rotateZ(-24deg);
-  animation:watermark-spin 100s linear infinite;
+  animation:watermark-spin 58s linear infinite;
 }
 .watermark-orbit-two {
   width:clamp(260px,43vw,610px); right:auto; left:-17%; top:62%;
-  border-color:rgba(165,255,0,.04); animation-duration:130s; animation-direction:reverse;
+  border-color:rgba(165,255,0,.09); animation-duration:72s; animation-direction:reverse;
 }
 @keyframes watermark-drift {
   0%,100% { transform:translate3d(0,0,0) rotate(-7deg); }
@@ -1000,7 +1000,7 @@
 }
 @media(max-width:760px) {
   .portfolio-watermark-u3 { right:-7%; top:8%; opacity:.7; }
-  .watermark-logo { width:48px; height:48px; opacity:.045; }
+  .watermark-logo { width:58px; height:58px; opacity:.085; }
   .watermark-python { left:2%; top:30%; }
   .watermark-react { right:3%; top:52%; }
   .watermark-linux { left:3%; top:76%; }
