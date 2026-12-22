@@ -26,19 +26,18 @@ const toRadians = (degrees: number) => degrees * Math.PI / 180;
 function orbitConfig(index: number, total: number): OrbitConfig {
   const n = index + 1;
   const layer = index % 5;
-  const layerIndices = Array.from({ length: total }, (_, i) => i).filter(i => i % 5 === layer);
-  const slot = layerIndices.indexOf(index);
-  const count = layerIndices.length;
   return {
     a: 3.35 + layer * 0.22,
     b: 4.15 + layer * 0.24,
     tilt: 0.48 + layer * 0.045,
     node: layer * 0.34,
     layer,
-    phase: (slot / Math.max(1, count)) * TAU + layer * 0.29,
-    speed: 0.29 + layer * 0.025,
+    // Distribute every badge around the complete 360-degree system,
+    // rather than spacing five separate sub-groups.
+    phase: (index / Math.max(1, total)) * TAU,
+    speed: 0.3,
     depth: -0.24 + layer * 0.12,
-    direction: layer % 2 === 0 ? 1 : -1,
+    direction: 1,
     size: 0.38 + (n % 3) * 0.045,
     spin: ((n * 7) % 15 - 7) / 100,
     seed: n * 1.73,
