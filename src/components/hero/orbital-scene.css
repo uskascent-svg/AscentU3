@@ -161,3 +161,49 @@
 @media(prefers-reduced-motion:reduce) {
   .portrait-energy-ring { animation:none; }
 }
+
+/* Four finer outer traces add density and depth without obscuring the subject. */
+.energy-ring-five {
+  width:clamp(560px,82vw,1120px);
+  height:clamp(145px,24vw,290px);
+  border-color:rgba(0,191,255,.27);
+  transform:translate(-50%,-50%) rotateX(74deg) rotateZ(12deg);
+  animation-duration:36s;
+  animation-delay:-19s;
+  opacity:.42;
+}
+.energy-ring-six {
+  width:clamp(300px,44vw,600px);
+  height:clamp(76px,12vw,145px);
+  border-color:rgba(190,255,85,.34);
+  transform:translate(-50%,-50%) rotateX(64deg) rotateZ(-58deg);
+  animation-duration:16s;
+  animation-direction:reverse;
+  animation-delay:-9s;
+  opacity:.56;
+}
+.energy-ring-seven {
+  width:clamp(470px,69vw,940px);
+  height:clamp(120px,20vw,240px);
+  border-color:rgba(0,191,255,.24);
+  transform:translate(-50%,-50%) rotateX(76deg) rotateZ(66deg);
+  animation-duration:29s;
+  animation-delay:-3s;
+  opacity:.38;
+}
+.energy-ring-eight {
+  width:clamp(360px,53vw,720px);
+  height:clamp(90px,15vw,180px);
+  border-color:rgba(190,255,85,.26);
+  transform:translate(-50%,-50%) rotateX(67deg) rotateZ(-27deg);
+  animation-duration:22s;
+  animation-direction:reverse;
+  animation-delay:-15s;
+  opacity:.44;
+}
+@media(max-width:760px) {
+  .energy-ring-five { width:clamp(450px,138vw,760px); height:clamp(125px,34vw,205px); }
+  .energy-ring-six { width:clamp(280px,82vw,470px); height:clamp(72px,19vw,115px); }
+  .energy-ring-seven { width:clamp(410px,126vw,700px); height:clamp(110px,30vw,180px); }
+  .energy-ring-eight { width:clamp(320px,96vw,540px); height:clamp(82px,22vw,130px); }
+}
