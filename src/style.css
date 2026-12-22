@@ -890,3 +890,45 @@
 .tech-float-item-1 .tech-float-logo { transform:translate(-50%,-50%) scaleY(2.13) translateZ(24px); }
 .tech-float-item-2 .tech-float-logo { transform:translate(-50%,-50%) scaleY(1.72) translateZ(24px); }
 .tech-float-item-3 .tech-float-logo { transform:translate(-50%,-50%) scaleY(2) translateZ(24px); }
+
+
+/* Orbital motion correction: smooth, true elliptical paths with independent phases. */
+.portrait-orbit-layer .tech-orbit-item {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:0;
+  height:0;
+  transform-origin:0 0;
+  transform-style:preserve-3d;
+  animation:ascent-orbit-ellipse var(--orbit-duration) linear infinite,
+            ascent-orbit-front-depth var(--orbit-duration) linear infinite;
+  animation-delay:var(--orbit-delay),var(--orbit-delay);
+  will-change:transform,opacity;
+}
+.orbit-back .tech-orbit-item {
+  animation-name:ascent-orbit-ellipse,ascent-orbit-back-depth;
+}
+.orbit-front .tech-orbit-item {
+  animation-name:ascent-orbit-ellipse,ascent-orbit-front-depth;
+}
+@keyframes ascent-orbit-ellipse {
+  0% {
+    transform:rotateZ(var(--orbit-azimuth)) rotateX(var(--orbit-tilt)) rotateZ(var(--orbit-phase)) translateX(var(--orbit-radius)) translateZ(var(--orbit-depth));
+  }
+  25% {
+    transform:rotateZ(var(--orbit-azimuth)) rotateX(var(--orbit-tilt)) rotateZ(calc(var(--orbit-phase) + 90deg)) translateX(var(--orbit-radius)) translateZ(var(--orbit-depth));
+  }
+  50% {
+    transform:rotateZ(var(--orbit-azimuth)) rotateX(var(--orbit-tilt)) rotateZ(calc(var(--orbit-phase) + 180deg)) translateX(var(--orbit-radius)) translateZ(calc(var(--orbit-depth) * -1));
+  }
+  75% {
+    transform:rotateZ(var(--orbit-azimuth)) rotateX(var(--orbit-tilt)) rotateZ(calc(var(--orbit-phase) + 270deg)) translateX(var(--orbit-radius)) translateZ(calc(var(--orbit-depth) * -1));
+  }
+  100% {
+    transform:rotateZ(var(--orbit-azimuth)) rotateX(var(--orbit-tilt)) rotateZ(calc(var(--orbit-phase) + 360deg)) translateX(var(--orbit-radius)) translateZ(var(--orbit-depth));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .portrait-orbit-layer .tech-orbit-item { animation:none!important; }
+}
