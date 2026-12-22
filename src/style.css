@@ -1460,3 +1460,27 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
     display:inline-flex !important;
   }
 }
+
+
+/* Hard-anchor the hamburger to the viewport's right edge.
+   The header is sticky, so keep the control aligned with its top row. */
+.site-header .menu-toggle {
+  position:fixed !important;
+  top:19px !important;
+  right:20px !important;
+  bottom:auto !important;
+  left:auto !important;
+  transform:none !important;
+  z-index:1000 !important;
+  display:inline-flex !important;
+  width:44px !important;
+  min-width:44px !important;
+  height:44px !important;
+  margin:0 !important;
+}
+@media(max-width:760px) {
+  .site-header .menu-toggle {
+    top:12px !important;
+    right:20px !important;
+  }
+}
