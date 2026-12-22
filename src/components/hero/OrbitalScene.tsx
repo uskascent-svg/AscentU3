@@ -276,7 +276,8 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
         const position = pointOnOrbit(config, angle, positions[index], true);
         keepFallbackBadgeOutsideFace(position, bounds, scale);
         const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
-        badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) scale(${depthScale})`;
+        const spinAngle = angle * (1 + config.spin);
+        badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) rotate(${spinAngle}rad) scale(${depthScale})`;
         badge.style.zIndex = position.z > 0.85 ? '4' : '2';
       });
       frame = requestAnimationFrame(render);
