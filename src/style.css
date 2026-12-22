@@ -1215,17 +1215,27 @@
   50% { opacity:1; transform:translate3d(1.2%, -1%, 0) scale(1.04); }
 }
 
-/* Character-like reveal followed by the existing chromatic glitch bursts. */
-[data-typing] {
-  animation:headline-type var(--typing-duration,1200ms) steps(var(--typing-steps,24),end) both;
-  will-change:clip-path;
+/* Word-by-word reveal: the hook supplies uneven, punctuation-aware pauses. */
+[data-typing] { clip-path:none; animation:none; will-change:auto; }
+[data-typing] .typing-word {
+  display:inline-block;
+  vertical-align:baseline;
+  opacity:0;
+  transform:translate3d(0,.28em,0);
+  filter:blur(3px);
+}
+[data-typing] .typing-word[data-word-visible="true"] {
+  opacity:1;
+  transform:translate3d(0,0,0);
+  filter:none;
+  animation:word-type-in 220ms cubic-bezier(.2,.75,.25,1) both;
 }
 [data-typing][data-burst] {
-  animation:headline-type var(--typing-duration,1200ms) steps(var(--typing-steps,24),end) both,ascent-glitch-jolt var(--burst-duration,440ms) steps(2,end) both;
+  animation:ascent-glitch-jolt var(--burst-duration,440ms) steps(2,end) both;
 }
-@keyframes headline-type {
-  from { clip-path:inset(0 100% 0 0); }
-  to { clip-path:inset(0 0 0 0); }
+@keyframes word-type-in {
+  from { opacity:0; transform:translate3d(0,.28em,0); filter:blur(3px); }
+  to { opacity:1; transform:translate3d(0,0,0); filter:none; }
 }
 
 /* Keep long technical labels readable at every breakpoint. */
@@ -1257,4 +1267,5 @@ html { scrollbar-width:thin; scrollbar-color:var(--primary) color-mix(in srgb,va
 @media(prefers-reduced-motion:reduce) {
   .watermark-ellipse,.watermark-glow-sphere,.orbital-fallback-scene::after { animation:none!important; }
   [data-typing] { animation:none!important; clip-path:none; }
+  [data-typing] .typing-word { opacity:1; transform:none; filter:none; animation:none!important; }
 }
