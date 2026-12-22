@@ -258,3 +258,93 @@
 .energy-ring-eight { animation-duration:44s; }
 }
 @media(prefers-reduced-motion:reduce) { .portrait-energy-ring,.portrait-energy-ring::after { animation:none!important; } }
+
+
+/* Three luminous orbital strokes only: ellipse, circular orbit and helical trace. */
+.portrait-energy-rings {
+  z-index:1;
+  inset:0;
+  perspective:1200px;
+  transform-style:preserve-3d;
+}
+.portrait-energy-ring {
+  left:50%;
+  top:51%;
+  width:clamp(390px,72vw,920px);
+  height:clamp(125px,22vw,270px);
+  border:2px solid transparent;
+  border-radius:50%;
+  background:
+    linear-gradient(transparent,transparent) padding-box,
+    conic-gradient(from 12deg,rgba(0,191,255,.04),#00c8ff 13%,#eaff9b 23%,rgba(0,191,255,.12) 38%,#00c8ff 58%,rgba(165,255,0,.95) 72%,rgba(0,191,255,.08) 88%,#00c8ff) border-box;
+  box-shadow:0 0 12px rgba(0,191,255,.85),0 0 32px rgba(0,191,255,.58),0 0 68px rgba(0,191,255,.28),inset 0 0 18px rgba(0,191,255,.22);
+  opacity:.98;
+  filter:drop-shadow(0 0 9px rgba(165,255,0,.62));
+  will-change:transform;
+  animation:three-line-ellipse 19s ease-in-out infinite;
+}
+.portrait-energy-ring::after {
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border:1px solid rgba(220,255,145,.8);
+  border-radius:inherit;
+  opacity:.75;
+  filter:blur(2px) drop-shadow(0 0 8px #a5ff00);
+}
+.energy-ring-two {
+  width:clamp(300px,49vw,650px);
+  height:clamp(270px,44vw,590px);
+  border-width:2px;
+  animation:three-line-circle 23s ease-in-out infinite;
+  animation-delay:-7s;
+  box-shadow:0 0 14px rgba(165,255,0,.85),0 0 38px rgba(165,255,0,.55),0 0 76px rgba(165,255,0,.24),inset 0 0 20px rgba(165,255,0,.18);
+}
+.energy-ring-two::after {
+  border-color:rgba(0,220,255,.92);
+  filter:blur(2px) drop-shadow(0 0 10px #00c8ff);
+}
+.energy-ring-three {
+  width:clamp(360px,60vw,790px);
+  height:clamp(170px,28vw,350px);
+  border-width:3px;
+  background:
+    linear-gradient(transparent,transparent) padding-box,
+    repeating-conic-gradient(from 0deg,rgba(0,200,255,.95) 0deg 7deg,transparent 7deg 18deg) border-box;
+  animation:three-line-helix 17s ease-in-out infinite;
+  animation-delay:-11s;
+  box-shadow:0 0 16px rgba(0,191,255,.9),0 0 42px rgba(0,191,255,.6),0 0 90px rgba(0,191,255,.25);
+}
+.energy-ring-three::after {
+  inset:8px -3px;
+  border:2px solid rgba(165,255,0,.82);
+  transform:rotateX(64deg) rotateZ(18deg);
+  filter:blur(1px) drop-shadow(0 0 10px #a5ff00);
+}
+@keyframes three-line-ellipse {
+  0%,100% { transform:translate(-50%,-50%) translate3d(-13%, -9%, -45px) rotateX(68deg) rotateY(-22deg) rotateZ(-24deg) scale(.94); }
+  35% { transform:translate(-50%,-50%) translate3d(14%, 7%, 65px) rotateX(32deg) rotateY(72deg) rotateZ(88deg) scale(1.06); }
+  70% { transform:translate(-50%,-50%) translate3d(-4%, 15%, -65px) rotateX(112deg) rotateY(210deg) rotateZ(198deg) scale(.98); }
+}
+@keyframes three-line-circle {
+  0% { transform:translate(-50%,-50%) translate3d(12%, 13%, 55px) rotateX(8deg) rotateY(18deg) rotateZ(0deg) scale(.9); }
+  33% { transform:translate(-50%,-50%) translate3d(-14%, -10%, -55px) rotateX(78deg) rotateY(126deg) rotateZ(120deg) scale(1.08); }
+  66% { transform:translate(-50%,-50%) translate3d(11%, -14%, 75px) rotateX(146deg) rotateY(246deg) rotateZ(240deg) scale(.94); }
+  100% { transform:translate(-50%,-50%) translate3d(12%, 13%, 55px) rotateX(188deg) rotateY(378deg) rotateZ(360deg) scale(.9); }
+}
+@keyframes three-line-helix {
+  0% { transform:translate(-50%,-50%) translate3d(-10%, 12%, -60px) rotateX(35deg) rotateY(0deg) rotateZ(-42deg) scale(1.02); }
+  25% { transform:translate(-50%,-50%) translate3d(15%, -12%, 60px) rotateX(105deg) rotateY(92deg) rotateZ(48deg) scale(.92); }
+  50% { transform:translate(-50%,-50%) translate3d(8%, 15%, -75px) rotateX(178deg) rotateY(184deg) rotateZ(138deg) scale(1.08); }
+  75% { transform:translate(-50%,-50%) translate3d(-16%, -8%, 70px) rotateX(248deg) rotateY(276deg) rotateZ(228deg) scale(.94); }
+  100% { transform:translate(-50%,-50%) translate3d(-10%, 12%, -60px) rotateX(395deg) rotateY(360deg) rotateZ(318deg) scale(1.02); }
+}
+@media(max-width:760px) {
+  .portrait-energy-rings { inset:4% -10% 8%; }
+  .portrait-energy-ring { width:clamp(320px,94vw,520px); height:clamp(115px,34vw,185px); }
+  .energy-ring-two { width:clamp(250px,72vw,410px); height:clamp(245px,70vw,400px); }
+  .energy-ring-three { width:clamp(300px,86vw,480px); height:clamp(150px,42vw,240px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .portrait-energy-ring,.portrait-energy-ring::after { animation:none!important; }
+}
