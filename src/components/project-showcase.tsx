@@ -12,14 +12,14 @@ function StackTags({ project }: { project: PortfolioProject }) {
 }
 
 export function ProjectShowcase() {
-  const [activeId, setActiveId] = useState('ecycle');
+  const [activeId, setActiveId] = useState('ascent-safety');
   const activeProject = projects.find(project => project.id === activeId) ?? projects[0];
   return <div className="project-showcase">
-    <p className="showcase-intro">Two runnable projects documented on GitHub. Explore their implementation, limitations and local or documented demo links.</p>
+    <p className="showcase-intro">Three selected security-focused builds: a cybersecurity platform, an event-analysis toolkit, and an applied-cryptography R&D concept. Explore their current status and technical direction.</p>
     <div className="projects-grid featured-two">{projects.map((project, index) => {
-      const Icon = project.id === 'ecycle' ? ShieldCheck : Radar;
+      const Icon = project.id === 'ascent-safety' ? ShieldCheck : project.id === 'soc-io' ? Radar : Fingerprint;
       return <article id={`project-${project.id}`} className={`project project-${project.id} ${activeId === project.id ? 'project-selected' : ''}`} key={project.id} aria-labelledby={`title-${project.id}`}>
-        <div className="project-visual" aria-hidden="true"><Icon size={46} strokeWidth={1} /><span className="mono-label">0{index + 1} / {project.id === 'ecycle' ? 'RECYCLE' : 'NEGOTIATE'}</span></div>
+        <div className="project-visual" aria-hidden="true"><Icon size={46} strokeWidth={1} /><span className="mono-label">0{index + 1} / {project.id === 'ascent-safety' ? 'DEFEND' : project.id === 'soc-io' ? 'ANALYSE' : 'PROTECT'}</span></div>
         <div className="project-top"><span className="mono-label">{project.domain}</span><span className="project-status">{project.status}</span></div>
         <h3 id={`title-${project.id}`}>{project.name}</h3>
         <p className="project-description">{project.description}</p><p><strong>Problem</strong>{project.problem}</p><p><strong>Approach</strong>{project.approach}</p>
