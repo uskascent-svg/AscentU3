@@ -407,3 +407,13 @@
 
 /* Remove the concentrated portrait focus/key light completely. */
 .orbital-fallback-scene::after { display:none !important; content:none !important; }
+
+
+/* Give the portrait a little more presence while keeping its full silhouette visible. */
+.fallback-portrait { height:91% !important; max-width:83% !important; bottom:9% !important; }
+@media(max-width:760px) {
+  .fallback-portrait { height:88% !important; max-width:85% !important; bottom:10% !important; }
+}
+/* Keep every orbit badge inside a generous safe area so no icon is cropped at the scene edges. */
+.orbital-fallback-scene { overflow:visible !important; }
+.orbital-scene { overflow:visible; }
