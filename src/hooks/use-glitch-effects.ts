@@ -70,6 +70,19 @@ export function useGlitchEffects() {
           else tagline.textContent = original;
         }
         reveal();
+
+        // Irregular ambient bursts make the glitch visible without constant flicker.
+        function ambientGlitch() {
+          if (motion.matches || document.hidden) return;
+          const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-glitch]'))
+            .filter(element => !element.closest('[data-motion="paused"]'));
+          if (targets.length) {
+            const target = targets[Math.floor(Math.random() * targets.length)];
+            if (target) burst(target);
+          }
+          later(ambientGlitch, 1800 + Math.random() * 2600);
+        }
+        later(ambientGlitch, 900);
       }, 180);
     }
     root.addEventListener('pointerover', interact);
