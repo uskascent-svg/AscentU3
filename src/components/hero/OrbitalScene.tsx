@@ -159,6 +159,8 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
       <div className="fallback-orbit fallback-orbit-a" />
       <div className="fallback-orbit fallback-orbit-b" />
       <div className="fallback-orbit fallback-orbit-c" />
+      <div className="fallback-orbit fallback-orbit-d" />
+      <div className="fallback-orbit fallback-orbit-e" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
         <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-layer': index % 5, '--fallback-color': '#' + tech.color, '--fallback-rx': (39 + (index % 5) * 2) + '%', '--fallback-ry': (43 + (index % 5) * 2) + '%' } as CSSProperties}>
