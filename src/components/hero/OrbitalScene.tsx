@@ -159,7 +159,7 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
       <div className="fallback-orbit fallback-orbit-c" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
-        <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-radius': (35 + (index % 4) * 7) + '%', '--fallback-color': '#' + tech.color } as CSSProperties}>
+        <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-color': '#' + tech.color } as CSSProperties}>
           <img src={'https://cdn.simpleicons.org/' + tech.icon + '/' + tech.color} alt="" loading="lazy" />
         </span>
       ))}
