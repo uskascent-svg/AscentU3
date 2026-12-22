@@ -234,7 +234,7 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
 
   return (
     <div ref={sceneRef} className="orbital-fallback-scene" aria-label="Technology orbit illustration">
-      <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
+      <div className="portrait-energy-rings" aria-hidden="true">\n        <span className="portrait-energy-ring energy-ring-one" />\n        <span className="portrait-energy-ring energy-ring-two" />\n        <span className="portrait-energy-ring energy-ring-three" />\n        <span className="portrait-energy-ring energy-ring-four" />\n      </div>\n      <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
         <FallbackBadge key={tech.name} tech={tech} badgeRef={(element) => { badgeRefs.current[index] = element; }} />
       ))}
