@@ -1,0 +1,88 @@
+import { useEffect, useRef } from 'react';
+
+// All mutations affect decorative layers, never accessible names or layout.
+export function useGlitchEffects() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const timers = new Set<number>();
+    const tagline = root.querySelector<HTMLElement>('[data-tagline]');
+    const original = tagline?.textContent ?? '';
+    const hero = root.querySelector<HTMLElement>('.hero');
+    function later(callback: () => void, delay: number) {
+      const timer = window.setTimeout(() => { timers.delete(timer); callback(); }, delay);
+      timers.add(timer);
+    }
+    function burst(element: HTMLElement) {
+      if (motion.matches || document.hidden || element.hasAttribute('data-burst')) return;
+      element.dataset['burst'] = Math.random() > .5 ? 'a' : 'b';
+      later(() => element.removeAttribute('data-burst'), 480);
+    }
+    function interact(event: Event) {
+      if (!(event.target instanceof Element)) return;
+      const element = event.target.closest<HTMLElement>('[data-glitch]');
+      if (!element || !root?.contains(element)) return;
+      const previous = (event as MouseEvent | FocusEvent).relatedTarget;
+      if (previous instanceof Node && element.contains(previous)) return;
+      burst(element);
+    }
+    function stop() {
+      timers.forEach(timer => window.clearTimeout(timer));
+      timers.clear();
+      root?.querySelectorAll('[data-burst]').forEach(element => element.removeAttribute('data-burst'));
+      if (tagline) tagline.textContent = original;
+    }
+    // CSS owns continuous motion; pause sections outside the viewport to save work.
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.removeAttribute('data-motion');
+        else entry.target.setAttribute('data-motion', 'paused');
+      });
+    }, { rootMargin: '100px' });
+    root.querySelectorAll('.hero, .section, .footer').forEach(element => visibility.observe(element));
+    function tabVisibility() {
+      root?.toggleAttribute('data-motion-paused', document.hidden);
+    }
+    function start() {
+      stop();
+      if (motion.matches) return;
+      later(() => {
+        const title = root?.querySelector<HTMLElement>('#hero-title');
+        if (title) burst(title);
+        const brand = root?.querySelector<HTMLElement>('.brand');
+        if (brand) burst(brand);
+        if (hero) burst(hero);
+        const symbols = '01/<>_#';
+        let frame = 0;
+        function reveal() {
+          if (!tagline || motion.matches) return;
+          frame += 1;
+          const settled = Math.ceil(original.length * frame / 10);
+          tagline.textContent = [...original].map((char, index) => index < settled || char === ' ' ? char : symbols[Math.floor(Math.random() * symbols.length)]).join('');
+          if (frame < 10) later(reveal, 65);
+          else tagline.textContent = original;
+        }
+        reveal();
+      }, 180);
+    }
+    root.addEventListener('pointerover', interact);
+    root.addEventListener('focusin', interact);
+    motion.addEventListener('change', start);
+    document.addEventListener('visibilitychange', tabVisibility);
+    tabVisibility();
+    start();
+    return () => {
+      stop();
+      root.removeEventListener('pointerover', interact);
+      root.removeEventListener('focusin', interact);
+      motion.removeEventListener('change', start);
+      document.removeEventListener('visibilitychange', tabVisibility);
+      visibility.disconnect();
+      root.removeAttribute('data-motion-paused');
+      root.querySelectorAll('[data-motion]').forEach(element => element.removeAttribute('data-motion'));
+    };
+  }, []);
+  return rootRef;
+}
