@@ -53,19 +53,23 @@ function orbitConfig(index: number, total: number): OrbitConfig {
 }
 
 function keepBadgeOutsideFace(target: Vector3, angle: number) {
+  // Conservative face exclusion ellipse, including the badge's own half-width.
+  // Keep the whole face clear even when an icon passes on the near side.
   const faceCenterY = 2.08;
-  const faceRadiusX = 1.52;
-  const faceRadiusY = 1.08;
+  const faceRadiusX = 1.92;
+  const faceRadiusY = 1.34;
   const dx = target.x / faceRadiusX;
   const dy = (target.y - faceCenterY) / faceRadiusY;
   const distance = Math.hypot(dx, dy);
-  if (distance < 1) {
-    const safeScale = 1.12 / Math.max(distance, 0.08);
+  const safeDistance = 1.18;
+  if (distance < safeDistance) {
+    const push = safeDistance / Math.max(distance, 0.06);
     const directionX = Math.sign(target.x || Math.cos(angle) || 1);
-    target.x = Math.abs(target.x * safeScale) < faceRadiusX * 0.92
+    const nextX = target.x * push;
+    target.x = Math.abs(nextX) < faceRadiusX * 1.04
       ? directionX * faceRadiusX * 1.04
-      : target.x * safeScale;
-    target.y = faceCenterY + (target.y - faceCenterY) * safeScale;
+      : nextX;
+    target.y = faceCenterY + (target.y - faceCenterY) * push;
   }
   return target;
 }
