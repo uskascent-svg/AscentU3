@@ -235,7 +235,7 @@ export const terminalCommands = [
   'help', 'about', 'whoami', 'identity', 'location', 'status', 'availability', 'leadership', 'department', 'tedx',
   'projects', 'featured', 'ascent-safety', 'soc-io', 'ascent-integrity', 'e-cycle', 'black-hole', 'stegosafety',
   'stack', 'skills', 'cybersecurity', 'networking', 'development', 'backend', 'cloud', 'devops', 'ai', 'labs',
-  'github', 'linkedin', 'leetcode', 'social', 'contact', 'email', 'education', 'journey', 'learning', 'roadmap',
+  'github', 'linkedin', 'leetcode', 'social', 'contact', 'email', 'education', 'journey', 'learning', 'roadmap', 'career',
   'experience', 'open-source', 'operations', 'architecture', 'philosophy', 'values', 'security', 'terminal', 'clear', 'reset'
 ] as const;
 export type TerminalResult = { action: 'output' | 'clear' | 'reset'; lines: string[] };
@@ -291,6 +291,7 @@ export function runTerminalCommand(input: string): TerminalResult {
     journey: ['No finish line. Just the next layer.', 'Building a stronger foundation through labs, projects and collaboration.'],
     learning: ['Cloud & infrastructure', 'Linux & networking', 'Security analysis & detection', 'Shipping better systems'],
     roadmap: ['Next layers: reliable security telemetry, cloud integrations, stronger infrastructure and verified deployments.'],
+    career: ['Education: IT Engineering at MET BKC IOE, Nashik.', 'Direction: cybersecurity, cloud systems and AI-assisted defense.', 'Open to internships, collaborations and event-led opportunities.'],
     experience: ['Department Event Head', 'TEDx MET Nashik Event Team Member', 'IT Engineering student at MET BKC IOE, Nashik'],
     'open-source': ['Public repositories: https://github.com/uskascent-svg?tab=repositories', 'Read the source, inspect the status, follow the next layer.'],
     operations: ['Event coordination · security operations · workflow design · documentation · responsible delivery'],
