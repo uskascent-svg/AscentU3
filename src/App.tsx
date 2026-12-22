@@ -31,23 +31,6 @@ const orbitTech = [
   { name: 'Vercel', icon: 'vercel', color: 'FFFFFF' }, { name: 'SQLAlchemy', icon: 'sqlalchemy', color: 'D71F00' },
 ];
 
-const orbitStyle = (index: number): CSSProperties => {
-  // Each badge gets its own tilted vertical ellipse, azimuth, radius, depth and clock.
-  const radius = 235 + ((index * 37) % 105);
-  const tilt = 34 + ((index * 17) % 39);
-  const azimuth = (index * 47) % 180;
-  const duration = 24 + ((index * 11) % 23);
-  return {
-    '--orbit-radius': `min(${radius}px, 47vw)`,
-    '--orbit-phase': `${(index * 137.5) % 360}deg`,
-    '--orbit-tilt': `${tilt}deg`,
-    '--orbit-azimuth': `${azimuth}deg`,
-    '--orbit-depth': `${((index * 29) % 91) - 45}px`,
-    '--orbit-duration': `${duration}s`,
-    '--orbit-delay': `-${(index * 7.13) % duration}s`,
-    '--orbit-size': `${39 + (index % 3) * 5}px`,
-  } as CSSProperties;
-};
 const learning = [
   { name: 'Cloud & infrastructure', description: 'AWS and Azure fundamentals, IAM, cloud security, and infrastructure-as-code with Terraform.' },
   { name: 'Linux & networking', description: 'Strengthening system fundamentals through Linux, Bash, networking, and hands-on labs.' },
