@@ -15,7 +15,7 @@ type Technology = { name: string; icon: string; color: string };
 type OrbitalSceneProps = { technologies: Technology[]; portrait: string };
 
 type OrbitConfig = {
-  a: number; b: number; tilt: number; node: number; phase: number;
+  a: number; b: number; tilt: number; node: number; phase: number; layer: number;
   speed: number; depth: number; direction: number; size: number;
   spin: number; seed: number;
 };
@@ -25,14 +25,16 @@ const toRadians = (degrees: number) => degrees * Math.PI / 180;
 
 function orbitConfig(index: number): OrbitConfig {
   const n = index + 1;
+  const layer = index % 5;
   return {
-    a: 3.85 + ((n * 17) % 9) / 10,
-    b: 4.05 + ((n * 13) % 7) / 10,
-    tilt: 0,
+    a: 3.35 + layer * 0.22 + ((n * 17) % 4) / 20,
+    b: 4.15 + layer * 0.24 + ((n * 13) % 4) / 20,
+    tilt: 0.035,
     node: 0,
+    layer,
     phase: toRadians((n * 137.507764) % 360),
     speed: 0.24 + ((n * 11) % 25) / 100,
-    depth: -5.8 - ((n * 23) % 14) / 10,
+    depth: 2.15 + layer * 0.12,
     direction: n % 3 === 0 ? -1 : 1,
     size: 0.38 + (n % 3) * 0.045,
     spin: ((n * 7) % 15 - 7) / 100,
@@ -159,7 +161,7 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
       <div className="fallback-orbit fallback-orbit-c" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
-        <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-color': '#' + tech.color } as CSSProperties}>
+        <span className="fallback-tech" key={tech.name} style={{ '--fallback-angle': (index * 360 / technologies.length) + 'deg', '--fallback-layer': index % 5, '--fallback-color': '#' + tech.color } as CSSProperties}>
           <img src={'https://cdn.simpleicons.org/' + tech.icon + '/' + tech.color} alt="" loading="lazy" />
         </span>
       ))}
