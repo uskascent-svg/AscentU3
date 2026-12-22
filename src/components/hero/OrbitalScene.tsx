@@ -38,8 +38,15 @@ const BACKGROUND_ORBS = Array.from({ length: 18 }, (_, index) => ({
   left: 6 + ((index * 37) % 88),
   top: 6 + ((index * 53) % 86),
   size: 18 + ((index * 29) % 54),
-  dx: ((index * 17) % 84) - 42,
-  dy: ((index * 31) % 70) - 35,
+  orbit: (() => {
+    const phase = index * 2.399963229728653;
+    const radiusX = 22 + ((index * 19) % 34);
+    const radiusY = 14 + ((index * 23) % 28);
+    return Array.from({ length: 4 }, (_, point) => {
+      const angle = phase + point * (TAU / 4);
+      return { x: `${(radiusX * Math.cos(angle)).toFixed(1)}px`, y: `${(radiusY * Math.sin(angle)).toFixed(1)}px` };
+    });
+  })(),
   delay: -((index * 1.7) % 14),
   duration: 12 + ((index * 7) % 13),
   color: index % 3 === 0 ? '#a5ff00' : '#00bfff',
@@ -279,7 +286,11 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
           aria-hidden="true"
           style={{
             '--orb-left': `${orb.left}%`, '--orb-top': `${orb.top}%`, '--orb-size': `${orb.size}px`,
-            '--orb-dx': `${orb.dx}px`, '--orb-dy': `${orb.dy}px`, '--orb-delay': `${orb.delay}s`,
+            '--orb-x0': orb.orbit[0].x, '--orb-y0': orb.orbit[0].y,
+            '--orb-x1': orb.orbit[1].x, '--orb-y1': orb.orbit[1].y,
+            '--orb-x2': orb.orbit[2].x, '--orb-y2': orb.orbit[2].y,
+            '--orb-x3': orb.orbit[3].x, '--orb-y3': orb.orbit[3].y,
+            '--orb-delay': `${orb.delay}s`,
             '--orb-duration': `${orb.duration}s`, '--orb-color': orb.color,
           } as CSSProperties}
         />

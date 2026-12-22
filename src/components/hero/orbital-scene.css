@@ -101,13 +101,14 @@
   opacity:.28;
   pointer-events:none;
   will-change:transform,opacity;
-  animation:background-orb-drift var(--orb-duration) ease-in-out infinite alternate;
+  animation:background-orb-orbit var(--orb-duration) cubic-bezier(.45,0,.55,1) infinite;
   animation-delay:var(--orb-delay);
 }
-@keyframes background-orb-drift {
-  0% { transform:translate3d(0,0,0) scale(.72); opacity:.12; }
-  48% { transform:translate3d(var(--orb-dx),var(--orb-dy),0) scale(1.1); opacity:.48; }
-  100% { transform:translate3d(calc(var(--orb-dx) * -0.65),calc(var(--orb-dy) * -0.65),0) scale(.84); opacity:.18; }
+@keyframes background-orb-orbit {
+  0%,100% { transform:translate3d(var(--orb-x0),var(--orb-y0),0) scale(.78); opacity:.14; }
+  25% { transform:translate3d(var(--orb-x1),var(--orb-y1),0) scale(1.08); opacity:.48; }
+  50% { transform:translate3d(var(--orb-x2),var(--orb-y2),0) scale(.86); opacity:.22; }
+  75% { transform:translate3d(var(--orb-x3),var(--orb-y3),0) scale(1.02); opacity:.42; }
 }
 @media(prefers-reduced-motion:reduce) { .background-glow-circle { animation:none; opacity:.24; } }
 .vortex-ring {
