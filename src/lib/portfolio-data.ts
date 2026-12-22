@@ -8,247 +8,109 @@ export type PortfolioProject = {
 };
 export const projects: PortfolioProject[] = [
   {
-    "id": "ecycle",
-    "name": "E-Cycle",
-    "domain": "Circular economy / full-stack",
-    "description": "E-Waste Collection & Circular Economy Platform",
-    "status": "Runnable educational project",
-    "problem": "E-waste collection needs traceable submissions, coordinated pickups and accountable processing.",
-    "approach": "A Flask-backed platform connects device submissions, recommendations, tracking, community drives and admin operations.",
-    "overview": "A runnable educational e-waste collection platform, not a fully audited production service. The repository documents accounts, recommendations, community drives, impact statistics and operational workflows.",
-    "architecture": "HTML / CSS / JavaScript frontend \u2192 Python / Flask JSON API \u2192 SQLite. Gemini assistant calls run server-side when configured. Render deployment is documented; durable production storage remains outstanding.",
-    "implemented": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Python",
-      "Flask",
-      "SQLite"
+    id: 'ascent-safety',
+    name: 'ASCENT SAFETY',
+    domain: 'Cybersecurity / Security analytics',
+    description: 'Cybersecurity monitoring and threat analysis platform',
+    status: 'Active development',
+    problem: 'Security signals are fragmented across endpoints, networks, and user-facing attack surfaces, making investigation and prioritisation harder.',
+    approach: 'A modular security platform brings threat analysis, phishing review, endpoint and network visibility, and security reporting into one operator-focused interface.',
+    overview: 'ASCENT SAFETY is the flagship cybersecurity platform in the ASCENT U3 portfolio. It is being developed as a practical security lab and monitoring workspace, with an emphasis on explainable analysis and operational visibility. Development status is shown honestly; this is not presented as a fully production-hardened SOC.',
+    architecture: 'Next.js / React / TypeScript frontend → Python FastAPI services → PostgreSQL with SQLAlchemy and Alembic. The repository also contains security-analysis routes and dashboard interfaces. Deployment and service health require ongoing validation.',
+    implemented: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React', 'Next.js', 'TypeScript'],
+    planned: ['Validated event ingestion', 'CloudTrail / GuardDuty integration', 'IAM posture monitoring', 'Production alert correlation', 'Verified deployment health'],
+    progress: [
+      'Project includes overview, reports, threat analysis, network, endpoint, sensor, phishing and legal-facing areas.',
+      'Backend API and database foundations are documented in the project architecture.',
+      'Security detection content and integrations are being developed; draft rules are not represented as active detections.',
+      'Cloud security integrations and end-to-end operational validation remain outstanding.'
     ],
-    "planned": [
-      "PostgreSQL/Supabase migration",
-      "Private object storage",
-      "Email verification",
-      "Password recovery",
-      "Distributed rate limiting"
+    next: [
+      'Complete and test reliable event ingestion and normalisation.',
+      'Integrate AWS CloudTrail, GuardDuty and IAM security signals.',
+      'Validate alert correlation, reporting workflows and deployment health before claiming production readiness.'
     ],
-    "progress": [
-      "Documented: device submissions, recommendations, tracking, user accounts, community collection drives and impact statistics.",
-      "Documented: pickup-slot capacity and ownership checks, audit records, server-issued processing certificates and public token verification. Certificates are platform records, not statutory certifications.",
-      "Documented: server-side Gemini assistant, admin workflows/operations, API health checks and security headers.",
-      "README reports 42 backend regression tests passing; this portfolio has not independently run that repository suite.",
-      "Educational project, not a fully audited production service. The documented Render demo uses SQLite; ephemeral storage is unsuitable for durable production records."
+    milestones: [
+      { label: 'Core application and dashboard structure', state: 'Implemented', detail: 'Frontend areas and FastAPI service foundations are present in the project.' },
+      { label: 'Threat and security analysis workflows', state: 'In progress', detail: 'Analysis areas exist; detection coverage and operational behaviour need continued verification.' },
+      { label: 'Cloud security integrations', state: 'Planned', detail: 'CloudTrail, GuardDuty, IAM monitoring and cloud posture checks are not yet claimed as complete.' },
+      { label: 'Production validation', state: 'Planned', detail: 'End-to-end ingestion, alerting, service health and deployment need verification.' }
     ],
-    "next": [
-      "Migrate to managed PostgreSQL/Supabase with backup and deployment validation.",
-      "Add private object storage, email verification and password recovery.",
-      "Address production-grade distributed rate limiting and durable storage."
-    ],
-    "milestones": [
-      {
-        "label": "Collection & operational workflows",
-        "state": "Implemented",
-        "detail": "README documents submissions, recommendations, tracking, drives, pickups and admin workflows."
-      },
-      {
-        "label": "Ownership, audit & certificate checks",
-        "state": "Implemented",
-        "detail": "Documented capacity/ownership checks, audit records and public certificate token verification."
-      },
-      {
-        "label": "Backend regression suite",
-        "state": "Implemented",
-        "detail": "README-reported 42 passing tests, not independently rerun for this portfolio."
-      },
-      {
-        "label": "Production storage & account recovery",
-        "state": "Planned",
-        "detail": "PostgreSQL/Supabase migration, private storage, verification, recovery and distributed rate limiting remain outstanding."
-      }
-    ],
-    "links": [
-      {
-        "label": "GitHub repository",
-        "href": "https://github.com/uskascent-svg/E-cycle"
-      },
-      {
-        "label": "Documented demo",
-        "href": "https://e-cycle-xyv5.onrender.com"
-      }
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/Ascent-Safety-' },
+      { label: 'Project deployment', href: 'https://ascent-safety-web.onrender.com' }
     ]
   },
   {
-    "id": "raju",
-    "name": "Raju's Royal Artifacts",
-    "domain": "Agentic AI / conversational shop",
-    "description": "AI-Powered Bargaining Shopkeeper Agent with Gemini & ADK",
-    "status": "Completed runnable project \u00b7 local demo",
-    "problem": "A conversational shopkeeper must bargain while respecting actual inventory and out-of-stock items.",
-    "approach": "A Gemini-powered ADK agent uses inventory function calling and a bargaining persona in a stateful FastAPI runtime.",
-    "overview": "A completed runnable bargaining-shopkeeper project implementing the official Google codelab. The demo is a local quick start at http://localhost:8000, not a public deployment.",
-    "architecture": "HTML5 / CSS / JavaScript responsive glassmorphism UI \u2192 FastAPI 0.141 \u2192 Google ADK 2.6.2 InMemoryRunner with stateful sessions \u2192 Google Gemini 3 and a Python inventory function. Requires Python 3.10+ and a configured Gemini API key.",
-    "implemented": [
-      "Python 3.10+",
-      "Google Gemini 3",
-      "Google ADK 2.6.2",
-      "FastAPI 0.141",
-      "HTML5",
-      "CSS",
-      "JavaScript"
+    id: 'soc-io',
+    name: 'SOC-IO',
+    domain: 'Security operations / Event analysis',
+    description: 'Security event analysis and investigation toolkit',
+    status: 'Experimental toolkit',
+    problem: 'Raw security events are difficult to inspect consistently when formats, fields and context vary between sources.',
+    approach: 'A lightweight Python toolkit processes structured security events with rule-based analysis and a local SQLite-backed workflow.',
+    overview: 'SOC-IO is an experimental security event analysis toolkit focused on structured event processing. It is a portfolio lab for exploring normalisation, rule-driven analysis and investigation workflows rather than a claim of a complete enterprise SIEM.',
+    architecture: 'Python event-processing modules → structured JSON / JSONL inputs → rule-based analysis → SQLite persistence for local investigation and review.',
+    implemented: ['Python', 'SQLite', 'JSON', 'JSONL'],
+    planned: ['Broader event schemas', 'Detection rule validation', 'Alert correlation', 'SIEM data-source connectors'],
+    progress: [
+      'Repository foundation focuses on structured security-event processing.',
+      'JSON and JSONL are used for event data representation.',
+      'Rule-based processing and SQLite provide the initial local analysis workflow.',
+      'Broader integrations and production-scale correlation are not claimed as complete.'
     ],
-    "planned": [],
-    "progress": [
-      "Documented real-time inventory function calling, bargaining persona and out-of-stock handling.",
-      "FastAPI ADK runtime uses stateful sessions and in-memory inventory.",
-      "Responsive glassmorphism UI and cross-platform setup scripts are documented for Windows, Linux and macOS.",
-      "README provides pytest instructions for agent/tool tests; it does not supply a passing test count.",
-      "Runnable locally at http://localhost:8000; no public live deployment is claimed."
+    next: [
+      'Expand and validate event normalisation across representative sources.',
+      'Add repeatable detection tests and transparent rule documentation.',
+      'Explore alert correlation and integrations with external telemetry sources.'
     ],
-    "next": [
-      "Follow the documented local quick start with Python 3.10+ and a private Gemini API key.",
-      "Run the documented pytest agent/tool tests in the configured environment."
+    milestones: [
+      { label: 'Structured event processing foundation', state: 'Implemented', detail: 'Python, JSON / JSONL and SQLite form the documented foundation.' },
+      { label: 'Detection coverage and test validation', state: 'In progress', detail: 'Rule coverage and expected behaviour need ongoing validation.' },
+      { label: 'External SIEM and telemetry integrations', state: 'Planned', detail: 'Connectors and production-scale ingestion are future work.' }
     ],
-    "milestones": [
-      {
-        "label": "Inventory & bargaining agent",
-        "state": "Implemented",
-        "detail": "Gemini/ADK persona, inventory function calling and out-of-stock handling are documented."
-      },
-      {
-        "label": "Stateful runtime & responsive UI",
-        "state": "Implemented",
-        "detail": "FastAPI ADK sessions, glassmorphism UI and cross-platform setup scripts are documented."
-      },
-      {
-        "label": "Local verification instructions",
-        "state": "Implemented",
-        "detail": "README includes local quick start and pytest instructions. No public deployment or passing test count is asserted."
-      }
+    links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/soc-io' }]
+  },
+  {
+    id: 'stegosafety',
+    name: 'ASCENT STEGOSAFETY',
+    domain: 'Applied cryptography / Information security',
+    description: 'Secure image-based message protection — research and development',
+    status: 'Research & development',
+    problem: 'Sensitive information shared through ordinary files can expose its presence as well as its contents.',
+    approach: 'The concept combines image steganography with authenticated encryption and password-based key derivation to protect message confidentiality and integrity.',
+    overview: 'ASCENT STEGOSAFETY is an R&D concept exploring secure information embedding in images. It is included as a research direction, not a finished or independently security-audited application.',
+    architecture: 'Proposed pipeline: image input → authenticated encryption → steganographic embedding → extraction → authenticated decryption. Candidate technologies include PNG least-significant-bit encoding, XChaCha20-Poly1305, Argon2id, X25519 and Ed25519; implementation and security review are still required.',
+    implemented: [],
+    planned: ['PNG LSB embedding and extraction', 'XChaCha20-Poly1305', 'Argon2id key derivation', 'X25519 key exchange', 'Ed25519 signatures', 'Security and robustness testing'],
+    progress: [
+      'Concept and security-oriented technology direction have been outlined.',
+      'No completed implementation or verified cryptographic workflow is claimed.',
+      'A safe design must authenticate encrypted payloads and validate image capacity and corruption handling.'
     ],
-    "links": [
-      {
-        "label": "GitHub repository",
-        "href": "https://github.com/uskascent-svg/Utkarsh-Raju-shop-agent"
-      },
-      {
-        "label": "Google codelab",
-        "href": "https://codelabs.developers.google.com/agentic-app-gemini-3-adk"
-      }
-    ]
+    next: [
+      'Define a threat model and file-format constraints.',
+      'Build a minimal encrypted PNG embedding and extraction prototype.',
+      'Test tamper detection, payload limits, metadata leakage and image transformations.'
+    ],
+    milestones: [
+      { label: 'Concept and architecture direction', state: 'In progress', detail: 'The intended secure image-message workflow and candidate primitives have been identified.' },
+      { label: 'Working prototype', state: 'Planned', detail: 'Embedding, extraction and authenticated decryption still need implementation.' },
+      { label: 'Security and robustness testing', state: 'Planned', detail: 'Cryptographic handling, image transformations and failure cases need testing and review.' }
+    ],
+    links: []
   }
 ];
 
 export const stackGroups = [
-  {
-    "name": "CYBERSECURITY/",
-    "skills": [
-      "Wazuh",
-      "SOC-operations",
-      "threat-detection",
-      "vulnerability-assessment"
-    ]
-  },
-  {
-    "name": "NETWORKING/",
-    "skills": [
-      "network-security",
-      "DNS",
-      "TCP/IP",
-      "OSI",
-      "TLS-HTTPS",
-      "VPNs"
-    ]
-  },
-  {
-    "name": "DEVELOPMENT/",
-    "skills": [
-      "Python",
-      "C++",
-      "Java",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Node.js",
-      "FastAPI",
-      "Flask"
-    ]
-  },
-  {
-    "name": "BACKEND/",
-    "skills": [
-      "SQLAlchemy",
-      "REST-APIs (learning)",
-      "Postman (learning)"
-    ]
-  },
-  {
-    "name": "DATABASES/",
-    "skills": [
-      "MySQL",
-      "PostgreSQL",
-      "MongoDB",
-      "Redis (learning)"
-    ]
-  },
-  {
-    "name": "CLOUD/",
-    "skills": [
-      "AWS",
-      "Azure",
-      "Google-Cloud",
-      "cloud-CLI-tools"
-    ]
-  },
-  {
-    "name": "INFRASTRUCTURE/",
-    "skills": [
-      "Docker",
-      "Kubernetes",
-      "Terraform",
-      "Ansible",
-      "Linux",
-      "Bash"
-    ]
-  },
-  {
-    "name": "DEVOPS/",
-    "skills": [
-      "CI-CD",
-      "GitHub-Actions",
-      "Git",
-      "GitHub",
-      "pytest"
-    ]
-  },
-  {
-    "name": "AI-VISION/",
-    "skills": [
-      "YOLO",
-      "PyTorch",
-      "Google-ADK",
-      "Antigravity"
-    ]
-  },
-  {
-    "name": "DEVELOPER-TOOLS/",
-    "skills": [
-      "VS-Code",
-      "Visual-Studio"
-    ]
-  },
-  {
-    "name": "PAYMENTS/",
-    "skills": [
-      "Razorpay",
-      "Stripe"
-    ]
-  },
-  {
-    "name": "SECURITY-LABS/",
-    "skills": [
-      "Kali-Linux"
-    ]
-  }
+  { name: 'CYBERSECURITY/', skills: ['Wazuh', 'SOC operations', 'Threat detection', 'Vulnerability assessment', 'Security analytics'] },
+  { name: 'NETWORKING/', skills: ['Network security', 'DNS', 'TCP/IP', 'OSI model', 'TLS / HTTPS', 'VPN'] },
+  { name: 'DEVELOPMENT/', skills: ['Python', 'C++', 'Java', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'FastAPI', 'Flask'] },
+  { name: 'BACKEND & DATA/', skills: ['SQLAlchemy', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'Redis'] },
+  { name: 'CLOUD & INFRA/', skills: ['AWS', 'Azure', 'Google Cloud', 'Docker', 'Linux', 'Bash', 'Terraform'] },
+  { name: 'DEVOPS & TOOLS/', skills: ['Git', 'GitHub', 'GitHub Actions', 'CI / CD', 'pytest', 'VS Code'] },
+  { name: 'AI & VISION/', skills: ['YOLO', 'PyTorch', 'Google ADK'] },
+  { name: 'SECURITY LABS/', skills: ['Kali Linux', 'Wazuh', 'SOC workflows'] }
 ];
 
 export const terminalCommands = ['help', 'whoami', 'status', 'projects', 'skills', 'career', 'contact', 'clear', 'reset'] as const;
@@ -260,7 +122,7 @@ export function runTerminalCommand(input: string): TerminalResult {
   const outputs: Record<string, string[]> = {
     help: ['Available commands:', terminalCommands.join(' · ')],
     whoami: ['Utkarsh Khairnar', 'Information Technology Engineering Student | Cybersecurity', 'Nashik, Maharashtra, India', 'Detect. Prevent. Protect.'],
-    status: ['IT Engineering student at MET BKC IOE, Nashik.', 'Seeking cybersecurity internships and project collaborations.', ...projects.map(project => `${project.name}: ${project.status}.`), 'E-Cycle: educational, not fully audited production; production migration and account-recovery work remain outstanding.', "Raju's Royal Artifacts: local quick start only; no public deployment claimed."],
+    status: ['IT Engineering student at MET BKC IOE, Nashik.', 'Focused on cybersecurity, cloud systems and AI-assisted defense.', ...projects.map(project => `${project.name}: ${project.status}.`), 'Project status is described conservatively; planned work is not presented as shipped.'],
     projects: projects.map(project => `${project.name} — ${project.status}`),
     skills: stackGroups.map(group => `${group.name}   ${group.skills.join(', ')}`),
     career: ['Education: IT Engineering at MET BKC IOE, Nashik.', 'Direction: cybersecurity, cloud systems, and AI-assisted defense.', 'Open to internships and collaborations; no employment history listed.'],
@@ -272,10 +134,10 @@ export function runTerminalCommand(input: string): TerminalResult {
 export function validateContact(name: string, sender: string, message: string) {
   return {
     name: name.trim() ? '' : 'Please enter your name.',
-    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender.trim()) ? '' : 'Please enter a valid email address.',
+    email: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(sender.trim()) ? '' : 'Please enter a valid email address.',
     message: message.trim() ? '' : 'Please enter a message.',
   };
 }
 export function contactDraft(name: string, sender: string, message: string) {
-  return `mailto:${email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name.trim()}`)}&body=${encodeURIComponent(`Hi Utkarsh,\n\n${message.trim()}\n\n${name.trim()}\n${sender.trim()}`)}`;
+  return `mailto:${email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name.trim()}`)}&body=${encodeURIComponent(`Hi Utkarsh,\\n\\n${message.trim()}\\n\\n${name.trim()}\\n${sender.trim()}`)}`;
 }
