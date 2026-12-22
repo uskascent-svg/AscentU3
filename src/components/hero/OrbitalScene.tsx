@@ -32,7 +32,7 @@ function orbitConfig(index: number): OrbitConfig {
     node: toRadians((n * 47) % 180),
     phase: toRadians((n * 137.507764) % 360),
     speed: 0.24 + ((n * 11) % 25) / 100,
-    depth: -2.35 - ((n * 23) % 14) / 10,
+    depth: -5.8 - ((n * 23) % 14) / 10,
     direction: n % 3 === 0 ? -1 : 1,
     size: 0.38 + (n % 3) * 0.045,
     spin: ((n * 7) % 15 - 7) / 100,
