@@ -1,5 +1,114 @@
-import {useState} from 'react';
-import {ArrowUpRight,ArrowDownRight,Github,Linkedin,Mail,Menu,X,ArrowRight} from 'lucide-react';
-const projects=[{n:'01',name:'ASCENT SAFETY',type:'CYBERSECURITY PLATFORM',desc:'A security engineering workspace exploring threat intelligence, security analysis, monitoring workflows and actionable reporting.',stack:'Python · FastAPI · PostgreSQL · React · Next.js',status:'ACTIVE DEVELOPMENT',url:'https://github.com/uskascent-svg/Ascent-Safety-'},{n:'02',name:'SOC-IO',type:'SECURITY EVENT TOOLKIT',desc:'A structured security-event analysis toolkit focused on normalizing and inspecting event data for practical triage workflows.',stack:'Python · SQLite · JSON · JSONL',status:'EXPERIMENTAL TOOLKIT',url:'https://github.com/uskascent-svg/soc-io'},{n:'03',name:'ASCENT STEGOSAFETY',type:'RESEARCH & DEVELOPMENT',desc:'An evolving concept exploring secure information hiding and protected communication through image-based steganography.',stack:'Python · Cryptography · Steganography',status:'R&D CONCEPT',url:'https://github.com/uskascent-svg'}];
-const groups=[['SECURITY ENGINEERING','Threat detection','Security monitoring','SIEM concepts','Network security','Vulnerability analysis','Security automation'],['DEVELOPMENT','Python','C++','Java','JavaScript','TypeScript','React · Next.js'],['BACKEND & DATA','FastAPI · Flask','Node.js · Express','PostgreSQL · MySQL','MongoDB · SQLite','REST APIs'],['PLATFORM & TOOLS','Linux','Docker','Git · GitHub','Cloud fundamentals','Pandas · NumPy']];
-export default function App(){const [menu,M]=useState(false),[cmd,C]=useState('help'),[out,O]=useState('Welcome to ASCENT U3. Type help to explore.');function run(){const c=cmd.trim().toLowerCase();O(({help:'Available commands: about · skills · projects · contact · clear',about:'Utkarsh Khairnar — IT Engineering student focused on cybersecurity, cloud security and software engineering.',skills:'Python / C++ / Java / TypeScript / React / FastAPI / PostgreSQL / Linux / Docker',projects:'ASCENT SAFETY · SOC-IO · ASCENT STEGOSAFETY (R&D)',contact:'Email: uskascent@gmail.com',clear:''} as Record<string,string>)[c]??'Command not found. Type help.')}return <><header><a className="brand" href="#home"><b>A<span>3</span></b><span>ASCENT U3<small>DETECT. PREVENT. PROTECT.</small></span></a><button className="mobile" onClick={()=>M(!menu)}>{menu?<X/>:<Menu/>}</button><nav className={menu?'open':''}>{['About','Expertise','Projects','Contact'].map(x=><a href={'#'+x.toLowerCase()} onClick={()=>M(false)} key={x}>{x}</a>)}<a className="nav-cta" href="https://github.com/uskascent-svg" target="_blank">GITHUB ↗</a></nav></header><main id="home"><section className="hero"><div className="eyebrow"><i/> AVAILABLE FOR LEARNING · BUILDING · COLLABORATION</div><p className="kicker">INFORMATION TECHNOLOGY / SECURITY ENGINEERING</p><h1>Build. Secure.<br/><em>Ascend.</em></h1><p className="intro">I'm <strong>Utkarsh Khairnar</strong> — an engineering student building at the intersection of <span>cybersecurity</span>, cloud and software engineering.</p><div className="actions"><a className="primary" href="#projects">EXPLORE MY WORK ↗</a><a className="secondary" href="https://github.com/uskascent-svg"><Github size={16}/> GITHUB PROFILE</a></div><div className="hero-orbit"><div className="orb">A<span>3</span></div><label>THREAT / 001</label><small>DEFENSE / ACTIVE</small></div><div className="hero-foot">01 / 05 — INTRODUCTION <span>SCROLL TO EXPLORE ↓</span> INDIA · IST</div></section><section id="about" className="section"><div className="section-tag">01 — PROFILE</div><div><h2>Curiosity into<br/><em>capability.</em></h2><div className="copy"><p className="lead">I learn by building, investigate how systems fail, and turn technical curiosity into practical projects.</p><p>My focus is developing a strong foundation in security engineering — from understanding systems and networks to building tools that make security signals easier to inspect and act on. I care about clear engineering, honest documentation and continuous improvement.</p></div></div></section><section id="expertise" className="section"><div className="section-tag">02 — CAPABILITIES</div><div><h2>Tools of the<br/><em>trade.</em></h2><p className="muted">Technologies and domains I work with, explore and continue to strengthen. No inflated proficiency scores — just a commitment to getting better.</p><div className="skills">{groups.map((g,i)=><article key={g[0]}><small>0{i+1}</small><h3>{g[0]}</h3>{g.slice(1).map(x=><span key={x}>{x}</span>)}</article>)}</div></div></section><section id="projects" className="section"><div className="section-tag">03 — SELECTED WORK</div><div><h2>Built with<br/><em>intent.</em></h2><p className="muted">Three directions in my security engineering journey. Project status is stated transparently — research is not presented as production software.</p><div className="projects">{projects.map(p=><article key={p.n}><small>{p.n} / PROJECT</small><div><label>{p.type}</label><h3>{p.name}</h3><p>{p.desc}</p><div className="chips">{p.stack}</div></div><aside><span>● {p.status}</span><a href={p.url} target="_blank">VIEW REPOSITORY ↗</a></aside></article>)}</div></div></section><section className="section terminal-section"><div className="section-tag">04 — INTERACTIVE ACCESS</div><div className="terminal"><div className="term-head">● ASCENT U3 / SYSTEM TERMINAL <span>SESSION: GUEST</span></div><div className="term-body"><pre>╔═ ASCENT U3 ═╗<br/>DETECT · PREVENT · PROTECT</pre><p>{out}</p><form onSubmit={e=>{e.preventDefault();run()}}><b>visitor@ascent:~$</b><input value={cmd} onChange={e=>C(e.target.value)}/><button><ArrowRight size={16}/></button></form></div></div></section><section id="contact" className="section contact"><div className="section-tag">05 — CONNECT</div><div><p className="kicker">HAVE A GOOD CHALLENGE?</p><h2>Let's make<br/><em>progress.</em></h2><p className="muted">Open to meaningful conversations, learning opportunities and collaborations in cybersecurity and software engineering.</p><a className="email" href="mailto:uskascent@gmail.com">uskascent@gmail.com ↗</a><div className="socials"><a href="https://github.com/uskascent-svg"><Github/> GitHub ↗</a><a href="https://www.linkedin.com/in/utkarsh-khairnar-7a467237b/"><Linkedin/> LinkedIn ↗</a><a href="mailto:uskascent@gmail.com"><Mail/> Email ↗</a></div></div></section></main><footer><a className="brand" href="#home"><b>A<span>3</span></b><span>ASCENT U3<small>DETECT. PREVENT. PROTECT.</small></span></a><span>© {new Date().getFullYear()} UTKARSH KHAIRNAR</span><a href="#home">BACK TO TOP ↑</a></footer></>}
+import { useEffect, useState, type FormEvent } from 'react';
+import { ArrowUpRight, ArrowDown, ArrowUp, Github, Linkedin, Mail, Code2, Copy, Check, Menu, X, Shield, Terminal, Cloud, MapPin, GraduationCap, ChevronRight, Send } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ProfileTerminal } from '@/components/profile-terminal';
+import { useGlitchEffects } from '@/hooks/use-glitch-effects';
+import { ProjectShowcase } from '@/components/project-showcase';
+import { email, validateContact, contactDraft, stackGroups } from '@/lib/portfolio-data';
+
+const profiles = [
+  { name: 'GitHub', href: 'https://github.com/uskascent-svg', Icon: Github },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/utkarsh-khairnar-7a467237b/', Icon: Linkedin },
+  { name: 'LeetCode', href: 'https://leetcode.com/u/AscentU3/', Icon: Code2 },
+  { name: 'Email', href: `mailto:${email}`, Icon: Mail },
+];
+const sections = ['About', 'Projects', 'Stack', 'Journey', 'Education', 'Contact'];
+const learning = [
+  { name: 'Cloud & infrastructure', description: 'AWS and Azure fundamentals, IAM, cloud security, and infrastructure-as-code with Terraform.' },
+  { name: 'Linux & networking', description: 'Strengthening system fundamentals through Linux, Bash, networking, and hands-on labs.' },
+  { name: 'Security analysis & detection', description: 'Exploring SOC workflows, SIEM, threat modelling, and practical detection engineering.' },
+  { name: 'Shipping better systems', description: 'Learning CI/CD, Docker, and repeatable workflows to build, test, and document projects.' },
+];
+
+function SocialLinks() {
+  return <div className="social-links">{profiles.map(({ name, href, Icon }, i) => <div className="flex items-center" key={name}>{i === 3 && <span className="social-divider" />}<Button variant="iconLink" size="icon" asChild><a href={href} target={name === 'Email' ? undefined : '_blank'} rel={name === 'Email' ? undefined : 'noopener noreferrer'} aria-label={name} title={name}><Icon size={17} /></a></Button></div>)}</div>;
+}
+function Kicker({ number, children }: { number: string; children: string }) {
+  return <div className="section-kicker mono-label"><span className="index">{number} /</span> {children}</div>;
+}
+function Portfolio() {
+  const glitchRootRef = useGlitchEffects();
+  const [errors, setErrors] = useState({ name: '', email: '', message: '' });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const [copyState, setCopyState] = useState('');
+  const [mailOpened, setMailOpened] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: '-15% 0px -60% 0px', threshold: 0 });
+    sections.forEach(name => { const element = document.getElementById(name.toLowerCase()); if (element) observer.observe(element); });
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => { if (!copyState) return; const timer = window.setTimeout(() => setCopyState(''), 3500); return () => window.clearTimeout(timer); }, [copyState]);
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText(email); setCopyState('Email copied to clipboard.'); }
+    catch { setCopyState('Copy unavailable. Please select the email address.'); }
+  }
+  function submitContact(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name') ?? '').trim();
+    const sender = String(data.get('email') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    const nextErrors = validateContact(name, sender, message);
+    setErrors(nextErrors); setMailOpened(false);
+    if (Object.values(nextErrors).some(Boolean)) return;
+    window.location.href = contactDraft(name, sender, message);
+    setMailOpened(true);
+  }
+  return (
+    <div className="portfolio" id="top" ref={glitchRootRef}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-primary-foreground focus:p-3">Skip to content</a>
+      <header className="site-header">
+        <div className="shell header-inner">
+          <nav aria-label="Main navigation" className="desktop-nav">{sections.map(name => <a key={name} className={`nav-link ${active === name.toLowerCase() ? 'active' : ''}`} href={`#${name.toLowerCase()}`} aria-current={active === name.toLowerCase() ? 'location' : undefined}>{name}</a>)}</nav>
+          <div className="status mono-label header-status"><span className="status-dot" /> OPEN TO OPPORTUNITIES</div>
+          <Button variant="iconLink" size="icon" className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
+        </div>
+        {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav">{sections.map(name => <a key={name} className={`nav-link ${active === name.toLowerCase() ? 'active' : ''}`} href={`#${name.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{name}</a>)}</nav>}
+      </header>
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
+          <div className="hero-art" aria-hidden="true"><div className="hero-art-core"><span>U3</span></div></div>
+          <div className="shell hero-content">
+            <div className="hero-eyebrow mono-label">CYBERSECURITY / SYSTEMS / AI</div>
+            <h1 id="hero-title"><span >UTKARSH</span><span className="surname">KHAIRNAR</span></h1>
+            <p className="hero-role">Information Technology Engineering Student <span className="text-primary">| Cybersecurity</span></p><p className="brand-tagline">Detect. Prevent. Protect. <span className="cursor" aria-hidden="true" /></p>
+            <p className="hero-copy">I build practical security-focused tools and learn by shipping, testing, and documenting.</p>
+            <div className="hero-actions"><Button variant="cyber" asChild><a href="#projects">Explore projects <ArrowUpRight /></a></Button><Button variant="cyberOutline" asChild><a href="#contact">Connect with me <ArrowUpRight /></a></Button></div>
+            <SocialLinks />
+            <span className="hero-coordinate mono-label">ASCENT U3</span>
+            <div className="hero-bottom mono-label"><span className="flex items-center gap-2"><MapPin size={12} /> NASHIK, MAHARASHTRA, INDIA</span><a href="#about" className="flex items-center gap-3">SCROLL TO EXPLORE <ArrowDown size={13} /></a><span>BUILD. BREAK. UNDERSTAND.</span></div>
+          </div>
+          <div className="shell terminal-placement"><ProfileTerminal /></div>
+        </section>
+        <section className="section" id="about" aria-labelledby="about-title"><div className="shell about-layout">
+          <div><Kicker number="01">PROFESSIONAL SUMMARY</Kicker><h2 id="about-title">Curiosity is the engine.<br /><em>Security is the direction.</em></h2><div className="about-details"><span><GraduationCap size={15} /> IT Engineering student</span><span><MapPin size={14} /> Nashik, India</span></div></div>
+          <div className="about-copy"><p>I'm Utkarsh, an <strong>IT Engineering student at MET BKC IOE, Nashik</strong>, focused on cybersecurity, cloud computing, and IT infrastructure.</p><p>I'm drawn to understanding how systems work — and where they can fail. My focus is on threat detection, security automation, and AI-assisted defense — turning what I learn into practical tools.</p><div className="inline-availability"><span className="status-dot" /> Seeking cybersecurity internships & collaborations</div></div>
+        </div></section>
+        <section className="section" id="projects" aria-labelledby="projects-title"><div className="shell">
+          <div className="section-heading"><div><Kicker number="02">SELECTED WORK</Kicker><h2 id="projects-title">Ideas, put into <em>practice.</em></h2></div><a className="text-link" href="https://github.com/uskascent-svg?tab=repositories" target="_blank" rel="noopener noreferrer">ALL REPOSITORIES <ArrowUpRight size={15} /></a></div>
+          <ProjectShowcase />
+        </div></section>
+        <section className="section" id="stack" aria-labelledby="stack-title"><div className="shell">
+          <div className="section-heading"><div><Kicker number="03">MY TOOLKIT</Kicker><h2 id="stack-title">The stack behind <em>the work.</em></h2></div><span className="mono-label text-muted-foreground hidden sm:block">GITHUB PROFILE STACK / NOT PROFICIENCY RATINGS</span></div>
+          <div className="stack-grid">{stackGroups.map(group => <div className="stack-group" key={group.name}><div className="stack-group-head"><Terminal /><h3>{group.name}</h3></div><div className="skills">{group.skills.map(skill => <span className="skill" key={skill}>{skill}</span>)}</div></div>)}</div>
+        </div></section>
+        <section className="section" id="journey" aria-labelledby="journey-title"><div className="shell journey-layout">
+          <div><Kicker number="04">CURRENTLY IN PROGRESS</Kicker><h2 id="journey-title">No finish line.<br /><em>Just the next layer.</em></h2><p className="journey-intro">Building a stronger foundation, one lab and one project at a time. Here's where my curiosity is taking me next.</p><a href="#terminal-title" className="text-link mt-5"><Terminal size={15} /> OPEN PROFILE TERMINAL <ArrowUpRight size={14} /></a></div>
+          <ol className="learning-list">{learning.map((item, i) => <li key={item.name}><span className="learning-number">0{i + 1}</span><div><h3>{item.name}</h3><p>{item.description}</p></div><ChevronRight /></li>)}</ol>
+        </div></section>
+        <section className="section" id="education" aria-labelledby="education-title"><div className="shell about-layout"><div><Kicker number="05">EDUCATION</Kicker><h2 id="education-title">A foundation in <em>engineering.</em></h2></div><div className="education-details"><GraduationCap className="text-primary" /><h3>Information Technology Engineering</h3><p>MET BKC IOE, Nashik</p><span className="mono-label text-primary">CURRENTLY PURSUING</span><p>Developing practical security, systems, and cloud computing skills through projects and hands-on labs.</p></div></div></section>
+         <section className="section contact" id="contact" aria-labelledby="contact-title"><div className="shell contact-layout">
+          <div><Kicker number="06">LET'S CONNECT</Kicker><h2 id="contact-title">Good things start<br />with <em>a conversation.</em></h2><p className="contact-intro">Have an internship, a security project, or an interesting idea? I'd love to hear about it.</p><div className="email-row"><a href={`mailto:${email}`} className="email-address">{email}</a><Button variant="iconLink" size="icon" onClick={copyEmail} aria-label="Copy email address" title={copyState.startsWith('Email copied') ? 'Copied!' : 'Copy email address'}>{copyState.startsWith('Email copied') ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copyState}</p><SocialLinks /></div>
+          <form className="contact-form" onSubmit={submitContact} noValidate onChange={() => setMailOpened(false)}><div className="form-row"><div className="form-field"><label htmlFor="contact-name">YOUR NAME</label><input id="contact-name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} name="name" placeholder="Alex Morgan" autoComplete="name" required maxLength={100} />{errors.name && <span id="name-error" className="field-error" role="alert">{errors.name}</span>}</div><div className="form-field"><label htmlFor="contact-email">YOUR EMAIL</label><input id="contact-email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} name="email" type="email" placeholder="alex@example.com" autoComplete="email" required maxLength={254} />{errors.email && <span id="email-error" className="field-error" role="alert">{errors.email}</span>}</div></div><div className="form-field"><label htmlFor="contact-message">WHAT'S ON YOUR MIND?</label><textarea id="contact-message" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} name="message" placeholder="Let's build something interesting..." required maxLength={5000} />{errors.message && <span id="message-error" className="field-error" role="alert">{errors.message}</span>}</div><div className="form-bottom"><span className="form-note" role="status">{mailOpened ? 'Draft prepared. Nothing has been sent; send it in your email app.' : 'Opens a draft in your email app. No message is sent here.'}</span><Button type="submit" variant="cyber">Prepare email <Send /></Button></div></form>
+        </div></section>
+      </main>
+      <footer className="footer"><div className="shell footer-inner"><a className="footer-brand" href="#top">ASCENT <span>U3</span></a><span className="footer-center">UTKARSH KHAIRNAR / BUILT WITH INTENTION.</span><a href="#top" className="text-link">BACK TO TOP <ArrowUp size={13} /></a></div></footer>
+    </div>
+  );
+}
+
+export default Portfolio;
