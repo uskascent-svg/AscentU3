@@ -14,30 +14,37 @@ const profiles = [
 ];
 const sections = ['About', 'Projects', 'Stack', 'Journey', 'Education', 'Contact'];
 const orbitTech = [
-  { name: 'Python', icon: 'python' }, { name: 'C++', icon: 'cplusplus' },
-  { name: 'Java', icon: 'openjdk' }, { name: 'JavaScript', icon: 'javascript' },
-  { name: 'TypeScript', icon: 'typescript' }, { name: 'React', icon: 'react' },
-  { name: 'Next.js', icon: 'nextdotjs' }, { name: 'Node.js', icon: 'nodedotjs' },
-  { name: 'FastAPI', icon: 'fastapi' }, { name: 'Flask', icon: 'flask' },
-  { name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MySQL', icon: 'mysql' },
-  { name: 'MongoDB', icon: 'mongodb' }, { name: 'Redis', icon: 'redis' },
-  { name: 'AWS', icon: 'amazonaws' }, { name: 'Azure', icon: 'microsoftazure' },
-  { name: 'Docker', icon: 'docker' }, { name: 'Linux', icon: 'linux' },
-  { name: 'Bash', icon: 'gnubash' }, { name: 'Terraform', icon: 'terraform' },
-  { name: 'Git', icon: 'git' }, { name: 'GitHub', icon: 'github' },
-  { name: 'Wazuh', icon: 'wazuh' }, { name: 'PyTorch', icon: 'pytorch' },
-  { name: 'YOLO', icon: 'ultralytics' }, { name: 'Supabase', icon: 'supabase' },
-  { name: 'Vercel', icon: 'vercel' }, { name: 'Google ADK', icon: 'google' },
+  { name: 'Python', icon: 'python', color: 'B7FF00' }, { name: 'C++', icon: 'cplusplus', color: 'B7FF00' },
+  { name: 'Java', icon: 'openjdk', color: 'B7FF00' }, { name: 'JavaScript', icon: 'javascript', color: 'B7FF00' },
+  { name: 'TypeScript', icon: 'typescript', color: 'B7FF00' }, { name: 'React', icon: 'react', color: 'B7FF00' },
+  { name: 'Next.js', icon: 'nextdotjs', color: 'B7FF00' }, { name: 'Node.js', icon: 'nodedotjs', color: 'B7FF00' },
+  { name: 'FastAPI', icon: 'fastapi', color: 'B7FF00' }, { name: 'Flask', icon: 'flask', color: 'B7FF00' },
+  { name: 'PostgreSQL', icon: 'postgresql', color: 'B7FF00' }, { name: 'MySQL', icon: 'mysql', color: 'B7FF00' },
+  { name: 'MongoDB', icon: 'mongodb', color: 'B7FF00' }, { name: 'Redis', icon: 'redis', color: 'B7FF00' },
+  { name: 'AWS', icon: 'amazonaws', color: 'B7FF00' }, { name: 'Azure', icon: 'microsoftazure', color: 'B7FF00' },
+  { name: 'Docker', icon: 'docker', color: 'B7FF00' }, { name: 'Linux', icon: 'linux', color: 'B7FF00' },
+  { name: 'Bash', icon: 'gnubash', color: 'B7FF00' }, { name: 'Terraform', icon: 'terraform', color: 'B7FF00' },
+  { name: 'Git', icon: 'git', color: 'B7FF00' }, { name: 'GitHub', icon: 'github', color: 'B7FF00' },
+  { name: 'Wazuh', icon: 'wazuh', color: 'B7FF00' }, { name: 'PyTorch', icon: 'pytorch', color: 'B7FF00' },
+  { name: 'YOLO', icon: 'ultralytics', color: 'B7FF00' }, { name: 'Supabase', icon: 'supabase', color: 'B7FF00' },
+  { name: 'Vercel', icon: 'vercel', color: 'B7FF00' }, { name: 'Google ADK', icon: 'google', color: 'B7FF00' },
 ];
 
-const orbitStyle = (index: number): CSSProperties => ({
-  '--orbit-x': `${92 + (index * 31) % 108}px`,
-  '--orbit-y': `${76 + (index * 23) % 86}px`,
-  '--orbit-depth': `${72 + (index * 37) % 118}px`,
-  '--orbit-duration': `${13 + (index * 7) % 17}s`,
-  '--orbit-delay': `${-((index * 3.71) % 27)}s`,
-  '--orbit-size': `${32 + (index % 3) * 4}px`,
-} as CSSProperties);
+const orbitStyle = (index: number): CSSProperties => {
+  const radii = [46, 41, 36, 31];
+  const tilts = [64, 58, 69, 61];
+  const durations = [27, 34, 23, 39];
+  const ring = index % 4;
+  const duration = durations[ring] + (index % 5) * 1.7;
+  return {
+    '--orbit-radius': `min(${radii[ring]}vw, ${[310,275,240,205][ring]}px)`,
+    '--orbit-tilt': `${tilts[ring] + (index % 3 - 1) * 3}deg`,
+    '--orbit-depth': `${(index % 5 - 2) * 13}px`,
+    '--orbit-duration': `${duration}s`,
+    '--orbit-delay': `-${(index * 5.37) % duration}s`,
+    '--orbit-size': `${38 + (index % 3) * 5}px`,
+  } as CSSProperties;
+};
 const learning = [
   { name: 'Cloud & infrastructure', description: 'AWS and Azure fundamentals, IAM, cloud security, and infrastructure-as-code with Terraform.' },
   { name: 'Linux & networking', description: 'Strengthening system fundamentals through Linux, Bash, networking, and hands-on labs.' },
@@ -96,22 +103,26 @@ function Portfolio() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
-          <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by the technologies in his toolkit">
+          <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by independent 3D technology orbits">
+            <div className="orbit-rails" aria-hidden="true">
+              <span className="orbit-rail rail-one" /><span className="orbit-rail rail-two" />
+              <span className="orbit-rail rail-three" /><span className="orbit-rail rail-four" />
+            </div>
             <div className="portrait-orbit-layer orbit-back" aria-hidden="true">
               {orbitTech.map((tech, index) => (
                 <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
                   <span className="tech-orbit-chip" title={tech.name}>
-                    <img src={`https://cdn.simpleicons.org/${tech.icon}`} alt="" loading="lazy" decoding="async" />
+                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
                   </span>
                 </span>
               ))}
             </div>
-            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-3" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
+            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-4" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
             <div className="portrait-orbit-layer orbit-front" aria-hidden="true">
               {orbitTech.map((tech, index) => (
                 <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
                   <span className="tech-orbit-chip" title={tech.name}>
-                    <img src={`https://cdn.simpleicons.org/${tech.icon}`} alt="" loading="lazy" decoding="async" />
+                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
                     <span className="tech-orbit-label">{tech.name}</span>
                   </span>
                 </span>
