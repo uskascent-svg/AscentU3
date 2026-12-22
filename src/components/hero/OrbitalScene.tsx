@@ -31,7 +31,7 @@ function orbitConfig(index: number): OrbitConfig {
     tilt: toRadians(22 + ((n * 19) % 58)),
     node: toRadians((n * 47) % 180),
     phase: toRadians((n * 137.507764) % 360),
-    speed: 0.055 + ((n * 11) % 31) / 310,
+    speed: 0.24 + ((n * 11) % 25) / 100,
     depth: -1.2 + ((n * 23) % 25) / 10,
     direction: n % 3 === 0 ? -1 : 1,
     size: 0.38 + (n % 3) * 0.045,
