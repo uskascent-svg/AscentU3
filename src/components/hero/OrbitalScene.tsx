@@ -53,23 +53,20 @@ function orbitConfig(index: number, total: number): OrbitConfig {
 }
 
 function keepBadgeOutsideFace(target: Vector3, angle: number) {
-  // Conservative face exclusion ellipse, including the badge's own half-width.
-  // Keep the whole face clear even when an icon passes on the near side.
-  const faceCenterY = 2.08;
-  const faceRadiusX = 1.92;
-  const faceRadiusY = 1.34;
+  // Keep a generous elliptical corridor clear around the entire face, not just the eyes.
+  const faceCenterY = 2.12;
+  const faceRadiusX = 2.18;
+  const faceRadiusY = 1.62;
   const dx = target.x / faceRadiusX;
   const dy = (target.y - faceCenterY) / faceRadiusY;
   const distance = Math.hypot(dx, dy);
-  const safeDistance = 1.18;
-  if (distance < safeDistance) {
-    const push = safeDistance / Math.max(distance, 0.06);
+  if (distance < 1) {
+    const safeScale = 1.18 / Math.max(distance, 0.08);
     const directionX = Math.sign(target.x || Math.cos(angle) || 1);
-    const nextX = target.x * push;
-    target.x = Math.abs(nextX) < faceRadiusX * 1.04
-      ? directionX * faceRadiusX * 1.04
-      : nextX;
-    target.y = faceCenterY + (target.y - faceCenterY) * push;
+    target.x = Math.abs(target.x * safeScale) < faceRadiusX * 0.92
+      ? directionX * faceRadiusX * 1.08
+      : target.x * safeScale;
+    target.y = faceCenterY + (target.y - faceCenterY) * safeScale;
   }
   return target;
 }
@@ -229,6 +226,10 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
   const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index, technologies.length)), [technologies]);
   return (
     <div className="orbital-fallback-scene" aria-label="Technology orbit illustration">
+      <div className="vortex-ring vortex-ring-one" aria-hidden="true" />
+      <div className="vortex-ring vortex-ring-two" aria-hidden="true" />
+      <div className="vortex-ring vortex-ring-three" aria-hidden="true" />
+      <div className="vortex-ring vortex-ring-four" aria-hidden="true" />
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => <FallbackBadge key={tech.name} tech={tech} config={configs[index]} />)}
     </div>
