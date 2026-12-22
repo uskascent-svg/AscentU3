@@ -1,0 +1,159 @@
+import { Suspense, useMemo, useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Line, RoundedBox, Sparkles, useTexture } from '@react-three/drei';
+import {
+  AdditiveBlending,
+  Color,
+  Euler,
+  SRGBColorSpace,
+  Vector3,
+  type Group,
+  type Texture,
+} from 'three';
+
+type Technology = { name: string; icon: string; color: string };
+type OrbitalSceneProps = { technologies: Technology[]; portrait: string };
+
+type OrbitConfig = {
+  a: number; b: number; tilt: number; node: number; phase: number;
+  speed: number; depth: number; direction: number; size: number;
+  spin: number; seed: number;
+};
+
+const TAU = Math.PI * 2;
+const toRadians = (degrees: number) => degrees * Math.PI / 180;
+
+function orbitConfig(index: number): OrbitConfig {
+  const n = index + 1;
+  return {
+    a: 3.05 + ((n * 17) % 29) / 10,
+    b: 1.18 + ((n * 13) % 30) / 10,
+    tilt: toRadians(22 + ((n * 19) % 58)),
+    node: toRadians((n * 47) % 180),
+    phase: toRadians((n * 137.507764) % 360),
+    speed: 0.055 + ((n * 11) % 31) / 310,
+    depth: -1.2 + ((n * 23) % 25) / 10,
+    direction: n % 3 === 0 ? -1 : 1,
+    size: 0.38 + (n % 3) * 0.045,
+    spin: ((n * 7) % 15 - 7) / 100,
+    seed: n * 1.73,
+  };
+}
+
+function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
+  const x = config.a * Math.cos(angle);
+  const y = config.b * Math.sin(angle);
+  const tiltedY = y * Math.cos(config.tilt);
+  const z = y * Math.sin(config.tilt) + config.depth;
+  const cos = Math.cos(config.node);
+  const sin = Math.sin(config.node);
+  return target.set(x * cos - tiltedY * sin, x * sin + tiltedY * cos + 0.08, z);
+}
+
+function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
+  const points = useMemo(() => {
+    const result: Vector3[] = [];
+    for (let i = 0; i <= 112; i++) result.push(pointOnOrbit(config, (i / 112) * TAU));
+    return result;
+  }, [config]);
+  const tint = index % 2 ? '#a5ff00' : '#00bfff';
+  return (
+    <group>
+      <Line points={points} color={tint} lineWidth={4.2} transparent opacity={0.025} depthWrite={false} blending={AdditiveBlending} />
+      <Line points={points} color={color} lineWidth={1.05} transparent opacity={0.105} depthWrite={false} blending={AdditiveBlending} />
+    </group>
+  );
+}
+
+function BrandBadge({ tech, config, index, elapsed }: {
+  tech: Technology; config: OrbitConfig; index: number; elapsed: number;
+}) {
+  const group = useRef<Group>(null);
+  const texture = useTexture(`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`) as Texture;
+
+  useMemo(() => { texture.colorSpace = SRGBColorSpace; texture.anisotropy = 4; }, [texture]);
+
+  useFrame(() => {
+    if (!group.current) return;
+    const angle = config.phase + elapsed * config.speed * config.direction;
+    const p = pointOnOrbit(config, angle);
+    group.current.position.copy(p);
+    const depthScale = 0.76 + Math.max(0, Math.min(1, (p.z + 3.2) / 6.4)) * 0.34;
+    group.current.scale.setScalar(config.size * depthScale);
+    group.current.rotation.set(
+      Math.sin(elapsed * 0.32 + config.seed) * 0.14,
+      Math.sin(elapsed * 0.24 + config.seed) * 0.22,
+      Math.sin(elapsed * 0.2 + config.seed) * 0.12 + config.spin * elapsed,
+    );
+  });
+
+  const iconTint = new Color('#ffffff');
+  const plateColor = new Color(`#${tech.color}`).multiplyScalar(0.18).getStyle();
+  return (
+    <group ref={group} renderOrder={index + 1}>
+      <RoundedBox args={[1, 1, 0.22]} radius={0.16} smoothness={4} castShadow receiveShadow>
+        <meshPhysicalMaterial color={plateColor} metalness={0.72} roughness={0.24} clearcoat={0.9} clearcoatRoughness={0.16} emissive={`#${tech.color}`} emissiveIntensity={0.12} />
+      </RoundedBox>
+      <mesh position={[0, 0, 0.122]} scale={[0.68, 0.68, 1]}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial map={texture} color={iconTint} transparent alphaTest={0.015} toneMapped={false} />
+      </mesh>
+      <pointLight color={`#${tech.color}`} intensity={0.16} distance={1.5} />
+    </group>
+  );
+}
+
+function Portrait({ src }: { src: string }) {
+  const texture = useTexture(src);
+  useMemo(() => {
+    texture.colorSpace = SRGBColorSpace;
+    texture.anisotropy = 8;
+    texture.needsUpdate = true;
+  }, [texture]);
+  return (
+    <mesh position={[0, -0.12, 0.02]} renderOrder={100}>
+      <planeGeometry args={[4.95, 7.42]} />
+      <meshBasicMaterial map={texture} transparent alphaTest={0.035} depthTest depthWrite toneMapped={false} />
+    </mesh>
+  );
+}
+
+function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
+  const clock = useRef(0);
+  const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index)), [technologies]);
+  useFrame((_, delta) => { clock.current += Math.min(delta, 0.04); });
+  return (
+    <>
+      <ambientLight intensity={0.78} />
+      <directionalLight position={[-4, 5, 8]} intensity={1.6} color="#d8f5ff" />
+      <pointLight position={[0, 2.6, 3.2]} intensity={3.2} color="#a5ff00" distance={9} />
+      <pointLight position={[4, -1.5, 2.5]} intensity={2.2} color="#00bfff" distance={8} />
+      {configs.map((config, index) => (
+        <EnergyOrbit key={technologies[index].name} config={config} color={index % 2 ? '#b3ff39' : '#29caff'} index={index} />
+      ))}
+      {technologies.map((tech, index) => (
+        <BrandBadge key={tech.name} tech={tech} config={configs[index]} index={index} elapsed={clock.current} />
+      ))}
+      <Sparkles count={86} scale={[11.5, 9, 5]} size={1.7} speed={0.16} opacity={0.48} color="#8cff19" />
+      <Portrait src={portrait} />
+    </>
+  );
+}
+
+export function OrbitalScene({ technologies, portrait }: OrbitalSceneProps) {
+  return (
+    <div className="orbital-scene" aria-label="Animated 3D technology ecosystem surrounding Utkarsh's portrait">
+      <Canvas
+        camera={{ position: [0, 0, 15], fov: 36, near: 0.1, far: 50 }}
+        dpr={[1, 1.55]}
+        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance', stencil: false, depth: true }}
+        fallback={<div className="orbital-fallback" aria-hidden="true" />}
+      >
+        <Suspense fallback={null}>
+          <SceneContents technologies={technologies} portrait={portrait} />
+        </Suspense>
+      </Canvas>
+      <span className="orbital-scene-caption" aria-hidden="true">SYSTEMS / SECURITY / AI</span>
+    </div>
+  );
+}
