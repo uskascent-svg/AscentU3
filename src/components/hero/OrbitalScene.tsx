@@ -85,6 +85,30 @@ function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()
   return protectFace ? keepBadgeOutsideFace(target, angle) : target;
 }
 
+function keepFallbackBadgeOutsideFace(position: Vector3, bounds: DOMRect, scale: number) {
+  const centerX = bounds.width * 0.5;
+  const centerY = bounds.height * 0.39;
+  const radiusX = Math.min(bounds.width * 0.2, 148);
+  const radiusY = Math.min(bounds.height * 0.19, 142);
+  let screenX = centerX + position.x * scale;
+  let screenY = bounds.height * 0.5 - position.y * scale;
+  const dx = (screenX - centerX) / radiusX;
+  const dy = (screenY - centerY) / radiusY;
+  const distance = Math.hypot(dx, dy);
+  const safeDistance = 1.22;
+  if (distance < safeDistance) {
+    const push = safeDistance / Math.max(distance, 0.08);
+    const directionX = Math.sign(screenX - centerX || position.x || 1);
+    screenX = Math.abs((screenX - centerX) * push) < radiusX
+      ? centerX + directionX * radiusX
+      : centerX + (screenX - centerX) * push;
+    screenY = centerY + (screenY - centerY) * push;
+    position.x = (screenX - centerX) / scale;
+    position.y = (bounds.height * 0.5 - screenY) / scale;
+  }
+  return position;
+}
+
 function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
   const points = useMemo(() => {
     const result: Vector3[] = [];
@@ -205,6 +229,7 @@ function FallbackBadge({ tech, config }: { tech: Technology; config: OrbitConfig
       const elapsed = (now - started) / 1000;
       const angle = config.phase + elapsed * config.speed * config.direction;
       const position = pointOnOrbit(config, angle, orbitPosition.current, true);
+      keepFallbackBadgeOutsideFace(position, bounds, scale);
       const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
       badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) scale(${depthScale})`;
       badge.style.zIndex = position.z > 0.86 ? '12' : '4';
