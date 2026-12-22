@@ -472,3 +472,18 @@
 @media (prefers-reduced-motion: reduce) {
   .portrait-orbit, .tech-orbit-chip, .portrait-scanline { animation: none !important; }
 }
+
+
+/* Portrait interference is tied to brief hero bursts, never a continuous animation. */
+.hero[data-burst] .hero-portrait {
+  animation: ascent-portrait-flicker 440ms steps(2, end) both;
+}
+@keyframes ascent-portrait-flicker {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 28px color-mix(in oklab,var(--primary) 13%,transparent)); }
+  28% { opacity: .86; filter: drop-shadow(3px 0 22px var(--glitch-red)); }
+  56% { opacity: .96; filter: drop-shadow(-3px 0 24px var(--cyan)); }
+  76% { opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-burst] .hero-portrait { animation: none !important; }
+}

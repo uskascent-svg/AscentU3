@@ -11,7 +11,7 @@ export function useGlitchEffects() {
     const glitchTargets = root.querySelectorAll<HTMLElement>('#hero-title, .section h2, .project h3, .hero-role, .brand-tagline, .footer-brand');
     glitchTargets.forEach(element => {
       element.dataset.glitch = 'true';
-      element.dataset.text = element.textContent?.trim().replace(/\\s+/g, ' ') ?? '';
+      element.dataset.text = element.textContent?.trim().replace(/\s+/g, ' ') ?? '';
     });
     const tagline = root.querySelector<HTMLElement>('[data-tagline]');
     const original = tagline?.textContent ?? '';
