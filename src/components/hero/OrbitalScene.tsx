@@ -34,10 +34,10 @@ const LAYERS = [
   { centerY: -1.1, a: 2.82, b: 0.56, depth: -0.14, depthAmplitude: 0.76, node: 0.16, speed: 0.78, direction: 1, verticalWave: 0.26 },
   { centerY: -2.25, a: 2.40, b: 0.50, depth: -0.28, depthAmplitude: 0.70, node: -0.14, speed: 0.74, direction: 1, verticalWave: 0.30 },
 ] as const;
-const BACKGROUND_ORBS = Array.from({ length: 18 }, (_, index) => ({
+const BACKGROUND_ORBS = Array.from({ length: 10 }, (_, index) => ({
   left: 6 + ((index * 37) % 88),
   top: 6 + ((index * 53) % 86),
-  size: 18 + ((index * 29) % 54),
+  size: 52 + ((index * 31) % 42),
   orbit: (() => {
     const phase = index * 2.399963229728653;
     const radiusX = 22 + ((index * 19) % 34);
