@@ -213,7 +213,7 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
       const scene = sceneRef.current;
       if (!scene) return;
       const bounds = scene.getBoundingClientRect();
-      const scale = Math.min(bounds.width / 11.8, bounds.height / 9.8);
+      const scale = Math.min(bounds.width / 13.2, bounds.height / 11.4);
       const elapsed = (now - started) / 1000;
       configs.forEach((config, index) => {
         const badge = badgeRefs.current[index];
