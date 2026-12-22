@@ -395,3 +395,11 @@
   inset:7px -4px;
   transform:rotateX(64deg) rotateZ(18deg);
 }
+
+
+/* Clean portrait presentation: remove orbital strokes and enlarge the subject slightly. */
+.portrait-energy-rings { display:none !important; }
+.fallback-portrait { height:88%; max-width:80%; bottom:17%; }
+@media(max-width:760px) {
+  .fallback-portrait { height:85%; max-width:82%; bottom:16%; }
+}
