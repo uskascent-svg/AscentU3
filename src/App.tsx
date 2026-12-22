@@ -105,26 +105,20 @@ function Portfolio() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
           <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by independent 3D technology orbits">
-            <div className="portrait-orbit-layer orbit-back" aria-hidden="true">
+            <div className="orbit-planes" aria-hidden="true">
+              <span className="orbit-rail orbit-rail-a" />
+              <span className="orbit-rail orbit-rail-b" />
+              <span className="orbit-rail orbit-rail-c" />
+              <span className="orbit-rail orbit-rail-d" />
               {orbitTech.map((tech, index) => (
-                <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
-                  <span className="tech-orbit-chip" title={tech.name}>
-                    <span className="tech-orbit-icon-3d" style={{ "--icon-color": `#${tech.color}` } as CSSProperties}><img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" /></span>
+                <span className={`tech-float-item tech-float-item-${index % 4}`} key={tech.name} style={orbitStyle(index)}>
+                  <span className="tech-float-logo" title={tech.name}>
+                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
                   </span>
                 </span>
               ))}
             </div>
             <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-5" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
-            <div className="portrait-orbit-layer orbit-front" aria-hidden="true">
-              {orbitTech.map((tech, index) => (
-                <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
-                  <span className="tech-orbit-chip" title={tech.name}>
-                    <span className="tech-orbit-icon-3d" style={{ "--icon-color": `#${tech.color}` } as CSSProperties}><img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" /></span>
-                    <span className="tech-orbit-label">{tech.name}</span>
-                  </span>
-                </span>
-              ))}
-            </div>
             <span className="portrait-scanline" aria-hidden="true" />
           </div>
           <div className="shell hero-content">
