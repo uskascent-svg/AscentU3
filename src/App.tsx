@@ -137,12 +137,12 @@ function Portfolio() {
             <span className="hero-coordinate-tag">ASCENT // 003</span>
             <span className="hero-coordinate-tag hero-coordinate-tag-bottom">SECURITY · SYSTEMS · AI</span>
           </div>
-          <OrbitalScene technologies={orbitTech} portrait="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-4" />
           <div className="shell hero-content">
             <div className="hero-eyebrow mono-label">CYBERSECURITY / SYSTEMS / AI</div>
             <h1 id="hero-title"><span >UTKARSH</span><span className="surname">KHAIRNAR</span></h1>
             <p className="hero-role">Information Technology Engineering Student <span className="text-primary">| Cybersecurity</span></p><p className="brand-tagline">Detect. Prevent. Protect. <span className="cursor" aria-hidden="true" /></p>
             <p className="hero-copy">I build practical security-focused tools and learn by shipping, testing, and documenting.</p>
+            <OrbitalScene technologies={orbitTech} portrait="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-4" />
             <div className="hero-actions"><Button variant="cyber" asChild><a href="#projects">Explore projects <ArrowUpRight /></a></Button><Button variant="cyberOutline" asChild><a href="#contact">Connect with me <ArrowUpRight /></a></Button></div>
             <SocialLinks />
             <span className="hero-coordinate mono-label">ASCENT U3</span>
