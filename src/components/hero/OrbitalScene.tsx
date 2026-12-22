@@ -25,20 +25,29 @@ const toRadians = (degrees: number) => degrees * Math.PI / 180;
 
 function orbitConfig(index: number, total: number): OrbitConfig {
   const n = index + 1;
+  // Every technology gets its own orbital ellipse. The golden-angle phase
+  // distributes the badges around the complete scene without three/five
+  // repeated groups or shared starting positions.
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  const pseudo = (value: number) => {
+    const x = Math.sin(value * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const phase = index * goldenAngle;
   const layer = index % 5;
   return {
-    a: 3.35 + layer * 0.22,
-    b: 4.15 + layer * 0.24,
-    tilt: 0.48 + layer * 0.045,
-    node: layer * 0.34,
+    a: 3.45 + pseudo(n * 1.17) * 1.05,
+    b: 4.05 + pseudo(n * 2.31) * 1.15,
+    tilt: 0.28 + pseudo(n * 3.73) * 0.72,
+    node: (pseudo(n * 4.91) - 0.5) * 0.58,
     layer,
-    // Distribute every badge around the complete 360-degree system,
-    // rather than spacing five separate sub-groups.
-    phase: (index / Math.max(1, total)) * TAU,
-    speed: 0.3,
-    depth: -0.24 + layer * 0.12,
+    phase,
+    // A shared orbital angular velocity preserves the even distribution.
+    // Individual badge spin, depth and ellipse geometry still vary.
+    speed: 0.22,
+    depth: -0.42 + pseudo(n * 5.37) * 0.84,
     direction: 1,
-    size: 0.38 + (n % 3) * 0.045,
+    size: 0.34 + pseudo(n * 6.13) * 0.12,
     spin: ((n * 7) % 15 - 7) / 100,
     seed: n * 1.73,
   };
