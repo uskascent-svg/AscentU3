@@ -161,7 +161,7 @@ function Portrait({ src }: { src: string }) {
   }, [texture]);
   return (
     <mesh position={[0, 0.88, 0.85]} renderOrder={100}>
-      <planeGeometry args={[4.95, 7.42]} />
+      <planeGeometry args={[5.35, 8.02]} />
       <meshBasicMaterial map={texture} transparent alphaTest={0.035} depthTest depthWrite toneMapped={false} />
     </mesh>
   );
@@ -234,11 +234,6 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
 
   return (
     <div ref={sceneRef} className="orbital-fallback-scene" aria-label="Technology orbit illustration">
-      <div className="portrait-energy-rings" aria-hidden="true">
-        <span className="portrait-energy-ring energy-ring-one" />
-        <span className="portrait-energy-ring energy-ring-two" />
-        <span className="portrait-energy-ring energy-ring-three" />
-      </div>
       <img className="fallback-portrait" src={portrait} alt="Utkarsh Khairnar" />
       {technologies.map((tech, index) => (
         <FallbackBadge key={tech.name} tech={tech} badgeRef={(element) => { badgeRefs.current[index] = element; }} />
