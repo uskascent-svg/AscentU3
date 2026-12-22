@@ -1,6 +1,6 @@
 import { Component, Suspense, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import './orbital-scene.css';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Line, RoundedBox, Sparkles, useTexture } from '@react-three/drei';
 import {
   AdditiveBlending,
