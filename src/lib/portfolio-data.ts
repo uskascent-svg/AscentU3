@@ -134,10 +134,10 @@ export function runTerminalCommand(input: string): TerminalResult {
 export function validateContact(name: string, sender: string, message: string) {
   return {
     name: name.trim() ? '' : 'Please enter your name.',
-    email: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(sender.trim()) ? '' : 'Please enter a valid email address.',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender.trim()) ? '' : 'Please enter a valid email address.',
     message: message.trim() ? '' : 'Please enter a message.',
   };
 }
 export function contactDraft(name: string, sender: string, message: string) {
-  return `mailto:${email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name.trim()}`)}&body=${encodeURIComponent(`Hi Utkarsh,\\n\\n${message.trim()}\\n\\n${name.trim()}\\n${sender.trim()}`)}`;
+  return `mailto:${email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name.trim()}`)}&body=${encodeURIComponent(`Hi Utkarsh,\n\n${message.trim()}\n\n${name.trim()}\n${sender.trim()}`)}`;
 }
