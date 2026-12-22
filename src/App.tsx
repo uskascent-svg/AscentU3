@@ -1,11 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type CSSProperties } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowUp, Github, Linkedin, Mail, Code2, Copy, Check, Menu, X, Shield, Terminal, Cloud, MapPin, GraduationCap, ChevronRight, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ProfileTerminal } from '@/components/profile-terminal';
 import { useGlitchEffects } from '@/hooks/use-glitch-effects';
 import { ProjectShowcase } from '@/components/project-showcase';
 import { email, validateContact, contactDraft, stackGroups } from '@/lib/portfolio-data';
-import { OrbitalScene } from '@/components/hero/OrbitalScene';
 
 const profiles = [
   { name: 'GitHub', href: 'https://github.com/uskascent-svg', Icon: Github },
@@ -15,22 +14,37 @@ const profiles = [
 ];
 const sections = ['About', 'Projects', 'Stack', 'Journey', 'Education', 'Contact'];
 const orbitTech = [
-  { name: 'Python', icon: 'python', color: '3776AB' }, { name: 'C++', icon: 'cplusplus', color: '00599C' },
-  { name: 'Java', icon: 'openjdk', color: 'ED8B00' }, { name: 'JavaScript', icon: 'javascript', color: 'F7DF1E' },
-  { name: 'TypeScript', icon: 'typescript', color: '3178C6' }, { name: 'React', icon: 'react', color: '61DAFB' },
-  { name: 'Next.js', icon: 'nextdotjs', color: 'FFFFFF' }, { name: 'Node.js', icon: 'nodedotjs', color: '5FA04E' },
-  { name: 'FastAPI', icon: 'fastapi', color: '009688' }, { name: 'Flask', icon: 'flask', color: 'FFFFFF' },
-  { name: 'PostgreSQL', icon: 'postgresql', color: '4169E1' }, { name: 'MySQL', icon: 'mysql', color: '4479A1' },
-  { name: 'MongoDB', icon: 'mongodb', color: '47A248' }, { name: 'Redis', icon: 'redis', color: 'FF4438' },
-  { name: 'AWS', icon: 'amazonaws', color: 'FF9900' }, { name: 'Azure', icon: 'microsoftazure', color: '0078D4' },
-  { name: 'Docker', icon: 'docker', color: '2496ED' }, { name: 'Linux', icon: 'linux', color: 'FCC624' },
-  { name: 'Bash', icon: 'gnubash', color: '4EAA25' }, { name: 'Terraform', icon: 'terraform', color: '844FBA' },
-  { name: 'Git', icon: 'git', color: 'F05032' }, { name: 'GitHub', icon: 'github', color: 'FFFFFF' },
-  { name: 'Wazuh', icon: 'wazuh', color: '00AEEF' }, { name: 'PyTorch', icon: 'pytorch', color: 'EE4C2C' },
-  { name: 'YOLO', icon: 'ultralytics', color: 'FECF3D' }, { name: 'Supabase', icon: 'supabase', color: '3FCF8E' },
-  { name: 'Vercel', icon: 'vercel', color: 'FFFFFF' }, { name: 'SQLAlchemy', icon: 'sqlalchemy', color: 'D71F00' },
+  { name: 'Python', icon: 'python', color: 'B7FF00' }, { name: 'C++', icon: 'cplusplus', color: 'B7FF00' },
+  { name: 'Java', icon: 'openjdk', color: 'B7FF00' }, { name: 'JavaScript', icon: 'javascript', color: 'B7FF00' },
+  { name: 'TypeScript', icon: 'typescript', color: 'B7FF00' }, { name: 'React', icon: 'react', color: 'B7FF00' },
+  { name: 'Next.js', icon: 'nextdotjs', color: 'B7FF00' }, { name: 'Node.js', icon: 'nodedotjs', color: 'B7FF00' },
+  { name: 'FastAPI', icon: 'fastapi', color: 'B7FF00' }, { name: 'Flask', icon: 'flask', color: 'B7FF00' },
+  { name: 'PostgreSQL', icon: 'postgresql', color: 'B7FF00' }, { name: 'MySQL', icon: 'mysql', color: 'B7FF00' },
+  { name: 'MongoDB', icon: 'mongodb', color: 'B7FF00' }, { name: 'Redis', icon: 'redis', color: 'B7FF00' },
+  { name: 'AWS', icon: 'amazonaws', color: 'B7FF00' }, { name: 'Azure', icon: 'microsoftazure', color: 'B7FF00' },
+  { name: 'Docker', icon: 'docker', color: 'B7FF00' }, { name: 'Linux', icon: 'linux', color: 'B7FF00' },
+  { name: 'Bash', icon: 'gnubash', color: 'B7FF00' }, { name: 'Terraform', icon: 'terraform', color: 'B7FF00' },
+  { name: 'Git', icon: 'git', color: 'B7FF00' }, { name: 'GitHub', icon: 'github', color: 'B7FF00' },
+  { name: 'Wazuh', icon: 'wazuh', color: 'B7FF00' }, { name: 'PyTorch', icon: 'pytorch', color: 'B7FF00' },
+  { name: 'YOLO', icon: 'ultralytics', color: 'B7FF00' }, { name: 'Supabase', icon: 'supabase', color: 'B7FF00' },
+  { name: 'Vercel', icon: 'vercel', color: 'B7FF00' }, { name: 'Google ADK', icon: 'google', color: 'B7FF00' },
 ];
 
+const orbitStyle = (index: number): CSSProperties => {
+  const radii = [46, 41, 36, 31];
+  const tilts = [64, 58, 69, 61];
+  const durations = [27, 34, 23, 39];
+  const ring = index % 4;
+  const duration = durations[ring] + (index % 5) * 1.7;
+  return {
+    '--orbit-radius': `min(${radii[ring]}vw, ${[310,275,240,205][ring]}px)`,
+    '--orbit-tilt': `${tilts[ring] + (index % 3 - 1) * 3}deg`,
+    '--orbit-depth': `${(index % 5 - 2) * 13}px`,
+    '--orbit-duration': `${duration}s`,
+    '--orbit-delay': `-${(index * 5.37) % duration}s`,
+    '--orbit-size': `${38 + (index % 3) * 5}px`,
+  } as CSSProperties;
+};
 const learning = [
   { name: 'Cloud & infrastructure', description: 'AWS and Azure fundamentals, IAM, cloud security, and infrastructure-as-code with Terraform.' },
   { name: 'Linux & networking', description: 'Strengthening system fundamentals through Linux, Bash, networking, and hands-on labs.' },
@@ -89,7 +103,33 @@ function Portfolio() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
-          <OrbitalScene technologies={orbitTech} portrait="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-6" />
+          <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by independent 3D technology orbits">
+            <div className="orbit-rails" aria-hidden="true">
+              <span className="orbit-rail rail-one" /><span className="orbit-rail rail-two" />
+              <span className="orbit-rail rail-three" /><span className="orbit-rail rail-four" />
+            </div>
+            <div className="portrait-orbit-layer orbit-back" aria-hidden="true">
+              {orbitTech.map((tech, index) => (
+                <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
+                  <span className="tech-orbit-chip" title={tech.name}>
+                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+              ))}
+            </div>
+            <img className="hero-portrait" src="/AscentU3/assets/utkarsh-cutout.webp?v=20261222-4" width={256} height={384} loading="eager" fetchPriority="high" decoding="async" alt="Transparent cutout portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
+            <div className="portrait-orbit-layer orbit-front" aria-hidden="true">
+              {orbitTech.map((tech, index) => (
+                <span className="tech-orbit-item" key={tech.name} style={orbitStyle(index)}>
+                  <span className="tech-orbit-chip" title={tech.name}>
+                    <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" decoding="async" />
+                    <span className="tech-orbit-label">{tech.name}</span>
+                  </span>
+                </span>
+              ))}
+            </div>
+            <span className="portrait-scanline" aria-hidden="true" />
+          </div>
           <div className="shell hero-content">
             <div className="hero-eyebrow mono-label">CYBERSECURITY / SYSTEMS / AI</div>
             <h1 id="hero-title"><span >UTKARSH</span><span className="surname">KHAIRNAR</span></h1>
