@@ -22,12 +22,13 @@ type OrbitConfig = {
 };
 
 const TAU = Math.PI * 2;
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 const LAYERS = [
-  { centerY: 2.62, a: 2.72, b: 0.58, depth: 0.28, node: -0.24, speed: 0.225, direction: 1 },
-  { centerY: 1.32, a: 3.16, b: 0.72, depth: 0.12, node: 0.18, speed: 0.225, direction: 1 },
-  { centerY: 0.02, a: 3.62, b: 0.88, depth: 0, node: -0.12, speed: 0.225, direction: 1 },
-  { centerY: -1.28, a: 4.08, b: 1.06, depth: -0.12, node: 0.22, speed: 0.225, direction: 1 },
-  { centerY: -2.58, a: 4.48, b: 1.24, depth: -0.24, node: -0.18, speed: 0.225, direction: 1 },
+  { centerY: 2.72, a: 2.75, b: 0.56, depth: 0.35, inclination: 0.34, node: -0.22, speed: 0.205, direction: 1 },
+  { centerY: 1.48, a: 3.32, b: 0.78, depth: 0.10, inclination: 0.55, node: 0.30, speed: 0.218, direction: -1 },
+  { centerY: 0.28, a: 3.82, b: 1.02, depth: -0.08, inclination: 0.72, node: -0.48, speed: 0.231, direction: 1 },
+  { centerY: -0.92, a: 4.38, b: 1.32, depth: -0.20, inclination: 0.91, node: 0.62, speed: 0.244, direction: -1 },
+  { centerY: -0.55, a: 5.08, b: 2.42, depth: -0.34, inclination: 1.08, node: -0.74, speed: 0.257, direction: 1 },
 ] as const;
 
 function orbitConfig(index: number, total: number): OrbitConfig {
@@ -35,15 +36,18 @@ function orbitConfig(index: number, total: number): OrbitConfig {
   const layer = index % LAYERS.length;
   const layerSpec = LAYERS[layer];
   const variation = ((index * 17) % 11) / 10 - 0.5;
-  const layerCount = Math.ceil((total - layer) / LAYERS.length);
-  const slot = Math.floor(index / LAYERS.length);
-  const phase = (TAU * slot) / layerCount + layer * 0.12;
+  const planeVariation = ((index * 23) % 9) / 9;
+  const phase = (index * GOLDEN_ANGLE + layer * 0.37) % TAU;
   return {
     a: layerSpec.a + variation * 0.26,
     b: layerSpec.b + variation * 0.12,
     centerY: layerSpec.centerY + variation * 0.14,
     depth: layerSpec.depth + variation * 0.22,
-    rotation: new Euler(0, layerSpec.node + variation * 0.12, 0),
+    rotation: new Euler(
+      layerSpec.inclination + (planeVariation - 0.5) * 0.22,
+      layerSpec.node + (variation * 0.26),
+      (planeVariation - 0.5) * 0.5 + (index % 2 ? 0.08 : -0.08),
+    ),
     phase,
     layer,
     speed: layerSpec.speed,
@@ -54,13 +58,29 @@ function orbitConfig(index: number, total: number): OrbitConfig {
   };
 }
 
-function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
-  // A true horizontal X-Z orbit around the portrait's vertical axis.
-  target.set(config.a * Math.cos(angle), Math.sin(angle * 2 + config.phase) * 0.07, config.b * Math.sin(angle));
-  target.applyEuler(config.rotation);
+function keepBadgeOutsideFace(target: Vector3, angle: number) {
+  const faceCenterY = 2.08;
+  const faceRadiusX = 1.52;
+  const faceRadiusY = 1.08;
+  const dx = target.x / faceRadiusX;
+  const dy = (target.y - faceCenterY) / faceRadiusY;
+  const distance = Math.hypot(dx, dy);
+  if (distance < 1) {
+    const safeScale = 1.12 / Math.max(distance, 0.08);
+    const directionX = Math.sign(target.x || Math.cos(angle) || 1);
+    target.x = Math.abs(target.x * safeScale) < faceRadiusX * 0.92
+      ? directionX * faceRadiusX * 1.04
+      : target.x * safeScale;
+    target.y = faceCenterY + (target.y - faceCenterY) * safeScale;
+  }
+  return target;
+}
+
+function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3(), protectFace = false) {
+  target.set(config.a * Math.cos(angle), config.b * Math.sin(angle), 0).applyEuler(config.rotation);
   target.y += config.centerY;
   target.z += config.depth;
-  return target;
+  return protectFace ? keepBadgeOutsideFace(target, angle) : target;
 }
 
 function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
@@ -95,7 +115,7 @@ function BrandBadge({ tech, config, index }: {
     if (!group.current) return;
     const time = elapsed.current;
     const angle = config.phase + time * config.speed * config.direction;
-    const p = pointOnOrbit(config, angle, orbitPosition.current);
+    const p = pointOnOrbit(config, angle, orbitPosition.current, true);
     group.current.position.copy(p);
     const depthScale = 0.78 + Math.max(0, Math.min(1, (p.z + 3.4) / 6.8)) * 0.32;
     const interactionScale = hovered || selected ? 1.2 : 1;
@@ -132,7 +152,7 @@ function Portrait({ src }: { src: string }) {
     texture.needsUpdate = true;
   }, [texture]);
   return (
-    <mesh position={[0, 0.88, 0.85]} renderOrder={100}>
+    <mesh position={[0, 0.38, 0.85]} renderOrder={100}>
       <planeGeometry args={[4.95, 7.42]} />
       <meshBasicMaterial map={texture} transparent alphaTest={0.035} depthTest depthWrite toneMapped={false} />
     </mesh>
@@ -182,7 +202,7 @@ function FallbackBadge({ tech, config }: { tech: Technology; config: OrbitConfig
       const scale = Math.min(bounds.width / 11.8, bounds.height / 9.8);
       const elapsed = motion.matches ? 0 : (now - started) / 1000;
       const angle = config.phase + elapsed * config.speed * config.direction;
-      const position = pointOnOrbit(config, angle, orbitPosition.current);
+      const position = pointOnOrbit(config, angle, orbitPosition.current, true);
       const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
       badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) scale(${depthScale})`;
       badge.style.zIndex = position.z > 0.86 ? '12' : '4';
