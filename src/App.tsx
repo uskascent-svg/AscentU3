@@ -13,6 +13,15 @@ const profiles = [
   { name: 'Email', href: `mailto:${email}`, Icon: Mail },
 ];
 const sections = ['About', 'Projects', 'Stack', 'Journey', 'Education', 'Contact'];
+const orbitTech = [
+  ['Python', 'PY'], ['C++', 'C++'], ['Java', 'JV'], ['JavaScript', 'JS'],
+  ['TypeScript', 'TS'], ['React', 'RE'], ['Next.js', 'NX'], ['FastAPI', 'FA'],
+  ['Flask', 'FL'], ['SQL', 'SQL'], ['PostgreSQL', 'PG'], ['MySQL', 'MY'],
+  ['MongoDB', 'MG'], ['Redis', 'RD'], ['AWS', 'AWS'], ['Azure', 'AZ'],
+  ['Docker', 'DK'], ['Linux', 'LX'], ['Bash', 'SH'], ['Terraform', 'TF'],
+  ['Git', 'GT'], ['GitHub', 'GH'], ['Wazuh', 'WZ'], ['PyTorch', 'PT'],
+  ['YOLO', 'YO'], ['Google ADK', 'ADK'],
+];
 const learning = [
   { name: 'Cloud & infrastructure', description: 'AWS and Azure fundamentals, IAM, cloud security, and infrastructure-as-code with Terraform.' },
   { name: 'Linux & networking', description: 'Strengthening system fundamentals through Linux, Bash, networking, and hands-on labs.' },
@@ -71,7 +80,19 @@ function Portfolio() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-grid" /><div className="hero-noise" aria-hidden="true" />
-          <div className="hero-art" aria-hidden="true"><div className="hero-art-core"><span>U3</span></div></div>
+          <div className="hero-portrait-stage" aria-label="Utkarsh's portrait surrounded by the technologies in his toolkit">
+            <div className="portrait-orbit portrait-orbit-outer" aria-hidden="true">
+              <span className="orbit-ring orbit-ring-outer" />
+              <span className="orbit-ring orbit-ring-inner" />
+              {orbitTech.map(([name, short], index) => (
+                <span className="tech-orbit-item" key={name} style={{ '--angle': `${index * 360 / orbitTech.length}deg` } as React.CSSProperties}>
+                  <span className="tech-orbit-chip" title={name}><span>{short}</span></span>
+                </span>
+              ))}
+            </div>
+            <img className="hero-portrait" src={`${import.meta.env.BASE_URL}assets/utkarsh-cyber-portrait.webp`} alt="Illustrated portrait of Utkarsh Khairnar in a black hoodie with neon-lime highlights" />
+            <span className="portrait-scanline" aria-hidden="true" />
+          </div>
           <div className="shell hero-content">
             <div className="hero-eyebrow mono-label">CYBERSECURITY / SYSTEMS / AI</div>
             <h1 id="hero-title"><span >UTKARSH</span><span className="surname">KHAIRNAR</span></h1>
