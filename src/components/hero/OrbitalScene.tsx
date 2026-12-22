@@ -1,10 +1,10 @@
 import { Suspense, useMemo, useRef } from 'react';
+import './orbital-scene.css';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Line, RoundedBox, Sparkles, useTexture } from '@react-three/drei';
 import {
   AdditiveBlending,
   Color,
-  Euler,
   SRGBColorSpace,
   Vector3,
   type Group,
@@ -65,25 +65,28 @@ function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: str
   );
 }
 
-function BrandBadge({ tech, config, index, elapsed }: {
-  tech: Technology; config: OrbitConfig; index: number; elapsed: number;
+function BrandBadge({ tech, config, index }: {
+  tech: Technology; config: OrbitConfig; index: number;
 }) {
   const group = useRef<Group>(null);
+  const elapsed = useRef(0);
   const texture = useTexture(`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`) as Texture;
 
   useMemo(() => { texture.colorSpace = SRGBColorSpace; texture.anisotropy = 4; }, [texture]);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
+    elapsed.current += Math.min(delta, 0.04);
     if (!group.current) return;
-    const angle = config.phase + elapsed * config.speed * config.direction;
+    const time = elapsed.current;
+    const angle = config.phase + time * config.speed * config.direction;
     const p = pointOnOrbit(config, angle);
     group.current.position.copy(p);
     const depthScale = 0.76 + Math.max(0, Math.min(1, (p.z + 3.2) / 6.4)) * 0.34;
     group.current.scale.setScalar(config.size * depthScale);
     group.current.rotation.set(
-      Math.sin(elapsed * 0.32 + config.seed) * 0.14,
-      Math.sin(elapsed * 0.24 + config.seed) * 0.22,
-      Math.sin(elapsed * 0.2 + config.seed) * 0.12 + config.spin * elapsed,
+      Math.sin(time * 0.32 + config.seed) * 0.14,
+      Math.sin(time * 0.24 + config.seed) * 0.22,
+      Math.sin(time * 0.2 + config.seed) * 0.12 + config.spin * time,
     );
   });
 
@@ -119,9 +122,7 @@ function Portrait({ src }: { src: string }) {
 }
 
 function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
-  const clock = useRef(0);
   const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index)), [technologies]);
-  useFrame((_, delta) => { clock.current += Math.min(delta, 0.04); });
   return (
     <>
       <ambientLight intensity={0.78} />
@@ -132,7 +133,7 @@ function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
         <EnergyOrbit key={technologies[index].name} config={config} color={index % 2 ? '#b3ff39' : '#29caff'} index={index} />
       ))}
       {technologies.map((tech, index) => (
-        <BrandBadge key={tech.name} tech={tech} config={configs[index]} index={index} elapsed={clock.current} />
+        <BrandBadge key={tech.name} tech={tech} config={configs[index]} index={index} />
       ))}
       <Sparkles count={86} scale={[11.5, 9, 5]} size={1.7} speed={0.16} opacity={0.48} color="#8cff19" />
       <Portrait src={portrait} />
