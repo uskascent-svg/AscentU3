@@ -22,39 +22,33 @@ type OrbitConfig = {
 };
 
 const TAU = Math.PI * 2;
-const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 const LAYERS = [
-  { centerY: 2.72, a: 2.75, b: 0.56, depth: 0.35, inclination: 0.34, node: -0.22, speed: 0.205, direction: 1 },
-  { centerY: 1.48, a: 3.32, b: 0.78, depth: 0.10, inclination: 0.55, node: 0.30, speed: 0.218, direction: -1 },
-  { centerY: 0.28, a: 3.82, b: 1.02, depth: -0.08, inclination: 0.72, node: -0.48, speed: 0.231, direction: 1 },
-  { centerY: -0.92, a: 4.38, b: 1.32, depth: -0.20, inclination: 0.91, node: 0.62, speed: 0.244, direction: -1 },
-  { centerY: -0.55, a: 5.08, b: 2.42, depth: -0.34, inclination: 1.08, node: -0.74, speed: 0.257, direction: 1 },
+  { centerY: 2.5, a: 2.75, b: 0.48, depth: 0.28, node: -0.18, speed: 0.25, direction: 1 },
+  { centerY: 1.25, a: 3.15, b: 0.58, depth: 0.14, node: 0.12, speed: 0.25, direction: 1 },
+  { centerY: 0, a: 3.55, b: 0.68, depth: 0, node: -0.1, speed: 0.25, direction: 1 },
+  { centerY: -1.25, a: 3.95, b: 0.78, depth: -0.14, node: 0.16, speed: 0.25, direction: 1 },
+  { centerY: -2.5, a: 4.35, b: 0.88, depth: -0.28, node: -0.14, speed: 0.25, direction: 1 },
 ] as const;
 
 function orbitConfig(index: number, total: number): OrbitConfig {
-  const n = index + 1;
   const layer = index % LAYERS.length;
   const layerSpec = LAYERS[layer];
+  const layerCount = Math.ceil((total - layer) / LAYERS.length);
+  const slot = Math.floor(index / LAYERS.length);
   const variation = ((index * 17) % 11) / 10 - 0.5;
-  const planeVariation = ((index * 23) % 9) / 9;
-  const phase = (index * GOLDEN_ANGLE + layer * 0.37) % TAU;
   return {
-    a: layerSpec.a + variation * 0.26,
-    b: layerSpec.b + variation * 0.12,
-    centerY: layerSpec.centerY + variation * 0.14,
-    depth: layerSpec.depth + variation * 0.22,
-    rotation: new Euler(
-      layerSpec.inclination + (planeVariation - 0.5) * 0.22,
-      layerSpec.node + (variation * 0.26),
-      (planeVariation - 0.5) * 0.5 + (index % 2 ? 0.08 : -0.08),
-    ),
-    phase,
+    a: layerSpec.a + variation * 0.12,
+    b: layerSpec.b + variation * 0.06,
+    centerY: layerSpec.centerY,
+    depth: layerSpec.depth + variation * 0.08,
+    rotation: new Euler(0, layerSpec.node, 0),
+    phase: (TAU * slot) / layerCount + layer * 0.09,
     layer,
     speed: layerSpec.speed,
     direction: layerSpec.direction,
-    size: 0.36 + (n % 3) * 0.035,
-    spin: ((n * 7) % 15 - 7) / 100,
-    seed: n * 1.73,
+    size: 0.39 + ((index % 3) * 0.025),
+    spin: ((index * 7) % 15 - 7) / 100,
+    seed: (index + 1) * 1.73,
   };
 }
 
@@ -76,11 +70,13 @@ function keepBadgeOutsideFace(target: Vector3, angle: number) {
   return target;
 }
 
-function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3(), protectFace = false) {
-  target.set(config.a * Math.cos(angle), config.b * Math.sin(angle), 0).applyEuler(config.rotation);
+function pointOnOrbit(config: OrbitConfig, angle: number, target = new Vector3()) {
+  // Keep every badge on a horizontal ring around the portrait's vertical axis.
+  target.set(config.a * Math.cos(angle), 0, config.b * Math.sin(angle));
+  target.applyEuler(config.rotation);
   target.y += config.centerY;
   target.z += config.depth;
-  return protectFace ? keepBadgeOutsideFace(target, angle) : target;
+  return target;
 }
 
 function EnergyOrbit({ config, color, index }: { config: OrbitConfig; color: string; index: number }) {
@@ -115,7 +111,7 @@ function BrandBadge({ tech, config, index }: {
     if (!group.current) return;
     const time = elapsed.current;
     const angle = config.phase + time * config.speed * config.direction;
-    const p = pointOnOrbit(config, angle, orbitPosition.current, true);
+    const p = pointOnOrbit(config, angle, orbitPosition.current);
     group.current.position.copy(p);
     const depthScale = 0.78 + Math.max(0, Math.min(1, (p.z + 3.4) / 6.8)) * 0.32;
     const interactionScale = hovered || selected ? 1.2 : 1;
@@ -152,7 +148,7 @@ function Portrait({ src }: { src: string }) {
     texture.needsUpdate = true;
   }, [texture]);
   return (
-    <mesh position={[0, 0.38, 0.85]} renderOrder={100}>
+    <mesh position={[0, 0.88, 0.85]} renderOrder={100}>
       <planeGeometry args={[4.95, 7.42]} />
       <meshBasicMaterial map={texture} transparent alphaTest={0.035} depthTest depthWrite toneMapped={false} />
     </mesh>
@@ -200,21 +196,22 @@ function FallbackBadge({ tech, config }: { tech: Technology; config: OrbitConfig
       if (!badge || !scene) return;
       const bounds = scene.getBoundingClientRect();
       const scale = Math.min(bounds.width / 11.8, bounds.height / 9.8);
-      const elapsed = motion.matches ? 0 : (now - started) / 1000;
+      const elapsed = (now - started) / 1000;
       const angle = config.phase + elapsed * config.speed * config.direction;
-      const position = pointOnOrbit(config, angle, orbitPosition.current, true);
+      const position = pointOnOrbit(config, angle, orbitPosition.current);
       const depthScale = 0.86 + Math.max(0, Math.min(1, (position.z + 3.4) / 6.8)) * 0.22;
       badge.style.transform = `translate3d(calc(-50% + ${position.x * scale}px), calc(-50% + ${-position.y * scale}px), 0) scale(${depthScale})`;
       badge.style.zIndex = position.z > 0.86 ? '12' : '4';
-      if (!motion.matches) frame = requestAnimationFrame(render);
+      frame = requestAnimationFrame(render);
     };
     frame = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frame);
   }, [config]);
 
   return (
-    <span ref={badgeRef} className="fallback-tech" style={{ '--fallback-color': `#${tech.color}` } as CSSProperties}>
-      <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="lazy" />
+    <span ref={badgeRef} className="fallback-tech" style={{ '--fallback-color': `#${tech.color}` } as CSSProperties} title={tech.name} aria-label={tech.name}>
+      <span className="fallback-tech-mark" aria-hidden="true">{tech.name.slice(0, 2).toUpperCase()}</span>
+      <img src={`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`} alt="" loading="eager" decoding="async" draggable={false} onError={(event) => { event.currentTarget.style.display = 'none'; }} />
     </span>
   );
 }
@@ -235,14 +232,8 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
 }
 export function OrbitalScene({ technologies, portrait }: OrbitalSceneProps) {
   return (
-    <div className="orbital-scene" aria-label="Interactive 3D technology ecosystem surrounding Utkarsh's portrait">
-      <OrbitalErrorBoundary fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
-        <Canvas camera={{ position: [0, 0, 15], fov: 48, near: 0.1, far: 50 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance", stencil: false, depth: true }} fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
-          <Suspense fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
-            <SceneContents technologies={technologies} portrait={portrait} />
-          </Suspense>
-        </Canvas>
-      </OrbitalErrorBoundary>
+    <div className="orbital-scene" aria-label={`${technologies.length} technology icons orbiting Utkarsh's portrait`}>
+      <OrbitalFallback technologies={technologies} portrait={portrait} />
       <span className="orbital-scene-caption" aria-hidden="true">SYSTEMS / SECURITY / AI</span>
     </div>
   );
