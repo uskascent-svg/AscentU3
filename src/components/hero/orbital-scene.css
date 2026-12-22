@@ -40,3 +40,7 @@
 .fallback-tech { position:absolute; z-index:4; left:50%; top:50%; width:38px; height:38px; display:grid; place-items:center; border-radius:10px; border:1px solid color-mix(in srgb,var(--fallback-color) 60%,transparent); background:rgba(3,10,16,.88); box-shadow:0 0 16px color-mix(in srgb,var(--fallback-color) 28%,transparent); transform:rotate(var(--fallback-angle)) translateX(var(--fallback-radius)) rotate(calc(0deg - var(--fallback-angle))); }
 .fallback-tech img { width:25px; height:25px; object-fit:contain; }
 @media(max-width:760px) { .fallback-tech { width:30px; height:30px; } .fallback-tech img { width:19px; height:19px; } .fallback-portrait { height:78%; max-width:78%; } }
+/* Interactive 3D canvas accepts mouse, pen and touch input. */
+.orbital-scene { pointer-events:auto; touch-action:pan-y; }
+.orbital-scene canvas { touch-action:pan-y; cursor:grab; }
+.orbital-scene canvas:active { cursor:grabbing; }
