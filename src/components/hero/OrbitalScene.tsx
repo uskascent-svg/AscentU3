@@ -1,6 +1,6 @@
-import { Component, Suspense, useMemo, useRef, type ReactNode, type CSSProperties } from 'react';
+import { Component, Suspense, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import './orbital-scene.css';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Line, RoundedBox, Sparkles, useTexture } from '@react-three/drei';
 import {
   AdditiveBlending,
@@ -70,6 +70,8 @@ function BrandBadge({ tech, config, index }: {
 }) {
   const group = useRef<Group>(null);
   const elapsed = useRef(0);
+  const [hovered, setHovered] = useState(false);
+  const [selected, setSelected] = useState(false);
   const texture = useTexture(`https://cdn.simpleicons.org/${tech.icon}/${tech.color}`) as Texture;
 
   useMemo(() => { texture.colorSpace = SRGBColorSpace; texture.anisotropy = 4; }, [texture]);
@@ -82,7 +84,8 @@ function BrandBadge({ tech, config, index }: {
     const p = pointOnOrbit(config, angle);
     group.current.position.copy(p);
     const depthScale = 0.76 + Math.max(0, Math.min(1, (p.z + 3.2) / 6.4)) * 0.34;
-    group.current.scale.setScalar(config.size * depthScale);
+    const interactionScale = hovered || selected ? 1.2 : 1;
+    group.current.scale.setScalar(config.size * depthScale * interactionScale);
     group.current.rotation.set(
       Math.sin(time * 0.32 + config.seed) * 0.14,
       Math.sin(time * 0.24 + config.seed) * 0.22,
@@ -93,15 +96,15 @@ function BrandBadge({ tech, config, index }: {
   const iconTint = new Color('#ffffff');
   const plateColor = new Color(`#${tech.color}`).multiplyScalar(0.18).getStyle();
   return (
-    <group ref={group} renderOrder={index + 1}>
+    <group ref={group} renderOrder={index + 1} onPointerOver={(event) => { event.stopPropagation(); setHovered(true); document.body.style.cursor = 'pointer'; }} onPointerOut={() => { setHovered(false); document.body.style.cursor = ''; }} onClick={(event) => { event.stopPropagation(); setSelected(value => !value); }}>
       <RoundedBox args={[1, 1, 0.22]} radius={0.16} smoothness={4} castShadow receiveShadow>
-        <meshPhysicalMaterial color={plateColor} metalness={0.72} roughness={0.24} clearcoat={0.9} clearcoatRoughness={0.16} emissive={`#${tech.color}`} emissiveIntensity={0.12} />
+        <meshPhysicalMaterial color={plateColor} metalness={0.62} roughness={0.2} clearcoat={1} clearcoatRoughness={0.08} emissive={`#${tech.color}`} emissiveIntensity={hovered || selected ? 0.62 : 0.2} />
       </RoundedBox>
       <mesh position={[0, 0, 0.122]} scale={[0.68, 0.68, 1]}>
         <planeGeometry args={[1, 1]} />
         <meshBasicMaterial map={texture} color={iconTint} transparent alphaTest={0.015} toneMapped={false} />
       </mesh>
-      <pointLight color={`#${tech.color}`} intensity={0.16} distance={1.5} />
+      <pointLight color={`#${tech.color}`} intensity={hovered || selected ? 0.75 : 0.22} distance={2.1} />
     </group>
   );
 }
@@ -122,9 +125,12 @@ function Portrait({ src }: { src: string }) {
 }
 
 function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
+  const root = useRef<Group>(null);
+  const { pointer } = useThree();
+  useFrame((_, delta) => { if (root.current) { root.current.rotation.y += (pointer.x * 0.09 - root.current.rotation.y) * Math.min(1, delta * 1.8); root.current.rotation.x += (-pointer.y * 0.055 - root.current.rotation.x) * Math.min(1, delta * 1.8); } });
   const configs = useMemo(() => technologies.map((_, index) => orbitConfig(index)), [technologies]);
   return (
-    <>
+    <group ref={root}>
       <ambientLight intensity={0.78} />
       <directionalLight position={[-4, 5, 8]} intensity={1.6} color="#d8f5ff" />
       <pointLight position={[0, 2.6, 3.2]} intensity={3.2} color="#a5ff00" distance={9} />
@@ -137,7 +143,7 @@ function SceneContents({ technologies, portrait }: OrbitalSceneProps) {
       ))}
       <Sparkles count={86} scale={[11.5, 9, 5]} size={1.7} speed={0.16} opacity={0.48} color="#8cff19" />
       <Portrait src={portrait} />
-    </>
+    </group>
   );
 }
 
@@ -165,9 +171,9 @@ function OrbitalFallback({ technologies, portrait }: OrbitalSceneProps) {
 }
 export function OrbitalScene({ technologies, portrait }: OrbitalSceneProps) {
   return (
-    <div className="orbital-scene" aria-label="Animated 3D technology ecosystem surrounding Utkarsh's portrait">
+    <div className="orbital-scene" aria-label="Interactive 3D technology ecosystem surrounding Utkarsh's portrait">
       <OrbitalErrorBoundary fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
-        <Canvas camera={{ position: [0, 0, 15], fov: 36, near: 0.1, far: 50 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: true, powerPreference: "default", stencil: false, depth: true }} fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
+        <Canvas camera={{ position: [0, 0, 15], fov: 36, near: 0.1, far: 50 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance", stencil: false, depth: true }} fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
           <Suspense fallback={<OrbitalFallback technologies={technologies} portrait={portrait} />}>
             <SceneContents technologies={technologies} portrait={portrait} />
           </Suspense>
