@@ -5,7 +5,7 @@ import { ProfileTerminal } from '@/components/profile-terminal';
 import { useGlitchEffects } from '@/hooks/use-glitch-effects';
 import { ProjectShowcase } from '@/components/project-showcase';
 import { OrbitalScene } from '@/components/hero/OrbitalScene';
-import { email, validateContact, contactDraft, stackGroups } from '@/lib/portfolio-data';
+import { email, validateContact, contactDraft, stackGroups, profileSignals } from '@/lib/portfolio-data';
 
 const profiles = [
   { name: 'GitHub', href: 'https://github.com/uskascent-svg', Icon: Github },
@@ -13,7 +13,7 @@ const profiles = [
   { name: 'LeetCode', href: 'https://leetcode.com/u/AscentU3/', Icon: Code2 },
   { name: 'Email', href: `mailto:${email}`, Icon: Mail },
 ];
-const sections = ['About', 'Projects', 'Stack', 'Journey', 'Education', 'Contact'];
+const sections = ['About', 'Projects', 'Stack', 'Profiles', 'Journey', 'Education', 'Contact'];
 const orbitTech = [
   { name: 'Python', icon: 'python', color: '3776AB' }, { name: 'C++', icon: 'cplusplus', color: '00599C' },
   { name: 'Java', icon: 'openjdk', color: 'ED8B00' }, { name: 'JavaScript', icon: 'javascript', color: 'F7DF1E' },
@@ -154,13 +154,25 @@ function Portfolio() {
           <div className="section-heading"><div><Kicker number="03">MY TOOLKIT</Kicker><h2 id="stack-title">The stack behind <em>the work.</em></h2></div><span className="mono-label text-muted-foreground hidden sm:block">GITHUB PROFILE STACK / NOT PROFICIENCY RATINGS</span></div>
           <div className="stack-grid">{stackGroups.map(group => <div className="stack-group" key={group.name}><div className="stack-group-head"><Terminal /><h3>{group.name}</h3></div><div className="skills">{group.skills.map(skill => <span className="skill" key={skill}>{skill}</span>)}</div></div>)}</div>
         </div></section>
+        <section className="section profile-section" id="profiles" aria-labelledby="profiles-title"><div className="shell">
+          <div className="section-heading"><div><Kicker number="04">PROFESSIONAL SIGNALS</Kicker><h2 id="profiles-title">The work is public.<br /><em>The next conversation is yours.</em></h2></div><span className="mono-label text-muted-foreground hidden sm:block">LINKED SOURCES / NO FABRICATED METRICS</span></div>
+          <p className="profile-section-intro">A direct path to the public work, professional network and problem-solving profile. Each card opens the source itself, so the latest activity stays current.</p>
+          <div className="profile-signals">{profileSignals.map(signal => {
+            const Icon = signal.id === 'github' ? Github : signal.id === 'linkedin' ? Linkedin : Code2;
+            return <a className={`profile-signal-card profile-signal-${signal.id}`} href={signal.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${signal.name} profile`} key={signal.id}>
+              <div className="profile-signal-top"><span className="profile-signal-icon"><Icon size={20} /></span><span className="mono-label">{signal.label}</span></div>
+              <h3>{signal.name}</h3><p>{signal.description}</p>
+              <div className="profile-signal-foot"><span>{signal.signal}</span><ArrowUpRight size={17} /></div>
+            </a>;
+          })}</div>
+        </div></section>
         <section className="section" id="journey" aria-labelledby="journey-title"><div className="shell journey-layout">
-          <div><Kicker number="04">CURRENTLY IN PROGRESS</Kicker><h2 id="journey-title">No finish line.<br /><em>Just the next layer.</em></h2><p className="journey-intro">Building a stronger foundation, one lab and one project at a time. Here's where my curiosity is taking me next.</p><a href="#terminal-title" className="text-link mt-5"><Terminal size={15} /> OPEN PROFILE TERMINAL <ArrowUpRight size={14} /></a></div>
+          <div><Kicker number="05">CURRENTLY IN PROGRESS</Kicker><h2 id="journey-title">No finish line.<br /><em>Just the next layer.</em></h2><p className="journey-intro">Building a stronger foundation, one lab and one project at a time. Here's where my curiosity is taking me next.</p><a href="#terminal-title" className="text-link mt-5"><Terminal size={15} /> OPEN PROFILE TERMINAL <ArrowUpRight size={14} /></a></div>
           <ol className="learning-list">{learning.map((item, i) => <li key={item.name}><span className="learning-number">0{i + 1}</span><div><h3>{item.name}</h3><p>{item.description}</p></div><ChevronRight /></li>)}</ol>
         </div></section>
-        <section className="section" id="education" aria-labelledby="education-title"><div className="shell about-layout"><div><Kicker number="05">EDUCATION</Kicker><h2 id="education-title">A foundation in <em>engineering.</em></h2></div><div className="education-details"><GraduationCap className="text-primary" /><h3>Information Technology Engineering</h3><p>MET BKC IOE, Nashik</p><span className="mono-label text-primary">CURRENTLY PURSUING</span><p>Developing practical security, systems, and cloud computing skills through projects and hands-on labs.</p></div></div></section>
+        <section className="section" id="education" aria-labelledby="education-title"><div className="shell about-layout"><div><Kicker number="06">EDUCATION</Kicker><h2 id="education-title">A foundation in <em>engineering.</em></h2></div><div className="education-details"><GraduationCap className="text-primary" /><h3>Information Technology Engineering</h3><p>MET BKC IOE, Nashik</p><span className="mono-label text-primary">CURRENTLY PURSUING</span><p>Developing practical security, systems, and cloud computing skills through projects and hands-on labs.</p></div></div></section>
          <section className="section contact" id="contact" aria-labelledby="contact-title"><div className="shell contact-layout">
-          <div><Kicker number="06">LET'S CONNECT</Kicker><h2 id="contact-title">Good things start<br />with <em>a conversation.</em></h2><p className="contact-intro">Have an internship, a security project, or an interesting idea? I'd love to hear about it.</p><div className="email-row"><a href={`mailto:${email}`} className="email-address">{email}</a><Button variant="iconLink" size="icon" onClick={copyEmail} aria-label="Copy email address" title={copyState.startsWith('Email copied') ? 'Copied!' : 'Copy email address'}>{copyState.startsWith('Email copied') ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copyState}</p><SocialLinks /></div>
+          <div><Kicker number="07">LET'S CONNECT</Kicker><h2 id="contact-title">Good things start<br />with <em>a conversation.</em></h2><p className="contact-intro">Have an internship, a security project, or an interesting idea? I'd love to hear about it.</p><div className="email-row"><a href={`mailto:${email}`} className="email-address">{email}</a><Button variant="iconLink" size="icon" onClick={copyEmail} aria-label="Copy email address" title={copyState.startsWith('Email copied') ? 'Copied!' : 'Copy email address'}>{copyState.startsWith('Email copied') ? <Check /> : <Copy />}</Button></div><p className="copy-status" role="status">{copyState}</p><SocialLinks /></div>
           <form className="contact-form" onSubmit={submitContact} noValidate onChange={() => setMailOpened(false)}><div className="form-row"><div className="form-field"><label htmlFor="contact-name">YOUR NAME</label><input id="contact-name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} name="name" placeholder="Alex Morgan" autoComplete="name" required maxLength={100} />{errors.name && <span id="name-error" className="field-error" role="alert">{errors.name}</span>}</div><div className="form-field"><label htmlFor="contact-email">YOUR EMAIL</label><input id="contact-email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} name="email" type="email" placeholder="alex@example.com" autoComplete="email" required maxLength={254} />{errors.email && <span id="email-error" className="field-error" role="alert">{errors.email}</span>}</div></div><div className="form-field"><label htmlFor="contact-message">WHAT'S ON YOUR MIND?</label><textarea id="contact-message" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} name="message" placeholder="Let's build something interesting..." required maxLength={5000} />{errors.message && <span id="message-error" className="field-error" role="alert">{errors.message}</span>}</div><div className="form-bottom"><span className="form-note" role="status">{mailOpened ? 'Draft prepared. Nothing has been sent; send it in your email app.' : 'Opens a draft in your email app. No message is sent here.'}</span><Button type="submit" variant="cyber">Prepare email <Send /></Button></div></form>
         </div></section>
       </main>

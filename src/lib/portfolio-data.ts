@@ -1,4 +1,30 @@
 export const email = 'uskascent@gmail.com';
+export const profileSignals = [
+  {
+    id: 'github',
+    name: 'GitHub',
+    label: 'PUBLIC SOURCE / PROJECT TRAIL',
+    signal: 'SOURCE + SYSTEMS',
+    description: 'Browse the public repositories behind ASCENT SAFETY, SOC-IO, AscentIntegrity and this portfolio.',
+    href: 'https://github.com/uskascent-svg',
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    label: 'PROFESSIONAL NETWORK',
+    signal: 'CONNECT + COLLABORATE',
+    description: 'Connect for cybersecurity internships, entry-level opportunities and project conversations.',
+    href: 'https://www.linkedin.com/in/utkarsh-khairnar-7a467237/',
+  },
+  {
+    id: 'leetcode',
+    name: 'LeetCode',
+    label: 'PROBLEM SOLVING / PRACTICE',
+    signal: 'OPEN PROFILE',
+    description: 'Open the public problem-solving profile for the current practice history and profile state.',
+    href: 'https://leetcode.com/u/AscentU3/',
+  },
+] as const;
 export type Milestone = { label: string; state: 'Implemented' | 'In progress' | 'Planned'; detail: string };
 export type PortfolioProject = {
   id: string; name: string; domain: string; description: string; status: string; problem: string; approach: string;
@@ -70,6 +96,37 @@ export const projects: PortfolioProject[] = [
       { label: 'External SIEM and telemetry integrations', state: 'Planned', detail: 'Connectors and production-scale ingestion are future work.' }
     ],
     links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/soc-io' }]
+  },
+  {
+    id: 'ascent-integrity',
+    name: 'ASCENTINTEGRITY',
+    domain: 'Evidence integrity / Cybersecurity',
+    description: 'Evidence-integrity workflow for secure intake, SHA-256 verification, audit records and optional blockchain anchoring',
+    status: 'Development scaffold',
+    problem: 'Evidence workflows need a verifiable record of file bytes, versions and audit activity without confusing integrity with factual truth.',
+    approach: 'A React/Vite dashboard and FastAPI API combine SHA-256 intake and re-verification, PostgreSQL/Alembic records, audit events and optional EVM digest anchoring.',
+    overview: 'ASCENTINTEGRITY is a development scaffold for evidence intake and integrity verification. It focuses on recording file digests, versions and audit events; it does not by itself prove facts, authorship, admissibility or an unbroken forensic chain of custody.',
+    architecture: 'React / TypeScript / Vite dashboard → Python FastAPI API → PostgreSQL with SQLAlchemy and Alembic. Optional Solidity EvidenceAnchor and Web3 JSON-RPC integration can anchor a digest on an EVM-compatible network.',
+    implemented: ['React', 'TypeScript', 'Vite', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Solidity', 'Web3'],
+    planned: ['Tenant isolation and authorization hardening', 'Private immutable object storage', 'Upload scanning and isolated parsing', 'Key rotation and managed secrets', 'Custody transfer workflows'],
+    progress: [
+      'Secure intake, SHA-256 verification, version records and audit events are documented as core workflows.',
+      'The dashboard, API, database migrations and optional EVM anchoring form the current development foundation.',
+      'The repository explicitly documents authorization, storage, scanning and operational hardening gaps.',
+      'It is not presented as a production-ready forensic platform or a substitute for legal and investigative process.'
+    ],
+    next: [
+      'Harden tenant isolation, authorization, secret handling and immutable storage boundaries.',
+      'Add upload scanning, isolated parsing, rate limiting and key-rotation workflows.',
+      'Exercise verification, audit and optional chain-confirmation paths with repeatable security tests.'
+    ],
+    milestones: [
+      { label: 'Evidence intake and digest verification foundation', state: 'Implemented', detail: 'React, FastAPI, database records and SHA-256 verification form the documented foundation.' },
+      { label: 'Audit records and optional chain anchoring', state: 'In progress', detail: 'Audit events and optional EVM digest anchoring are part of the development workflow and need continued validation.' },
+      { label: 'Authorization and storage hardening', state: 'Planned', detail: 'Tenant isolation, managed secrets, private immutable storage and upload scanning remain outstanding.' },
+      { label: 'Production and forensic review', state: 'Planned', detail: 'Operational, security and evidentiary assumptions require review before any production claim.' }
+    ],
+    links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/AscentIntegrity' }]
   },
   {
     id: 'stegosafety',
