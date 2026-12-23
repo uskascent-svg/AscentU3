@@ -125,7 +125,7 @@ function Portfolio() {
         <div className="shell header-inner">
           <nav aria-label="Main navigation" className="desktop-nav">{sections.map(name => <a key={name} className={`nav-link ${active === name.toLowerCase() ? 'active' : ''}`} href={`#${name.toLowerCase()}`} aria-current={active === name.toLowerCase() ? 'location' : undefined}>{name}</a>)}</nav>
           <div className="status mono-label header-status"><span className="status-dot" /> OPEN TO OPPORTUNITIES</div>
-          <Button variant="iconLink" size="icon" className="menu-toggle menu-toggle-edge" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
+          <button type="button" className="menu-toggle menu-toggle-edge" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
         </div>
         {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav">{sections.map(name => <a key={name} className={`nav-link ${active === name.toLowerCase() ? 'active' : ''}`} href={`#${name.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{name}</a>)}</nav>}
       </header>
