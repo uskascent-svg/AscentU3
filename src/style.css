@@ -1927,3 +1927,41 @@ a,button { -webkit-tap-highlight-color:transparent; }
   .portfolio .hero-actions { flex-direction:column !important; }
   .portfolio .hero-actions > * { width:100% !important; flex-basis:auto !important; }
 }
+
+
+/* Mobile header: place the hamburger in the far-right gutter, not inside
+   the old reserved/padded header content area. */
+@media (max-width: 760px) {
+  .portfolio .site-header {
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  .portfolio .site-header > .header-inner,
+  .portfolio .site-header .header-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    position: relative !important;
+  }
+  .portfolio .site-header .menu-toggle {
+    position: absolute !important;
+    top: 50% !important;
+    right: 16px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1001 !important;
+  }
+}
