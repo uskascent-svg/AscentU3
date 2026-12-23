@@ -30,17 +30,19 @@ function orbitConfig(index: number, total: number): OrbitConfig {
   const spread = index / Math.max(total, 1);
   const variation = ((index * 17) % 13) / 12 - 0.5;
   return {
-    // Every badge shares one tapered field, but each has its own smooth path.
-    radiusBottom: 1.32 + ((index * 7) % 5) * 0.08 + variation * 0.12,
-    radiusTop: 4.02 + ((index * 11) % 7) * 0.11 + variation * 0.18,
-    depthBottom: 0.58 + ((index * 5) % 4) * 0.06,
-    depthTop: 1.62 + ((index * 13) % 6) * 0.1,
-    bottomY: -2.78 + ((index * 3) % 5) * 0.045,
-    topY: 4.32 - ((index * 5) % 6) * 0.055,
-    phase: index * GOLDEN_ANGLE,
+    // Every badge gets an individually parameterised 3D loop: distinct
+    // radius, depth, height envelope, phase and angular/vertical cadence.
+    // The paths overlap as a soft field, but no two badges share an orbit.
+    radiusBottom: 1.28 + ((index * 7) % 9) * 0.105 + variation * 0.08,
+    radiusTop: 3.52 + ((index * 11) % 11) * 0.145 + variation * 0.16,
+    depthBottom: 0.62 + ((index * 5) % 7) * 0.095,
+    depthTop: 1.48 + ((index * 13) % 9) * 0.115,
+    bottomY: -2.92 + ((index * 3) % 8) * 0.075,
+    topY: 4.38 - ((index * 5) % 9) * 0.065,
+    phase: index * GOLDEN_ANGLE + spread * 0.37,
     verticalPhase: index * GOLDEN_ANGLE * 0.83 + spread * 0.41,
-    angularSpeed: 0.5 + ((index * 7) % 9) * 0.008,
-    verticalSpeed: 0.27 + ((index * 5) % 8) * 0.009,
+    angularSpeed: 0.34 + ((index * 7) % 13) * 0.022,
+    verticalSpeed: 0.2 + ((index * 5) % 11) * 0.017,
     turbulence: 0.045 + ((index * 3) % 5) * 0.012,
     rotation: new Euler((index % 3 - 1) * 0.065, variation * 0.1, (index % 2 ? 1 : -1) * 0.045),
     size: 0.37 + (index % 3) * 0.024,
