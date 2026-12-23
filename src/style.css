@@ -1965,3 +1965,22 @@ a,button { -webkit-tap-highlight-color:transparent; }
     z-index: 1001 !important;
   }
 }
+
+
+/* Final mobile fix: use a unique trigger class and anchor it to viewport edge.
+   This avoids inherited shell/grid positioning from earlier header rules. */
+@media (max-width: 760px) {
+  .portfolio .site-header .menu-toggle-edge {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    z-index: 1005 !important;
+  }
+}
