@@ -2102,3 +2102,31 @@ a,button { -webkit-tap-highlight-color:transparent; }
     text-align: left !important;
   }
 }
+
+
+/* Anchor navigation: align every section directly below the sticky 64px
+   mobile header. Avoid additive section scroll margins that leave the
+   previous section's tail visible after a menu selection. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 64px !important;
+    scroll-behavior: smooth;
+  }
+  .portfolio .site-header {
+    height: 64px !important;
+  }
+  .portfolio main > .section,
+  .portfolio main section[id] {
+    scroll-margin-top: 0 !important;
+    scroll-snap-margin-top: 0 !important;
+  }
+}
+@media (min-width: 761px) {
+  html {
+    scroll-padding-top: 82px !important;
+  }
+  .portfolio main > .section,
+  .portfolio main section[id] {
+    scroll-margin-top: 0 !important;
+  }
+}
