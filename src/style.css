@@ -1984,3 +1984,101 @@ a,button { -webkit-tap-highlight-color:transparent; }
     z-index: 1005 !important;
   }
 }
+
+
+/* Rebuilt responsive navigation: normal header flow + compact right-aligned
+   dropdown. This intentionally supersedes the legacy fixed-position rules. */
+@media (min-width: 761px) {
+  .portfolio .site-header .menu-toggle,
+  .portfolio .site-header .menu-toggle-edge {
+    display: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .portfolio .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    height: 64px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    z-index: 200 !important;
+  }
+  .portfolio .site-header > .header-inner,
+  .portfolio .site-header .header-inner {
+    box-sizing: border-box !important;
+    width: calc(100% - 32px) !important;
+    max-width: none !important;
+    height: 64px !important;
+    margin: 0 16px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 0 !important;
+    position: relative !important;
+  }
+  .portfolio .site-header .desktop-nav,
+  .portfolio .site-header .header-status {
+    display: none !important;
+  }
+  .portfolio .site-header .menu-toggle,
+  .portfolio .site-header .menu-toggle-edge {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid rgba(165,255,0,.28) !important;
+    border-radius: 10px !important;
+    background: rgba(7,16,12,.92) !important;
+    color: var(--foreground) !important;
+    box-shadow: 0 0 18px rgba(165,255,0,.07) !important;
+    z-index: 202 !important;
+    cursor: pointer !important;
+  }
+  .portfolio .site-header .menu-toggle svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke-width: 2 !important;
+  }
+  .portfolio .site-header .mobile-nav {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 16px !important;
+    left: auto !important;
+    width: min(300px, calc(100vw - 32px)) !important;
+    max-height: calc(100svh - 92px) !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+    padding: 10px !important;
+    overflow-y: auto !important;
+    border: 1px solid rgba(165,255,0,.25) !important;
+    border-radius: 14px !important;
+    background: rgba(7,12,12,.98) !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.62), 0 0 24px rgba(165,255,0,.06) !important;
+    backdrop-filter: blur(18px) !important;
+    z-index: 201 !important;
+  }
+  .portfolio .site-header .mobile-nav .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    border: 1px solid rgba(150,170,165,.13) !important;
+    border-radius: 8px !important;
+    background: rgba(255,255,255,.025) !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+  }
+}
