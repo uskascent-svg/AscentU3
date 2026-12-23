@@ -1805,3 +1805,125 @@ a,button { -webkit-tap-highlight-color:transparent; }
   .portfolio .project { padding:15px !important; }
   .portfolio .email-address { font-size:12px !important; }
 }
+
+
+/* ASCENT U3 responsive repair — mobile menu, portrait scale and hero flow. */
+@media (min-width: 1101px) {
+  .portfolio .hero { min-height:0 !important; padding-bottom:34px !important; }
+  .portfolio .hero-content {
+    min-height:clamp(620px, 72vh, 760px) !important;
+    padding-bottom:28px !important;
+  }
+  .portfolio .orbital-scene {
+    width:min(59vw,780px) !important;
+    height:min(78vh,760px) !important;
+    min-height:560px !important;
+    right:max(0px,calc((100vw - 1350px) / 2 - 12px)) !important;
+  }
+  .portfolio .fallback-portrait {
+    height:76% !important;
+    max-width:68% !important;
+    bottom:9% !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .portfolio .hero { min-height:0 !important; padding-bottom:28px !important; }
+  .portfolio .hero-content {
+    width:min(100% - 72px, 760px) !important;
+    max-width:760px !important;
+    min-height:0 !important;
+    padding-top:38px !important;
+  }
+  .portfolio .hero h1 { font-size:clamp(64px,9vw,88px) !important; }
+  .portfolio .orbital-scene {
+    position:relative !important;
+    inset:auto !important;
+    display:block !important;
+    width:min(100%,620px) !important;
+    height:clamp(390px,54vw,520px) !important;
+    min-height:0 !important;
+    max-height:none !important;
+    margin:4px auto 0 !important;
+  }
+  .portfolio .fallback-portrait {
+    height:76% !important;
+    max-width:68% !important;
+    bottom:8% !important;
+  }
+  .portfolio .hero-actions { position:relative; z-index:4; }
+  .portfolio .hero-bottom { margin-top:22px !important; }
+}
+@media (max-width: 760px) {
+  .portfolio .site-header {
+    position:sticky !important;
+    height:68px !important;
+    overflow:visible !important;
+    isolation:isolate;
+  }
+  .portfolio .site-header .header-inner { position:relative !important; z-index:2 !important; }
+  .portfolio .site-header .mobile-nav {
+    position:absolute !important;
+    top:100% !important;
+    left:0 !important;
+    right:0 !important;
+    z-index:60 !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:4px 14px !important;
+    max-height:calc(100svh - 68px) !important;
+    overflow-y:auto !important;
+    padding:14px 18px 18px !important;
+    background:rgba(7,12,12,.98) !important;
+    border-bottom:1px solid rgba(165,255,0,.22) !important;
+    box-shadow:0 18px 34px rgba(0,0,0,.48) !important;
+    backdrop-filter:blur(18px);
+  }
+  .portfolio .site-header .mobile-nav .nav-link {
+    display:flex !important;
+    align-items:center;
+    min-height:42px;
+    padding:9px 10px !important;
+    border:1px solid rgba(150,170,165,.12);
+    background:rgba(255,255,255,.025);
+    font-size:13px !important;
+    line-height:1.2;
+  }
+  .portfolio .site-header .mobile-nav .nav-link.active {
+    color:var(--primary) !important;
+    border-color:rgba(165,255,0,.28);
+    background:rgba(165,255,0,.06);
+  }
+  .portfolio .hero { min-height:0 !important; padding-bottom:20px !important; }
+  .portfolio .hero-content { min-height:0 !important; padding-top:22px !important; }
+  .portfolio .hero-eyebrow { margin-bottom:12px !important; }
+  .portfolio .hero h1 { font-size:clamp(43px,11.7vw,58px) !important; line-height:.94 !important; }
+  .portfolio .hero-role { margin-top:12px !important; font-size:12px !important; line-height:1.55 !important; }
+  .portfolio .brand-tagline { font-size:12px !important; }
+  .portfolio .hero-copy { margin:9px 0 10px !important; font-size:13px !important; line-height:1.6 !important; }
+  .portfolio .orbital-scene {
+    position:relative !important;
+    inset:auto !important;
+    display:block !important;
+    width:min(100%,460px) !important;
+    height:clamp(300px,88vw,370px) !important;
+    min-height:0 !important;
+    max-height:none !important;
+    margin:0 auto 2px !important;
+  }
+  .portfolio .fallback-portrait {
+    height:75% !important;
+    max-width:69% !important;
+    bottom:8% !important;
+  }
+  .portfolio .hero-actions { position:relative; z-index:4; gap:10px !important; }
+  .portfolio .hero-actions > * { flex:1 1 145px; }
+  .portfolio .social-links { margin-top:10px !important; }
+  .portfolio .hero-bottom { margin-top:16px !important; padding-block:11px !important; }
+  .portfolio .terminal-placement { margin-top:14px !important; }
+}
+@media (max-width: 390px) {
+  .portfolio .hero h1 { font-size:clamp(40px,11.3vw,46px) !important; }
+  .portfolio .orbital-scene { height:300px !important; }
+  .portfolio .hero-actions { flex-direction:column !important; }
+  .portfolio .hero-actions > * { width:100% !important; flex-basis:auto !important; }
+}
