@@ -157,7 +157,10 @@ export const projects: PortfolioProject[] = [
       { label: 'Certificates and audit visibility', state: 'In progress', detail: 'Server-issued certificates, public-safe verification and audit records are part of the platform and require ongoing validation.' },
       { label: 'Durable production infrastructure', state: 'Planned', detail: 'Managed PostgreSQL, private storage, email workflows and distributed rate limiting remain future work.' }
     ],
-    links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/E-cycle' }]
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/E-cycle' },
+      { label: 'Live application', href: 'https://e-cycle-xyv5.onrender.com/register.html' }
+    ]
   },
   {
     id: 'black-hole',
