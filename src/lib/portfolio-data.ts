@@ -37,194 +37,51 @@ export const projects: PortfolioProject[] = [
     id: 'ascent-safety',
     name: 'ASCENT SAFETY',
     domain: 'Cybersecurity / Security analytics',
-    description: 'Cybersecurity monitoring and threat analysis platform',
-    status: 'Active development',
-    problem: 'Security signals are fragmented across endpoints, networks, and user-facing attack surfaces, making investigation and prioritisation harder.',
-    approach: 'A modular security platform brings threat analysis, phishing review, endpoint and network visibility, and security reporting into one operator-focused interface.',
-    overview: 'ASCENT SAFETY is the flagship cybersecurity platform in the ASCENT U3 portfolio. It is being developed as a practical security lab and monitoring workspace, with an emphasis on explainable analysis and operational visibility. Development status is shown honestly; this is not presented as a fully production-hardened SOC.',
-    architecture: 'Next.js / React / TypeScript frontend → Python FastAPI services → PostgreSQL with SQLAlchemy and Alembic. The repository also contains security-analysis routes and dashboard interfaces. Deployment and service health require ongoing validation.',
-    implemented: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React', 'Next.js', 'TypeScript'],
-    planned: ['Validated event ingestion', 'CloudTrail / GuardDuty integration', 'IAM posture monitoring', 'Production alert correlation', 'Verified deployment health'],
-    progress: [
-      'Project includes overview, reports, threat analysis, network, endpoint, sensor, phishing and legal-facing areas.',
-      'Backend API and database foundations are documented in the project architecture.',
-      'Security detection content and integrations are being developed; draft rules are not represented as active detections.',
-      'Cloud security integrations and end-to-end operational validation remain outstanding.'
-    ],
-    next: [
-      'Complete and test reliable event ingestion and normalisation.',
-      'Integrate AWS CloudTrail, GuardDuty and IAM security signals.',
-      'Validate alert correlation, reporting workflows and deployment health before claiming production readiness.'
-    ],
-    milestones: [
-      { label: 'Core application and dashboard structure', state: 'Implemented', detail: 'Frontend areas and FastAPI service foundations are present in the project.' },
-      { label: 'Threat and security analysis workflows', state: 'In progress', detail: 'Analysis areas exist; detection coverage and operational behaviour need continued verification.' },
-      { label: 'Cloud security integrations', state: 'Planned', detail: 'CloudTrail, GuardDuty, IAM monitoring and cloud posture checks are not yet claimed as complete.' },
-      { label: 'Production validation', state: 'Planned', detail: 'End-to-end ingestion, alerting, service health and deployment need verification.' }
-    ],
+    description: 'A security monitoring and analysis workspace for investigating threats across network, endpoint and user-facing attack surfaces.',
+    status: 'Cybersecurity platform',
+    overview: 'ASCENT SAFETY is a modular cybersecurity platform designed around a central security operations workspace. It brings together threat analysis, network and endpoint visibility, phishing review, sensor views and security reporting to help organise investigation and understand security signals.',
+    problem: 'Security information is often spread across separate tools and data sources. This makes it harder to build a unified view of activity, review suspicious behaviour and communicate findings clearly.',
+    approach: 'The platform combines focused analysis areas in one operator-oriented interface. Its application structure separates the web dashboard, API services and relational data layer, providing a foundation for security workflows and investigation.',
+    architecture: 'Next.js and React with TypeScript provide the web interface. Python FastAPI exposes backend services, while PostgreSQL stores application data through SQLAlchemy models and Alembic migrations.',
+    implemented: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic'],
+    planned: [], progress: [], next: [], milestones: [],
     links: [
       { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/Ascent-Safety-' },
       { label: 'Project deployment', href: 'https://ascent-safety-web.onrender.com' }
     ]
   },
   {
-    id: 'soc-io',
-    name: 'SOC-IO',
-    domain: 'Security operations / Event analysis',
-    description: 'Security event analysis and investigation toolkit',
-    status: 'Experimental toolkit',
-    problem: 'Raw security events are difficult to inspect consistently when formats, fields and context vary between sources.',
-    approach: 'A lightweight Python toolkit processes structured security events with rule-based analysis and a local SQLite-backed workflow.',
-    overview: 'SOC-IO is an experimental security event analysis toolkit focused on structured event processing. It is a portfolio lab for exploring normalisation, rule-driven analysis and investigation workflows rather than a claim of a complete enterprise SIEM.',
-    architecture: 'Python event-processing modules → structured JSON / JSONL inputs → rule-based analysis → SQLite persistence for local investigation and review.',
-    implemented: ['Python', 'SQLite', 'JSON', 'JSONL'],
-    planned: ['Broader event schemas', 'Detection rule validation', 'Alert correlation', 'SIEM data-source connectors'],
-    progress: [
-      'Repository foundation focuses on structured security-event processing.',
-      'JSON and JSONL are used for event data representation.',
-      'Rule-based processing and SQLite provide the initial local analysis workflow.',
-      'Broader integrations and production-scale correlation are not claimed as complete.'
-    ],
-    next: [
-      'Expand and validate event normalisation across representative sources.',
-      'Add repeatable detection tests and transparent rule documentation.',
-      'Explore alert correlation and integrations with external telemetry sources.'
-    ],
-    milestones: [
-      { label: 'Structured event processing foundation', state: 'Implemented', detail: 'Python, JSON / JSONL and SQLite form the documented foundation.' },
-      { label: 'Detection coverage and test validation', state: 'In progress', detail: 'Rule coverage and expected behaviour need ongoing validation.' },
-      { label: 'External SIEM and telemetry integrations', state: 'Planned', detail: 'Connectors and production-scale ingestion are future work.' }
-    ],
-    links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/soc-io' }]
-  },
-  {
-    id: 'ascent-integrity',
-    name: 'ASCENTINTEGRITY',
-    domain: 'Evidence integrity / Cybersecurity',
-    description: 'Evidence-integrity workflow for secure intake, SHA-256 verification, audit records and optional blockchain anchoring',
-    status: 'Development scaffold',
-    problem: 'Evidence workflows need a verifiable record of file bytes, versions and audit activity without confusing integrity with factual truth.',
-    approach: 'A React/Vite dashboard and FastAPI API combine SHA-256 intake and re-verification, PostgreSQL/Alembic records, audit events and optional EVM digest anchoring.',
-    overview: 'ASCENTINTEGRITY is a development scaffold for evidence intake and integrity verification. It focuses on recording file digests, versions and audit events; it does not by itself prove facts, authorship, admissibility or an unbroken forensic chain of custody.',
-    architecture: 'React / TypeScript / Vite dashboard → Python FastAPI API → PostgreSQL with SQLAlchemy and Alembic. Optional Solidity EvidenceAnchor and Web3 JSON-RPC integration can anchor a digest on an EVM-compatible network.',
-    implemented: ['React', 'TypeScript', 'Vite', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Solidity', 'Web3'],
-    planned: ['Tenant isolation and authorization hardening', 'Private immutable object storage', 'Upload scanning and isolated parsing', 'Key rotation and managed secrets', 'Custody transfer workflows'],
-    progress: [
-      'Secure intake, SHA-256 verification, version records and audit events are documented as core workflows.',
-      'The dashboard, API, database migrations and optional EVM anchoring form the current development foundation.',
-      'The repository explicitly documents authorization, storage, scanning and operational hardening gaps.',
-      'It is not presented as a production-ready forensic platform or a substitute for legal and investigative process.'
-    ],
-    next: [
-      'Harden tenant isolation, authorization, secret handling and immutable storage boundaries.',
-      'Add upload scanning, isolated parsing, rate limiting and key-rotation workflows.',
-      'Exercise verification, audit and optional chain-confirmation paths with repeatable security tests.'
-    ],
-    milestones: [
-      { label: 'Evidence intake and digest verification foundation', state: 'Implemented', detail: 'React, FastAPI, database records and SHA-256 verification form the documented foundation.' },
-      { label: 'Audit records and optional chain anchoring', state: 'In progress', detail: 'Audit events and optional EVM digest anchoring are part of the development workflow and need continued validation.' },
-      { label: 'Authorization and storage hardening', state: 'Planned', detail: 'Tenant isolation, managed secrets, private immutable storage and upload scanning remain outstanding.' },
-      { label: 'Production and forensic review', state: 'Planned', detail: 'Operational, security and evidentiary assumptions require review before any production claim.' }
-    ],
-    links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/AscentIntegrity' }]
+    id: 'stegosafety',
+    name: 'ASCENT STEGOSAFETY',
+    domain: 'Applied cryptography / Information security',
+    description: 'A browser-based encrypted steganography application that conceals text and files inside PNG images.',
+    status: 'Encrypted steganography application',
+    overview: 'ASCENT StegoSafety combines authenticated encryption with image steganography. It lets a user conceal text, a single file or a multi-file bundle inside a PNG image, then recover the protected content using the same passphrase and the exact encrypted PNG produced by the application.',
+    problem: 'Encryption protects the contents of a message, but does not conceal the presence of the encrypted data. Steganography adds a concealment layer by embedding the encrypted payload within image pixels.',
+    approach: 'The browser derives a cryptographic key from one passphrase using Argon2id, encrypts the payload with XChaCha20-Poly1305, and embeds the authenticated data in RGB pixel least-significant bits. Extraction reverses the process and verifies the encrypted payload before returning the content.',
+    architecture: 'PNG carrier image → Argon2id key derivation → XChaCha20-Poly1305 authenticated encryption → versioned payload envelope → RGB LSB embedding. Extraction reads the envelope from the PNG and performs authentication and decryption locally in the browser.',
+    implemented: ['JavaScript', 'HTML', 'CSS', 'PNG LSB steganography', 'Argon2id', 'XChaCha20-Poly1305', 'libsodium', 'JSZip', 'Playwright', 'pytest'],
+    planned: [], progress: [], next: [], milestones: [],
+    links: [
+      { label: 'Live web app', href: 'https://ascent-stegosafety.onrender.com' },
+      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/StegoSafety' }
+    ]
   },
   {
     id: 'e-cycle',
     name: 'E-CYCLE',
-    domain: 'Sustainability / Full-stack platform',
-    description: 'E-waste collection and circular-economy platform',
-    status: 'Full-stack platform',
-    problem: 'Responsible e-waste disposal needs a clear path from device submission to pickup, processing, tracking and community impact.',
-    approach: 'A Flask and SQLite platform connects submissions with recycling partners, pickup scheduling, tracking, processing records, certificates, community drives and admin operations.',
-    overview: 'E-Cycle is a practical e-waste management platform for responsible disposal. The repository documents user accounts, device submissions, recommendations, pickup scheduling, tracking, processing certificates, community drives and role-aware operational workflows.',
-    architecture: 'HTML / CSS / vanilla JavaScript frontend → Python Flask JSON API → SQLite persistence. Optional server-side Gemini assistance is enabled only when its server secret is configured; the project documents a future PostgreSQL / private-storage migration.',
+    domain: 'Sustainability / Full-stack development',
+    description: 'An e-waste management platform connecting device submissions, collection, recycling partners and processing records.',
+    status: 'E-waste management platform',
+    overview: 'E-Cycle is a full-stack platform that supports responsible electronic-waste collection. It organises the journey from device submission and pickup scheduling to recycling-partner coordination, processing updates and certificates.',
+    problem: 'People and organisations need a clearer way to hand over unwanted electronics and follow what happens after collection. Recycling teams also need structured tools to coordinate pickups and record processing activity.',
+    approach: 'The application connects user-facing submission and tracking workflows with operational features for administrators, distributors and recycling facilities. Records support collection coordination and visibility into processing activity.',
+    architecture: 'A web interface built with HTML, CSS and JavaScript communicates with a Python Flask application through REST endpoints. SQLite provides the application data store, with role-aware workflows for users and operational teams.',
     implemented: ['Python', 'Flask', 'JavaScript', 'HTML', 'CSS', 'SQLite', 'REST APIs', 'Unittest'],
-    planned: ['Managed PostgreSQL or Supabase migration', 'Private object storage for evidence', 'Email verification and password recovery', 'Distributed rate limiting', 'Production monitoring and durable deployment'],
-    progress: [
-      'User submissions, recommendations, pickup slots, tracking and community collection drives are part of the documented workflow.',
-      'Admin, distributor and facility operations include assignments, intake records, processing evidence and notifications.',
-      'Server-issued processing certificates and public-safe verification are documented features.',
-      'The current implementation remains a practical project and still documents production-storage and deployment limitations.'
-    ],
-    next: [
-      'Move durable records and evidence storage to managed production services.',
-      'Complete deployment validation with HTTPS, backups, monitoring and operational runbooks.',
-      'Add email lifecycle features and production-grade distributed protections.'
-    ],
-    milestones: [
-      { label: 'E-waste submission and tracking foundation', state: 'Implemented', detail: 'The documented Flask / SQLite workflow covers submissions, tracking, recommendations and collection drives.' },
-      { label: 'Pickup and processing operations', state: 'Implemented', detail: 'Capacity-managed pickups, distributor assignments, facility intake and processing evidence are documented in the repository.' },
-      { label: 'Certificates and audit visibility', state: 'In progress', detail: 'Server-issued certificates, public-safe verification and audit records are part of the platform and require ongoing validation.' },
-      { label: 'Durable production infrastructure', state: 'Planned', detail: 'Managed PostgreSQL, private storage, email workflows and distributed rate limiting remain future work.' }
-    ],
+    planned: [], progress: [], next: [], milestones: [],
     links: [
-      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/E-cycle' },
-      { label: 'Live application', href: 'https://e-cycle-xyv5.onrender.com/register.html' }
-    ]
-  },
-  {
-    id: 'black-hole',
-    name: 'BLACK HOLE',
-    domain: 'C++ / OpenGL / Scientific simulation',
-    description: '2D gravitational lensing and 3D GPU-assisted black-hole simulation',
-    status: 'Simulation project / fork',
-    problem: 'Black-hole visualisation combines demanding graphics, numerical modelling and GPU workloads that are difficult to explore through static diagrams alone.',
-    approach: 'A C++17 and OpenGL project explores 2D lensing and a GPU-assisted 3D simulation using CMake, compute shaders and the OpenGL ecosystem.',
-    overview: 'BLACK HOLE is a visual simulation project exploring gravitational lensing and black-hole rendering. The public repository is based on the upstream kavan010/black_hole project; the portfolio credits that source and does not claim authorship of the underlying simulation.',
-    architecture: 'C++17 application → OpenGL / GLFW / GLEW / GLM → CMake build. The repository guide identifies `2D_lensing.cpp`, `black_hole.cpp` and the GPU compute shader `geodesic.comp` as the key paths.',
-    implemented: ['C++17', 'OpenGL', 'GPU compute shaders', 'CMake', 'GLEW', 'GLFW', 'GLM'],
-    planned: ['Cross-platform build verification', 'Runtime and controls documentation', 'GPU performance benchmarking', 'Clear upstream attribution in future changes'],
-    progress: [
-      'The repository documents both a 2D gravitational-lensing path and a 3D GPU-assisted simulation path.',
-      'CMake configuration and the OpenGL dependency workflow are documented for Vcpkg and Debian / Ubuntu setups.',
-      'The project README preserves upstream attribution to kavan010/black_hole.',
-      'Build and runtime success are intentionally not claimed without verification on the target compiler, driver and GPU.'
-    ],
-    next: [
-      'Verify the build and runtime on a current local graphics environment.',
-      'Document controls, shader requirements and reproducible benchmark settings.',
-      'Keep derivative work clearly attributed while improving navigation and setup guidance.'
-    ],
-    milestones: [
-      { label: '2D lensing and 3D simulation paths', state: 'Implemented', detail: 'The repository documents the 2D and GPU-assisted 3D source paths inherited from the upstream project.' },
-      { label: 'CMake and dependency setup', state: 'In progress', detail: 'Vcpkg and system-package workflows are documented; local driver and compiler verification remains environment-dependent.' },
-      { label: 'Performance and portability review', state: 'Planned', detail: 'Cross-platform testing, GPU benchmarks and runtime notes still need to be captured.' }
-    ],
-    links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/black_hole' }]
-  },
-  {
-    id: 'stegosafety',
-    name: 'ASCENT STEGOSAFETY',
-    domain: 'Applied cryptography / Information security',
-    description: 'Browser-based encrypted steganography for protecting text, files and multi-file bundles inside PNG images.',
-    status: 'Live web app · active development',
-    problem: 'Sensitive information needs confidentiality and integrity, while some workflows also require the payload to be carried inside an ordinary-looking image file.',
-    approach: 'The browser derives a key from one passphrase with Argon2id, encrypts the payload using XChaCha20-Poly1305, and embeds the authenticated envelope into RGB PNG pixels using LSB steganography.',
-    overview: 'ASCENT StegoSafety is a working browser-side image vault. Users can hide text, a single file, or up to 50 files packaged as a ZIP inside an opaque PNG, then recover the payload with the same passphrase and exact downloaded PNG. Processing is performed locally in the browser; the image, passphrase and payload are not sent to an ASCENT API. The project has automated browser round-trip and tamper-detection coverage, but has not undergone a formal independent cryptographic or steganographic audit.',
-    architecture: 'PNG carrier → Argon2id passphrase-based key derivation (64 MiB, 3 iterations) → XChaCha20-Poly1305 authenticated encryption → versioned envelope embedded with RGB least-significant-bit encoding. Extraction reads the envelope and authenticates/decrypts it locally. The browser app loads pinned libsodium and JSZip modules from jsDelivr.',
-    implemented: ['HTML', 'CSS', 'JavaScript', 'PNG LSB', 'Argon2id', 'XChaCha20-Poly1305', 'libsodium', 'JSZip', 'Playwright', 'pytest', 'GitHub Actions'],
-    planned: ['Cross-device Android browser compatibility validation', 'Independent security review', 'Broader image-format robustness testing', 'Accessibility and usability refinements'],
-    progress: [
-      'Live browser app supports text, arbitrary single-file and multi-file ZIP payload workflows.',
-      'Automated tests cover text, file and bundle round trips, reload-before-extraction, wrong-password rejection, tamper detection and browser/Python format compatibility.',
-      'GitHub Actions regression runs for the extraction validation changes completed successfully.',
-      'The browser processes image, password and payload locally; pinned cryptography and ZIP modules are loaded from jsDelivr.',
-      'The app supports opaque PNG carriers up to 15 MiB and 20 megapixels, with an 8 MiB payload ceiling subject to actual image capacity.'
-    ],
-    next: [
-      'Validate the exact downloaded PNG across supported Android browsers and devices.',
-      'Expand browser compatibility and malformed-image regression coverage.',
-      'Arrange an independent review of the cryptographic format, implementation and steganographic limitations.'
-    ],
-    milestones: [
-      { label: 'Browser-side encryption and PNG embedding', state: 'Implemented', detail: 'Argon2id, XChaCha20-Poly1305 and RGB LSB embedding are implemented in the browser app.' },
-      { label: 'Text, file and ZIP bundle extraction', state: 'Implemented', detail: 'Automated round-trip coverage verifies the supported payload workflows and recovery after page reload.' },
-      { label: 'Wrong-password and tamper handling', state: 'Implemented', detail: 'Automated checks verify authentication failure for incorrect passwords and modified payload data.' },
-      { label: 'Cross-device validation and independent audit', state: 'In progress', detail: 'Automated Chromium tests pass; real-device Android browser compatibility and independent security review remain outstanding.' }
-    ],
-    links: [
-      { label: 'Live web app', href: 'https://ascent-stegosafety.onrender.com' },
-      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/StegoSafety' }
+      { label: 'Live application', href: 'https://e-cycle-xyv5.onrender.com/register.html' },
+      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/E-cycle' }
     ]
   }
 ];
