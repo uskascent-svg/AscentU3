@@ -5,7 +5,7 @@ import { projects, type PortfolioProject } from '@/lib/portfolio-data';
 
 function getProjectLinks(project: PortfolioProject) {
   const github = project.links.find(link => /github/i.test(link.label) || /github\\.com/i.test(link.href));
-  const live = project.links.find(link => /live|deployment|demo|app/i.test(link.label));
+  const live = project.links.find(link => /live|demo|app/i.test(link.label));
   return { github, live };
 }
 
