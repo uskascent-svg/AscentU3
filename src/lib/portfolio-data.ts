@@ -193,30 +193,36 @@ export const projects: PortfolioProject[] = [
     id: 'stegosafety',
     name: 'ASCENT STEGOSAFETY',
     domain: 'Applied cryptography / Information security',
-    description: 'Secure image-based message protection — research and development',
-    status: 'Research & development',
-    problem: 'Sensitive information shared through ordinary files can expose its presence as well as its contents.',
-    approach: 'The concept combines image steganography with authenticated encryption and password-based key derivation to protect message confidentiality and integrity.',
-    overview: 'ASCENT STEGOSAFETY is an R&D concept exploring secure information embedding in images. It is included as a research direction, not a finished or independently security-audited application.',
-    architecture: 'Proposed pipeline: image input → authenticated encryption → steganographic embedding → extraction → authenticated decryption. Candidate technologies include PNG least-significant-bit encoding, XChaCha20-Poly1305, Argon2id, X25519 and Ed25519; implementation and security review are still required.',
-    implemented: [],
-    planned: ['PNG LSB embedding and extraction', 'XChaCha20-Poly1305', 'Argon2id key derivation', 'X25519 key exchange', 'Ed25519 signatures', 'Security and robustness testing'],
+    description: 'Browser-based encrypted steganography for protecting text, files and multi-file bundles inside PNG images.',
+    status: 'Live web app · active development',
+    problem: 'Sensitive information needs confidentiality and integrity, while some workflows also require the payload to be carried inside an ordinary-looking image file.',
+    approach: 'The browser derives a key from one passphrase with Argon2id, encrypts the payload using XChaCha20-Poly1305, and embeds the authenticated envelope into RGB PNG pixels using LSB steganography.',
+    overview: 'ASCENT StegoSafety is a working browser-side image vault. Users can hide text, a single file, or up to 50 files packaged as a ZIP inside an opaque PNG, then recover the payload with the same passphrase and exact downloaded PNG. Processing is performed locally in the browser; the image, passphrase and payload are not sent to an ASCENT API. The project has automated browser round-trip and tamper-detection coverage, but has not undergone a formal independent cryptographic or steganographic audit.',
+    architecture: 'PNG carrier → Argon2id passphrase-based key derivation (64 MiB, 3 iterations) → XChaCha20-Poly1305 authenticated encryption → versioned envelope embedded with RGB least-significant-bit encoding. Extraction reads the envelope and authenticates/decrypts it locally. The browser app loads pinned libsodium and JSZip modules from jsDelivr.',
+    implemented: ['HTML', 'CSS', 'JavaScript', 'PNG LSB', 'Argon2id', 'XChaCha20-Poly1305', 'libsodium', 'JSZip', 'Playwright', 'pytest', 'GitHub Actions'],
+    planned: ['Cross-device Android browser compatibility validation', 'Independent security review', 'Broader image-format robustness testing', 'Accessibility and usability refinements'],
     progress: [
-      'Concept and security-oriented technology direction have been outlined.',
-      'No completed implementation or verified cryptographic workflow is claimed.',
-      'A safe design must authenticate encrypted payloads and validate image capacity and corruption handling.'
+      'Live browser app supports text, arbitrary single-file and multi-file ZIP payload workflows.',
+      'Automated tests cover text, file and bundle round trips, reload-before-extraction, wrong-password rejection, tamper detection and browser/Python format compatibility.',
+      'GitHub Actions regression runs for the extraction validation changes completed successfully.',
+      'The browser processes image, password and payload locally; pinned cryptography and ZIP modules are loaded from jsDelivr.',
+      'The app supports opaque PNG carriers up to 15 MiB and 20 megapixels, with an 8 MiB payload ceiling subject to actual image capacity.'
     ],
     next: [
-      'Define a threat model and file-format constraints.',
-      'Build a minimal encrypted PNG embedding and extraction prototype.',
-      'Test tamper detection, payload limits, metadata leakage and image transformations.'
+      'Validate the exact downloaded PNG across supported Android browsers and devices.',
+      'Expand browser compatibility and malformed-image regression coverage.',
+      'Arrange an independent review of the cryptographic format, implementation and steganographic limitations.'
     ],
     milestones: [
-      { label: 'Concept and architecture direction', state: 'In progress', detail: 'The intended secure image-message workflow and candidate primitives have been identified.' },
-      { label: 'Working prototype', state: 'Planned', detail: 'Embedding, extraction and authenticated decryption still need implementation.' },
-      { label: 'Security and robustness testing', state: 'Planned', detail: 'Cryptographic handling, image transformations and failure cases need testing and review.' }
+      { label: 'Browser-side encryption and PNG embedding', state: 'Implemented', detail: 'Argon2id, XChaCha20-Poly1305 and RGB LSB embedding are implemented in the browser app.' },
+      { label: 'Text, file and ZIP bundle extraction', state: 'Implemented', detail: 'Automated round-trip coverage verifies the supported payload workflows and recovery after page reload.' },
+      { label: 'Wrong-password and tamper handling', state: 'Implemented', detail: 'Automated checks verify authentication failure for incorrect passwords and modified payload data.' },
+      { label: 'Cross-device validation and independent audit', state: 'In progress', detail: 'Automated Chromium tests pass; real-device Android browser compatibility and independent security review remain outstanding.' }
     ],
-    links: []
+    links: [
+      { label: 'Live web app', href: 'https://ascent-stegosafety.onrender.com' },
+      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/StegoSafety' }
+    ]
   }
 ];
 
