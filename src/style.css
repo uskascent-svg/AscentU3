@@ -2629,3 +2629,131 @@ body {
 @media (hover: none) and (max-width: 760px) {
   .project:hover, .featured-two .project:hover { transform: none; }
 }
+
+
+/* ASCENT U3 — compact project cards; detailed content lives in Explore. */
+.portfolio .project-compact {
+  min-height: 0;
+  padding: 24px;
+  gap: 0;
+}
+.portfolio .project-compact .project-compact-mark {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:42px;
+  margin-bottom:19px;
+  color:var(--cyan);
+}
+.portfolio .project-compact .project-compact-mark .mono-label {
+  color:rgba(190,205,199,.48);
+  font-size:9px;
+}
+.portfolio .project-compact h3 {
+  margin:0 0 8px;
+  font-size:clamp(25px,2.3vw,31px);
+}
+.portfolio .project-compact .project-description {
+  max-width:54ch;
+  margin:0 0 17px;
+  color:rgba(205,218,212,.78);
+  font-size:13px;
+  line-height:1.65;
+  font-weight:400;
+}
+.portfolio .project-card-links,
+.portfolio .project-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 18px;
+}
+.portfolio .project-card-links a,
+.portfolio .project-links a {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--cyan);
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:.035em;
+  transition:color .2s ease;
+}
+.portfolio .project-card-links a:hover,
+.portfolio .project-links a:hover { color:var(--primary); }
+.portfolio .project-no-live {
+  color:rgba(190,205,199,.46);
+  font-family:var(--font-mono);
+  font-size:9px;
+}
+.portfolio .project-compact .project-foot {
+  justify-content:flex-start;
+  padding-top:20px;
+  margin-top:auto;
+}
+.portfolio .project-dialog {
+  width:min(760px,calc(100% - 32px));
+  max-width:760px;
+  max-height:min(88dvh,900px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  border-color:rgba(183,243,74,.22);
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(82,217,232,.07),transparent 34%),
+    #0b1112;
+}
+.portfolio .project-dialog > div:first-child { gap:8px; }
+.portfolio .project-dialog .project-dialog-kicker {
+  color:var(--cyan);
+  font-size:9px;
+  letter-spacing:.12em;
+}
+.portfolio .project-dialog h2 {
+  margin:5px 28px 4px 0;
+  font-family:var(--font-display);
+  font-size:clamp(29px,5vw,42px);
+  line-height:1.05;
+}
+.portfolio .project-dialog section {
+  padding-top:17px;
+  border-top:1px solid rgba(190,205,199,.12);
+}
+.portfolio .project-dialog section h3 {
+  margin:0 0 9px;
+  color:var(--primary);
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.portfolio .project-dialog section p,
+.portfolio .project-dialog section li {
+  color:rgba(205,218,212,.82);
+  font-size:13px;
+  line-height:1.75;
+}
+.portfolio .project-dialog section p { margin:0; max-width:72ch; }
+.portfolio .project-dialog section ul {
+  display:grid;
+  gap:8px;
+  margin:0;
+  padding-left:19px;
+}
+.portfolio .project-dialog .project-stack {
+  padding:0;
+  border:0;
+}
+.portfolio .project-dialog .project-stack h4 { margin-top:8px; }
+@media (max-width:760px) {
+  .portfolio .project-compact { padding:19px !important; }
+  .portfolio .project-compact .project-compact-mark { min-height:34px; margin-bottom:14px; }
+  .portfolio .project-compact h3 { font-size:26px; }
+  .portfolio .project-compact .project-foot { flex-direction:row; align-items:center; padding-top:17px; }
+  .portfolio .project-dialog {
+    width:calc(100% - 20px);
+    max-height:calc(100dvh - 20px);
+    padding:22px 18px;
+  }
+  .portfolio .project-dialog section { padding-top:14px; }
+}
