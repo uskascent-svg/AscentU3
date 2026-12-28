@@ -1,4 +1,4 @@
-import { ArrowUpRight, ShieldCheck, Recycle, Fingerprint, Github, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Recycle, Fingerprint, Github, Globe2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { projects, type PortfolioProject } from '@/lib/portfolio-data';
@@ -12,8 +12,16 @@ function getProjectLinks(project: PortfolioProject) {
 function ProjectLinks({ project, compact = false }: { project: PortfolioProject; compact?: boolean }) {
   const { github, live } = getProjectLinks(project);
   return <div className={compact ? 'project-card-links' : 'project-links'}>
-    {github && <a href={github.href} target="_blank" rel="noopener noreferrer"><Github size={14} /> Source code <ExternalLink size={12} /></a>}
-    {live && <a href={live.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Live application <ArrowUpRight size={13} /></a>}
+    {github && <a className="project-link-card project-link-source" href={github.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} source code on GitHub`}>
+      <span className="project-link-icon"><Github size={18} strokeWidth={1.8} /></span>
+      <span className="project-link-copy"><strong>Source code</strong><small>Browse repository</small></span>
+      <ArrowUpRight className="project-link-arrow" size={16} />
+    </a>}
+    {live && <a className="project-link-card project-link-live" href={live.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} live application`}>
+      <span className="project-link-icon"><Globe2 size={18} strokeWidth={1.8} /></span>
+      <span className="project-link-copy"><strong>Live application</strong><small>Visit deployed project</small></span>
+      <ArrowUpRight className="project-link-arrow" size={16} />
+    </a>}
   </div>;
 }
 
