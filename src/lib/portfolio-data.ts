@@ -31,7 +31,7 @@ export type PortfolioProject = {
   overview: string; architecture: string; progress: string[]; next: string[];
   implemented: string[]; planned: string[]; milestones: Milestone[];
   links: { label: string; href: string }[];
-  evidence: string[]; validation: string[]; limitations: string[];
+  evidence?: string[]; validation?: string[]; limitations?: string[];
 };
 export const projects: PortfolioProject[] = [
   {
@@ -44,7 +44,7 @@ export const projects: PortfolioProject[] = [
     problem: 'Security information is often spread across separate tools and data sources. This makes it harder to build a unified view of activity, review suspicious behaviour and communicate findings clearly.',
     approach: 'The platform combines focused analysis areas in one operator-oriented interface. Its application structure separates the web dashboard, API services and relational data layer, providing a foundation for security workflows and investigation.',
     architecture: 'Next.js and React with TypeScript provide the web interface. Python FastAPI exposes backend services, while PostgreSQL stores application data through SQLAlchemy models and Alembic migrations.',
-    implemented: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic'],,
+    implemented: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic'],
     evidence: ["Threat Analyzer supports explainable analysis of messages, URL strings and supported files, with indicator extraction, content-hash records and owner-scoped history.","Backend responsibilities are separated across authentication, authorization, analysis services, event ingestion, reporting and PostgreSQL persistence.","Report workflows include assignment, triage, resolution, reopening, false-positive marking and restricted internal notes.","The threat globe displays eligible event records with valid coordinates; empty data remains empty rather than being fabricated."],
     validation: ["Repository documents backend pytest and Ruff checks, plus frontend typecheck, lint, test and production-build commands.","Documented validation areas include authorization boundaries, cross-user isolation, parser failures, ingestion validation, model artifact verification and migration compatibility.","Operational metrics are intended to come from persisted records and authorized integration responses, not placeholder activity."],
     limitations: ["Not a universal packet-capture platform, automatic endpoint protection product or automatic blocking system.","Endpoint and network visibility depends on separately deployed and configured telemetry sources.","No bundled production-trained neural model or guaranteed detection-accuracy claim; model use requires trusted artifacts and independent evaluation.","Production readiness still depends on staging validation, real integrations, secure deployment configuration and recovery testing."],
