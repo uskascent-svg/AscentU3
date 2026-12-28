@@ -2815,3 +2815,36 @@ body {
   text-decoration:none !important;
   white-space:nowrap !important;
 }
+
+
+/* Keep both Explore resource links on a single line, including their labels. */
+.portfolio .project-dialog .project-links {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:clamp(12px,3vw,20px) !important;
+  width:max-content !important;
+  max-width:100% !important;
+}
+.portfolio .project-dialog .project-links a {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:6px !important;
+  width:max-content !important;
+  min-width:max-content !important;
+  white-space:nowrap !important;
+  word-break:keep-all !important;
+  overflow-wrap:normal !important;
+}
+.portfolio .project-dialog .project-links a span {
+  display:inline-block !important;
+  flex:0 0 auto !important;
+  white-space:nowrap !important;
+}
+.portfolio .project-dialog section:has(> .project-links) {
+  min-width:0;
+}
