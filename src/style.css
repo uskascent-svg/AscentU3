@@ -2786,3 +2786,32 @@ body {
   letter-spacing:.035em !important;
   text-decoration:none !important;
 }
+
+
+/* Explore: original compact links, kept together in one horizontal row. */
+.portfolio .project-dialog .project-links {
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:18px !important;
+}
+.portfolio .project-dialog .project-links a {
+  display:inline-flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  gap:7px !important;
+  min-height:44px;
+  width:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--cyan) !important;
+  font-family:var(--font-mono) !important;
+  font-size:10px !important;
+  letter-spacing:.035em !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+}
