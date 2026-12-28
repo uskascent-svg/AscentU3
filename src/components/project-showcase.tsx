@@ -1,4 +1,4 @@
-import { Activity, ArrowUpRight, Fingerprint, Github, ExternalLink, ShieldCheck, Recycle } from 'lucide-react';
+import { Activity, ArrowUpRight, Fingerprint, Github, ExternalLink, ShieldCheck, Recycle, FileCheck2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { projects, type PortfolioProject } from '@/lib/portfolio-data';
@@ -28,7 +28,7 @@ function StackTags({ project }: { project: PortfolioProject }) {
   </div>;
 }
 
-const featuredProjectIds = ['ascent-safety', 'e-cycle', 'stegosafety'];
+const featuredProjectIds = ['ascent-safety', 'e-cycle', 'stegosafety', 'ascent-integrity'];
 const featuredProjects = featuredProjectIds.map(id => projects.find(project => project.id === id)).filter((project): project is PortfolioProject => Boolean(project));
 
 function ProjectCaseStudy({ project }: { project: PortfolioProject }) {
@@ -80,7 +80,7 @@ export function ProjectShowcase() {
   return <div className="project-showcase">
     <p className="showcase-intro">Selected security projects, presented through implementation details, repository-backed evidence and explicit engineering boundaries.</p>
     <div className="projects-grid featured-two">{featuredProjects.map((project, index) => {
-      const Icon = project.id === 'ascent-safety' ? ShieldCheck : project.id === 'e-cycle' ? Recycle : Fingerprint;
+      const Icon = project.id === 'ascent-safety' ? ShieldCheck : project.id === 'e-cycle' ? Recycle : project.id === 'ascent-integrity' ? FileCheck2 : Fingerprint;
       const quickStack = project.implemented.slice(0, 4);
       return <article id={`project-${project.id}`} className={`project project-${project.id} project-compact`} key={project.id} aria-labelledby={`title-${project.id}`}>
         <div className="project-compact-mark" aria-hidden="true"><Icon size={25} strokeWidth={1.35} /><span className="mono-label">0{index + 1} / SELECTED BUILD</span></div>

@@ -106,6 +106,43 @@ export const projects: PortfolioProject[] = [
     links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/soc-io' }]
   },
   {
+    id: 'ascent-integrity',
+    name: 'ASCENT INTEGRITY',
+    domain: 'Digital forensics / Evidence integrity',
+    description: 'An evidence-integrity platform for file hashing, custody transfers, tamper-evident audit trails and independently verifiable checkpoints.',
+    status: 'Development scaffold',
+    overview: 'ASCENT Integrity explores how digital evidence can be registered, verified and transferred with a traceable custody history. It combines SHA-256 file digests, version records, custody workflows, signed checkpoints and optional blockchain digest anchoring.',
+    problem: 'Digital evidence can lose trust when files are changed, custody hand-offs are unclear or audit records can be silently rewritten. A useful integrity workflow must make byte-level verification and custody history inspectable without claiming that a hash proves the truth of the evidence itself.',
+    approach: 'The platform calculates a SHA-256 digest at intake, re-hashes stored files during verification and records custody events in a sequence- and hash-linked journal. Transfer requests require recipient acceptance. Signed checkpoint exports can be independently checked using a separately trusted Ed25519 public key.',
+    architecture: 'React + TypeScript + Vite dashboard → FastAPI REST API → PostgreSQL / Alembic. Evidence files are hashed at intake and re-hashed during verification. Custody events form a hash-linked journal; Ed25519-signed exports can be verified offline. Optional Web3 integration records digests on an EVM contract.',
+    implemented: ['React', 'TypeScript', 'Vite', 'Python', 'FastAPI', 'PostgreSQL', 'Alembic', 'SHA-256', 'Ed25519', 'Web3', 'Solidity', 'AWS S3 Object Lock'],
+    evidence: [
+      'Evidence intake calculates a SHA-256 digest; verification re-hashes the stored bytes and compares them with the recorded intake digest.',
+      'Custody transfers are requested by the current custodian and only change ownership after the designated active recipient accepts; declines leave custody unchanged.',
+      'A per-evidence custody journal records sequenced events with canonical serialization and SHA-256 hash links; a verification endpoint recomputes the chain.',
+      'Custody checkpoint exports are Ed25519-signed and include a key identifier and public key for discovery; offline verification checks the signature, pinned key identity, event sequence, hash links and manifest head.',
+      'Optional EVM anchoring submits a digest, waits for a transaction receipt and reads the contract back; certificate issuance is gated on matching stored bytes and configured chain confirmation.',
+      'Scheduled S3 Object Lock COMPLIANCE retention and a separate retained-checkpoint verification job are implemented as backend commands; the target AWS resources and operational schedule still require deployment configuration.'
+    ],
+    validation: [
+      'Repository CI includes backend, frontend and smart-contract checks; the README documents backend pytest and contract test commands.',
+      'The offline checkpoint verifier checks Ed25519 signatures, trusted public-key identity, event ordering, previous-hash links, event hashes and the manifest head hash.',
+      'Verification and certificate workflows are designed to remain incomplete when blockchain configuration, chain read-back or digest checks are unavailable or mismatched.'
+    ],
+    limitations: [
+      'The repository explicitly describes this as a development scaffold, not a production-ready forensic platform.',
+      'Development registration and secrets must be replaced with production identity controls, managed secrets, MFA/OIDC and key rotation.',
+      'Current evidence access is an initial custodian-scoped boundary; case-level team membership, delegated roles and complete multi-tenant authorization are not implemented.',
+      'Local filesystem storage is not immutable. S3 Object Lock bucket, workload identity, trusted-key distribution, scheduler, alerting and independent recovery testing still require target-account configuration and acceptance testing.',
+      'File scanning, isolated parser workers, rate limiting, managed signing-key lifecycle and multi-party custody approval remain future work.',
+      'A matching hash proves byte-level consistency with a recorded digest; it does not prove factual truth, authorship, lawful collection or legal admissibility. Blockchain anchoring does not change those limits.'
+    ],
+    planned: [], progress: [], next: [], milestones: [],
+    links: [
+      { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/AscentIntegrity' }
+    ]
+  },
+  {
     id: 'e-cycle',
     name: 'E-CYCLE',
     domain: 'Sustainability / Full-stack development',
