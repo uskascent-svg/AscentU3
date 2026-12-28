@@ -31,6 +31,7 @@ export type PortfolioProject = {
   overview: string; architecture: string; progress: string[]; next: string[];
   implemented: string[]; planned: string[]; milestones: Milestone[];
   links: { label: string; href: string }[];
+  evidence: string[]; validation: string[]; limitations: string[];
 };
 export const projects: PortfolioProject[] = [
   {
@@ -43,7 +44,10 @@ export const projects: PortfolioProject[] = [
     problem: 'Security information is often spread across separate tools and data sources. This makes it harder to build a unified view of activity, review suspicious behaviour and communicate findings clearly.',
     approach: 'The platform combines focused analysis areas in one operator-oriented interface. Its application structure separates the web dashboard, API services and relational data layer, providing a foundation for security workflows and investigation.',
     architecture: 'Next.js and React with TypeScript provide the web interface. Python FastAPI exposes backend services, while PostgreSQL stores application data through SQLAlchemy models and Alembic migrations.',
-    implemented: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic'],
+    implemented: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic'],,
+    evidence: ["Threat Analyzer supports explainable analysis of messages, URL strings and supported files, with indicator extraction, content-hash records and owner-scoped history.","Backend responsibilities are separated across authentication, authorization, analysis services, event ingestion, reporting and PostgreSQL persistence.","Report workflows include assignment, triage, resolution, reopening, false-positive marking and restricted internal notes.","The threat globe displays eligible event records with valid coordinates; empty data remains empty rather than being fabricated."],
+    validation: ["Repository documents backend pytest and Ruff checks, plus frontend typecheck, lint, test and production-build commands.","Documented validation areas include authorization boundaries, cross-user isolation, parser failures, ingestion validation, model artifact verification and migration compatibility.","Operational metrics are intended to come from persisted records and authorized integration responses, not placeholder activity."],
+    limitations: ["Not a universal packet-capture platform, automatic endpoint protection product or automatic blocking system.","Endpoint and network visibility depends on separately deployed and configured telemetry sources.","No bundled production-trained neural model or guaranteed detection-accuracy claim; model use requires trusted artifacts and independent evaluation.","Production readiness still depends on staging validation, real integrations, secure deployment configuration and recovery testing."],
     planned: [], progress: [], next: [], milestones: [],
     links: [
       { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/Ascent-Safety-' },
@@ -60,12 +64,46 @@ export const projects: PortfolioProject[] = [
     problem: 'Encryption protects the contents of a message, but does not conceal the presence of the encrypted data. Steganography adds a concealment layer by embedding the encrypted payload within image pixels.',
     approach: 'The browser derives a cryptographic key from one passphrase using Argon2id, encrypts the payload with XChaCha20-Poly1305, and embeds the authenticated data in RGB pixel least-significant bits. Extraction reverses the process and verifies the encrypted payload before returning the content.',
     architecture: 'PNG carrier image → Argon2id key derivation → XChaCha20-Poly1305 authenticated encryption → versioned payload envelope → RGB LSB embedding. Extraction reads the envelope from the PNG and performs authentication and decryption locally in the browser.',
-    implemented: ['JavaScript', 'HTML', 'CSS', 'PNG LSB steganography', 'Argon2id', 'XChaCha20-Poly1305', 'libsodium', 'JSZip', 'Playwright', 'pytest'],
+    implemented: ['JavaScript', 'HTML', 'CSS', 'PNG LSB steganography', 'Argon2id', 'XChaCha20-Poly1305', 'libsodium', 'JSZip', 'Playwright', 'pytest'],,
+    evidence: ["Browser workflow supports encrypted text, single-file payloads and multi-file ZIP bundles embedded in PNG carriers.","Browser derives keys with Argon2id and protects payloads using XChaCha20-Poly1305 authenticated encryption before RGB LSB embedding.","Image, passphrase and secret payload are processed locally in the browser and are not submitted to an ASCENT API.","A versioned envelope authenticates its header as AEAD additional data, allowing extraction to reject invalid or tampered payloads."],
+    validation: ["Documented browser end-to-end tests cover extraction after reload, byte-for-byte file recovery and multi-file ZIP recovery.","Regression cases include wrong-passphrase rejection, tampered-payload authentication failure and browser/Python format compatibility.","Network checks verify the browser does not POST the image, password or payload to an ASCENT API; README links successful extraction regression runs 47 and 48."],
+    limitations: ["Browser app supports opaque PNG carriers; documented limits are 15 MiB / 20 megapixels and an 8 MiB payload ceiling.","The exact downloaded PNG must be preserved; resizing, recompression, JPEG conversion or social-platform processing can destroy the payload.","LSB steganography can be detected through forensic analysis and does not make data invisible.","No formal independent cryptographic or steganographic audit has been completed; cross-device Android validation remains in progress."],
     planned: [], progress: [], next: [], milestones: [],
     links: [
       { label: 'Live web app', href: 'https://ascent-stegosafety.onrender.com' },
       { label: 'GitHub repository', href: 'https://github.com/uskascent-svg/StegoSafety' }
     ]
+  },
+  {
+    id: 'soc-io',
+    name: 'SOC-IO',
+    domain: 'Security operations / Detection engineering',
+    description: 'An offline-first security-event triage toolkit that parses JSONL telemetry, applies transparent rules and produces investigation reports.',
+    status: 'Experimental security operations toolkit',
+    overview: 'SOC-IO is a focused learning and lab-validation project for security-event triage. It accepts normalized event records, runs deterministic detection rules, optionally collects local Sysmon events on Windows, and produces structured reports.',
+    problem: 'Raw endpoint and system events are difficult to review consistently by hand. An inspectable triage pipeline demonstrates how event normalization, rule evaluation, alert output and repeatable regression checks fit together.',
+    approach: 'The CLI reads JSONL events, normalizes and evaluates them with transparent deterministic rules, then can persist run metadata, event and alert JSON in a versioned SQLite store. An optional read-only Sysmon collector is available for authorized Windows lab use.',
+    architecture: 'JSONL / optional Windows Sysmon → event normalization → deterministic rule engine → CLI report → optional SQLite persistence and local JSON dashboard. A separate synthetic evaluation fixture provides a reproducible regression baseline.',
+    implemented: ['Python', 'JSONL', 'SQLite', 'Sysmon collection', 'Deterministic rules', 'CLI', 'HTML dashboard', 'unittest'],
+    evidence: [
+      'Repository includes a Python event engine, CLI, optional Windows Sysmon collector, SQLite persistence module and static dashboard.',
+      'CLI accepts normalized JSONL input and can emit JSON reports or persist analysis runs to a versioned SQLite database.',
+      'SQLite persistence records analysis-run metadata, event and alert JSON, and a local audit record using transactions.',
+      'Includes a labeled synthetic rule-case fixture and a separate evaluation command for reproducible regression reports.'
+    ],
+    validation: [
+      'README documents unittest discovery, Python compile checks and execution of the synthetic evaluation harness.',
+      'Dashboard loads a CLI-generated JSON report locally and makes no network requests.',
+      'Sysmon collection is opt-in and read-only; documented validation compares collected records with Event Viewer on an authorized lab host.'
+    ],
+    limitations: [
+      'Experimental prototype, not a production SIEM or SOC platform.',
+      'Synthetic evaluation data is a regression baseline only and does not establish real-world detection accuracy.',
+      'No production authentication, OIDC, multi-user case management or validated tenant isolation.',
+      'Local SQLite audit triggers do not protect against a local administrator replacing the database file.'
+    ],
+    planned: [], progress: [], next: [], milestones: [],
+    links: [{ label: 'GitHub repository', href: 'https://github.com/uskascent-svg/soc-io' }]
   },
   {
     id: 'e-cycle',
