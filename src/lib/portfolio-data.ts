@@ -109,13 +109,32 @@ export const projects: PortfolioProject[] = [
     id: 'e-cycle',
     name: 'E-CYCLE',
     domain: 'Sustainability / Full-stack development',
-    description: 'An e-waste management platform connecting device submissions, collection, recycling partners and processing records.',
-    status: 'E-waste management platform',
-    overview: 'E-Cycle is a full-stack platform that supports responsible electronic-waste collection. It organises the journey from device submission and pickup scheduling to recycling-partner coordination, processing updates and certificates.',
-    problem: 'People and organisations need a clearer way to hand over unwanted electronics and follow what happens after collection. Recycling teams also need structured tools to coordinate pickups and record processing activity.',
-    approach: 'The application connects user-facing submission and tracking workflows with operational features for administrators, distributors and recycling facilities. Records support collection coordination and visibility into processing activity.',
-    architecture: 'A web interface built with HTML, CSS and JavaScript communicates with a Python Flask application through REST endpoints. SQLite provides the application data store, with role-aware workflows for users and operational teams.',
-    implemented: ['Python', 'Flask', 'JavaScript', 'HTML', 'CSS', 'SQLite', 'REST APIs', 'Unittest'],
+    description: 'An e-waste management platform connecting device submissions, collection operations, recycling partners and processing records.',
+    status: 'Full-stack platform',
+    overview: 'E-Cycle is a full-stack e-waste collection and circular-economy platform. It supports the journey from device submission and pickup scheduling to distributor coordination, facility intake, processing records, QR-based tracking and certificate verification.',
+    problem: 'Electronic waste collection involves multiple participants and hand-offs. Without a shared workflow, users have limited visibility into collection progress while operations teams need a consistent way to coordinate pickups, distributors and facilities.',
+    approach: 'The application provides user, administrator, distributor and facility workflows backed by a Flask JSON API. Operational actions are validated on the server, with role-aware access, status history and audit records for sensitive steps.',
+    architecture: 'HTML / CSS / JavaScript frontend → Flask JSON REST API → SQLite persistence. Server-side sessions and role checks protect operational endpoints; optional Gemini assistance is configured through a server-side environment secret.',
+    implemented: ['Python', 'Flask', 'JavaScript', 'HTML', 'CSS', 'SQLite', 'REST APIs', 'Role-based access', 'QR tracking', 'Unittest'],
+    evidence: [
+      'Device-submission and tracking workflows connect user requests with pickup scheduling, distributor assignments and facility processing records.',
+      'Role-aware admin workflows cover user and operations management, distributor verification, capacity-aware assignments, reports and audit-log review.',
+      'QR tracking and certificate workflows provide public-safe status lookup and token-based certificate verification; certificates are platform-issued records, not statutory approvals.',
+      'The optional Gemini assistant uses a server-side API integration; its key is configured as an environment secret rather than embedded in browser code.',
+      'A separate admin demo mode uses clearly labelled fictional records in dedicated demo tables rather than mixing them with live workflow data.'
+    ],
+    validation: [
+      'Repository README documents a backend regression suite of 42 tests covering authentication, authorization, status transitions, assignments, certificates, QR verification, security controls, migrations and health checks.',
+      'The health endpoint checks API and database connectivity; malformed requests, security headers and sensitive state-changing requests have dedicated checks.',
+      'Forecasts are explicitly labelled estimates, and demo map markers and sample certificates are labelled as demonstration data.'
+    ],
+    limitations: [
+      'The current application remains Flask with SQLite; it has not been migrated to PostgreSQL or Supabase.',
+      'A free Render deployment with ephemeral SQLite storage is not suitable for durable production records across redeploys.',
+      'Private object storage, durable managed database backups, email verification, password recovery and production-grade distributed rate limiting remain future work.',
+      'Processing certificates are E-Cycle-issued platform records and must not be represented as government-approved or statutory environmental certificates.',
+      'The project is an educational platform and has not undergone an independent production security audit.'
+    ],
     planned: [], progress: [], next: [], milestones: [],
     links: [
       { label: 'Live application', href: 'https://e-cycle-xyv5.onrender.com/register.html' },
