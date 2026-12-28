@@ -12,8 +12,8 @@ function getProjectLinks(project: PortfolioProject) {
 function ProjectLinks({ project, compact = false }: { project: PortfolioProject; compact?: boolean }) {
   const { github, live } = getProjectLinks(project);
   return <div className={compact ? 'project-card-links' : 'project-links'}>
-    {github && <a href={github.href} target="_blank" rel="noopener noreferrer"><Github size={14} /> Source code <ExternalLink size={12} /></a>}
-    {live && <a href={live.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Live application <ArrowUpRight size={13} /></a>}
+    {github && <a href={github.href} target="_blank" rel="noopener noreferrer"><Github size={14} aria-hidden="true" /><span>Source code</span><ExternalLink size={12} aria-hidden="true" /></a>}
+    {live && <a href={live.href} target="_blank" rel="noopener noreferrer"><ExternalLink size={13} aria-hidden="true" /><span>Live application</span><ArrowUpRight size={13} aria-hidden="true" /></a>}
   </div>;
 }
 
