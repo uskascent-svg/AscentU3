@@ -87,14 +87,12 @@ export const projects: PortfolioProject[] = [
 ];
 
 export const stackGroups = [
-  { name: 'CYBERSECURITY/', skills: ['Wazuh', 'SOC operations', 'Threat detection', 'Vulnerability assessment', 'Security analytics'] },
-  { name: 'NETWORKING/', skills: ['Network security', 'DNS', 'TCP/IP', 'OSI model', 'TLS / HTTPS', 'VPN'] },
-  { name: 'DEVELOPMENT/', skills: ['Python', 'C++', 'Java', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'FastAPI', 'Flask'] },
-  { name: 'BACKEND & DATA/', skills: ['SQLAlchemy', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'Redis'] },
-  { name: 'CLOUD & INFRA/', skills: ['AWS', 'Azure', 'Google Cloud', 'Docker', 'Linux', 'Bash', 'Terraform'] },
-  { name: 'DEVOPS & TOOLS/', skills: ['Git', 'GitHub', 'GitHub Actions', 'CI / CD', 'pytest', 'VS Code'] },
-  { name: 'AI & VISION/', skills: ['YOLO', 'PyTorch', 'Google ADK'] },
-  { name: 'SECURITY LABS/', skills: ['Kali Linux', 'Wazuh', 'SOC workflows'] }
+  { name: 'PROGRAMMING & DEVELOPMENT/', skills: ['Python', 'C++', 'C', 'Java', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'] },
+  { name: 'OPERATING SYSTEMS & NETWORKING/', skills: ['Linux', 'Ubuntu', 'Kali Linux', 'TCP/IP', 'DNS', 'SSH', 'HTTP/HTTPS', 'Windows Server'] },
+  { name: 'CYBERSECURITY/', skills: ['Wazuh', 'SIEM', 'Nmap', 'Wireshark', 'OWASP Top 10', 'MITRE ATT&CK', 'Cryptography', 'Threat Detection'] },
+  { name: 'CLOUD & DEVOPS/', skills: ['AWS', 'Docker', 'Git', 'GitHub', 'Cloudflare', 'GitHub Actions', 'Render'] },
+  { name: 'BACKEND & DATABASES/', skills: ['FastAPI', 'Flask', 'PostgreSQL', 'MySQL', 'SQLAlchemy', 'Supabase', 'SQLite', 'MongoDB'] },
+  { name: 'AI & DATA SCIENCE/', skills: ['PyTorch', 'Pandas', 'NumPy', 'OpenCV', 'Google ADK', 'YOLO', 'Hugging Face', 'AI Agents'] },
 ];
 
 export const terminalCommands = [
@@ -139,14 +137,14 @@ export function runTerminalCommand(input: string): TerminalResult {
     stegosafety: projectTerminalOutput('stegosafety'),
     stack: stackGroups.map(group => `${group.name}   ${group.skills.join(', ')}`),
     skills: ['Tooling is grouped by domain in the Stack section.', ...stackGroups.map(group => `${group.name}   ${group.skills.join(', ')}`)],
-    cybersecurity: ['Wazuh · SOC operations · Threat detection · Vulnerability assessment · Security analytics'],
-    networking: ['Network security · DNS · TCP/IP · OSI model · TLS / HTTPS · VPN'],
-    development: ['Python · C++ · Java · JavaScript · TypeScript · React · Next.js · FastAPI · Flask'],
-    backend: ['SQLAlchemy · REST APIs · PostgreSQL · MySQL · MongoDB · SQLite · Redis'],
-    cloud: ['AWS · Azure · Google Cloud · Docker · Linux · Bash · Terraform'],
-    devops: ['Git · GitHub · GitHub Actions · CI / CD · pytest · VS Code'],
-    ai: ['YOLO · PyTorch · Google ADK'],
-    labs: ['Kali Linux · Wazuh · SOC workflows'],
+    cybersecurity: ['Wazuh · SIEM · Nmap · Wireshark · OWASP Top 10 · MITRE ATT&CK · Cryptography · Threat Detection'],
+    networking: ['Linux · Ubuntu · Kali Linux · TCP/IP · DNS · SSH · HTTP/HTTPS · Windows Server'],
+    development: ['Python · C++ · C · Java · JavaScript · TypeScript · React · Tailwind CSS'],
+    backend: ['FastAPI · Flask · PostgreSQL · MySQL · SQLAlchemy · Supabase · SQLite · MongoDB'],
+    cloud: ['AWS · Docker · Git · GitHub · Cloudflare · GitHub Actions · Render'],
+    devops: ['AWS · Docker · Git · GitHub · Cloudflare · GitHub Actions · Render'],
+    ai: ['PyTorch · Pandas · NumPy · OpenCV · Google ADK · YOLO · Hugging Face · AI Agents'],
+    labs: ['Wazuh · SIEM · Nmap · Wireshark · OWASP Top 10 · MITRE ATT&CK · Cryptography · Threat Detection'],
     github: ['GitHub: https://github.com/uskascent-svg', 'Public source trail: ASCENT SAFETY · SOC-IO · AscentIntegrity · E-Cycle · black_hole'],
     linkedin: ['LinkedIn: https://www.linkedin.com/in/utkarsh-khairnar-7a467237b/', 'Professional network and collaboration channel.'],
     leetcode: ['LeetCode: https://leetcode.com/u/AscentU3/', 'Problem-solving and practice profile.'],
@@ -173,10 +171,10 @@ export function runTerminalCommand(input: string): TerminalResult {
 export function validateContact(name: string, sender: string, message: string) {
   return {
     name: name.trim() ? '' : 'Please enter your name.',
-    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender.trim()) ? '' : 'Please enter a valid email address.',
+    email: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(sender.trim()) ? '' : 'Please enter a valid email address.',
     message: message.trim() ? '' : 'Please enter a message.',
   };
 }
 export function contactDraft(name: string, sender: string, message: string) {
-  return `mailto:${email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name.trim()}`)}&body=${encodeURIComponent(`Hi Utkarsh,\n\n${message.trim()}\n\n${name.trim()}\n${sender.trim()}`)}`;
+  return `mailto:${email}?subject=${encodeURIComponent(`Portfolio enquiry from ${name.trim()}`)}&body=${encodeURIComponent(`Hi Utkarsh,\\n\\n${message.trim()}\\n\\n${name.trim()}\\n${sender.trim()}`)}`;
 }
