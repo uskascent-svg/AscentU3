@@ -27,8 +27,8 @@ If using npm, use `npm install`, `npm run test`, `npm run lint`, `npm run build`
 ## Evidence policy
 - ASCENT SAFETY points to `https://github.com/uskascent-svg/Ascent-Safety-`.
 - SOC-IO points to `https://github.com/uskascent-svg/soc-io` and is labelled an experimental lab prototype, not a production SIEM.
-- ASCENT STEGOSAFETY is explicitly marked research & development because no public repository or independently verified implementation was identified.
-- AscentIntegrity is not mislabeled as StegoSafety.
+- ASCENT StegoSafety links to the public repository at `https://github.com/uskascent-svg/StegoSafety` and is described as a browser-side encrypted PNG steganography project. Its README records the automated test scope and the outstanding cross-device validation and independent security audit.
+- AscentIntegrity is a separate evidence-integrity project at `https://github.com/uskascent-svg/AscentIntegrity`; it must not be mislabeled as StegoSafety.
 - No fabricated live statistics, contribution counts, cryptographic algorithms or completion claims are added.
 
 ## Important
